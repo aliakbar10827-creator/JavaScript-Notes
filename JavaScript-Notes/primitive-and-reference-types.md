@@ -89,3 +89,22 @@ console.log(one === two); // true
 - Objects can be mutated.
 - Assigning an object to another variable copies the reference, not a separate object.
 - `const` prevents reassignment of the binding, not mutation of an object.
+
+## 7.6 Shallow copies
+
+Spread syntax can make a shallow copy of an array or object. The top-level container is new, but nested objects are still shared references.
+
+```js
+const original = { profile: { city: "Quetta" } };
+const copy = { ...original };
+
+copy.profile.city = "Lahore";
+
+console.log(original.profile.city); // "Lahore"
+```
+
+For independent nested data, use an appropriate deep-copy approach. `structuredClone()` supports many common data types in modern environments, but it does not clone every possible JavaScript value.
+
+## 7.7 Objects passed to functions
+
+JavaScript passes arguments by value. When an object is passed to a function, the copied value is a reference to the same object. The function can mutate that object, but reassigning its parameter does not reassign the caller's variable.
