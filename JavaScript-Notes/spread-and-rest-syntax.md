@@ -52,3 +52,25 @@ console.log(others); // [20, 30, 40]
 
 - Spread expands values.
 - Rest collects remaining values.
+
+## 16.5 Spread with function calls
+
+Spread can pass array elements as separate function arguments.
+
+```js
+const scores = [75, 88, 92];
+
+console.log(Math.max(...scores)); // 92
+```
+
+## 16.6 Rest in object destructuring
+
+```js
+const student = { name: "Ali", age: 16, city: "Quetta" };
+const { name, ...otherDetails } = student;
+
+console.log(name); // "Ali"
+console.log(otherDetails); // { age: 16, city: "Quetta" }
+```
+
+A rest parameter in a function must be the last parameter. Spread expands values; rest collects remaining values.
