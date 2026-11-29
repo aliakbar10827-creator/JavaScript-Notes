@@ -166,7 +166,7 @@ It's JavaScript.
 
 | Feature | `var` | `let` | `const` |
 |---|---|---|---|
-| Scope | Function or global script | Block | Block |
+| Scope | Function; script or module scope at the top level | Block; script or module scope at the top level | Block; script or module scope at the top level |
 | Reassignment | Allowed | Allowed | Not allowed |
 | Same-scope redeclaration | Allowed | Not allowed | Not allowed |
 | Hoisted | Yes | Yes | Yes |
