@@ -127,18 +127,69 @@ console.log(values);             // [10, 30, 40]
 
 ## 10.6 Checking an array
 
+**Definition:** Checking an array means finding out whether a value is an array or not. JavaScript provides the `Array.isArray()` method for this purpose.
+
+**Syntax:**
+
 ```js
-console.log(Array.isArray([1, 2])); // true
+Array.isArray(value);
+```
+
+**Important information:**
+- `Array.isArray()` returns `true` if the value is an array.
+- It returns `false` if the value is not an array.
+- It is useful because JavaScript arrays are also objects.
+
+**Example:**
+
+```js
+const fruits = ["Apple", "Mango"];
+const name = "Ali";
+
+console.log(Array.isArray(fruits)); // true
+console.log(Array.isArray(name));   // false
+```
+
+**Output:**
+
+```text
+true
+false
 ```
 
 ## 10.7 Looping through arrays
 
+**Definition:** Looping through an array means accessing its elements one by one using a loop. It is useful when you want to display or process every element without writing separate code for each one.
+
+**Syntax (for...of loop):**
+
 ```js
-const names = ["Ali", "Sara"];
+for (const element of arrayName) {
+  // code to run for each element
+}
+```
+
+**Important information:**
+- The `for...of` loop visits each element in an array one by one.
+- The variable stores the current element during each iteration.
+- The loop stops automatically after the last element.
+
+**Example:**
+
+```js
+const names = ["Ali", "Sara", "Ahmed"];
 
 for (const name of names) {
   console.log(name);
 }
+```
+
+**Output:**
+
+```text
+Ali
+Sara
+Ahmed
 ```
 
 ## 10.8 Useful array methods
