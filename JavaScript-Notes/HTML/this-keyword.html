@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>20. The `this` Keyword</title><style>body{margin:0;background:#f5f7fb;color:#182230;font:16px/1.7 system-ui}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,38px)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}code{font-family:monospace}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:8px}li,p{color:#344052}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>20. The `this` Keyword</h1>
-<p>The value of `this` depends mainly on how a function is called.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>20. The `this` Keyword</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1d2939;font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 940px)/2))}header a{color:#cfe0ff}main{max-width:940px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,40px)}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid #e1e6ee}p,li{color:#344054}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}pre code{background:none;color:inherit;padding:0}code{background:#edf1f7;padding:2px 5px;border-radius:5px;color:#a12b45;font-family:monospace}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dce2ea;padding:9px 12px;text-align:left}th{background:#edf2fa}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="index.html">All topics</a></header><main><article class="content"><h1>20. The <code>this</code> Keyword</h1>
+<p>The value of <code>this</code> depends mainly on how a function is called.</p>
 <h2>20.1 Object method</h2>
-<p>When a function is called as a method of an object, `this` normally refers to the object before the dot.</p>
+<p>When a function is called as a method of an object, <code>this</code> normally refers to the object before the dot.</p>
 <pre><code class="language-js">const user = {
   name: &quot;Ali&quot;,
   greet() {
@@ -11,7 +11,7 @@
 
 user.greet(); // Ali</code></pre>
 <h2>20.2 Regular function</h2>
-<p>In strict mode, a regular function called by itself has `this` set to `undefined`.</p>
+<p>In strict mode, a regular function called by itself has <code>this</code> set to <code>undefined</code>.</p>
 <pre><code class="language-js">&quot;use strict&quot;;
 
 function showThis() {
@@ -20,7 +20,7 @@ function showThis() {
 
 showThis(); // undefined</code></pre>
 <h2>20.3 Arrow functions</h2>
-<p>Arrow functions do not create their own `this`. They use `this` from the surrounding lexical scope.</p>
+<p>Arrow functions do not create their own <code>this</code>. They use <code>this</code> from the surrounding lexical scope.</p>
 <pre><code class="language-js">const user = {
   name: &quot;Ali&quot;,
   greet() {
@@ -30,8 +30,8 @@ showThis(); // undefined</code></pre>
 };
 
 user.greet(); // Ali</code></pre>
-<h2>20.4 `call()`, `apply()`, and `bind()`</h2>
-<p>These methods can set `this` for regular functions.</p>
+<h2>20.4 <code>call()</code>, <code>apply()</code>, and <code>bind()</code></h2>
+<p>These methods can set <code>this</code> for regular functions.</p>
 <pre><code class="language-js">function introduce(city) {
   console.log(`${this.name} from ${city}`);
 }
@@ -43,4 +43,14 @@ introduce.apply(user, [&quot;Quetta&quot;]);
 
 const bound = introduce.bind(user);
 bound(&quot;Quetta&quot;);</code></pre>
-<p>Arrow functions cannot have their `this` changed using these methods.</p></article></main></body></html>
+<p>Arrow functions cannot have their <code>this</code> changed using these methods.</p>
+<h2>20.5 Constructor calls</h2>
+<p>When a regular function is called with <code>new</code>, JavaScript creates a new object and sets <code>this</code> to that object during the constructor call.</p>
+<pre><code class="language-js">function Student(name) {
+  this.name = name;
+}
+
+const student = new Student(&quot;Ali&quot;);
+console.log(student.name); // &quot;Ali&quot;</code></pre>
+<h2>20.6 Common reminder</h2>
+<p>The value of <code>this</code> is determined by the call style, not simply by where a regular function is written. Arrow functions inherit <code>this</code> from their surrounding lexical scope.</p></article></main></body></html>
