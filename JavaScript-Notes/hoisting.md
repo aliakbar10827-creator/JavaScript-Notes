@@ -145,3 +145,27 @@ const greet = function () {
 - `let` and `const` are inaccessible during the TDZ.
 - `const` must have an initializer.
 - Good practice: declare variables before using them.
+
+## Hoisting: important differences
+
+Hoisting describes how declarations are processed before code runs. It does not mean every variable can safely be used before its declaration.
+
+```js
+console.log(varName); // undefined
+var varName = "Hello";
+
+// console.log(letName); // ReferenceError
+let letName = "World";
+```
+
+Function declarations can generally be called before their position in the source code:
+
+```js
+greet();
+
+function greet() {
+  console.log("Hello!");
+}
+```
+
+Function expressions follow the rules of the variable declaration used to store them. For example, a function expression assigned to a `const` cannot be accessed before the initialization line.
