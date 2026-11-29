@@ -102,3 +102,26 @@ Prefer strict equality (`===`) unless you have a clear reason to use loose equal
 - `NaN` is falsy, and `NaN === NaN` is false. Use `Number.isNaN()` to test for it.
 - Empty arrays and empty objects are truthy.
 - `??` checks only `null` and `undefined`; `||` uses truthiness.
+
+## 9.5 Converting strings to numbers
+
+`Number()` converts the whole value, while `parseInt()` and `parseFloat()` parse a number from the beginning of a string.
+
+```js
+console.log(Number("12px"));       // NaN
+console.log(parseInt("12px", 10)); // 12
+console.log(parseFloat("3.5rem")); // 3.5
+```
+
+Use `Number.isNaN(value)` when you need to check whether a result is specifically `NaN`.
+
+## 9.6 Common conversion surprises
+
+```js
+console.log(Number(null));      // 0
+console.log(Number(undefined)); // NaN
+console.log(Boolean("0"));      // true
+console.log(Boolean("false"));  // true
+```
+
+A non-empty string is truthy even when its text looks like `false` or `0`.
