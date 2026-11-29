@@ -1,118 +1,118 @@
 # Reassignment and Redeclaration in JavaScript
 
-These terms describe two different operations on variables.
+**Definition:** Reassignment and redeclaration are two different actions performed on variables.
 
 ## 1. Reassignment
 
-**Reassignment** means giving a new value to a variable that has already been declared.
+**Definition:** Reassignment means giving a new value to a variable that has already been declared.
 
-```javascript
+```js
 let age = 18;
 age = 19;
 
 console.log(age);
 ```
-
-**Output:**
-```
+**Output**
+```text
 19
 ```
 
-- `var` allows reassignment.
-- `let` allows reassignment.
-- `const` does not allow reassignment.
+- `var`: reassignment is allowed.
+- `let`: reassignment is allowed.
+- `const`: reassignment is not allowed.
 
-```javascript
+```js
 const city = "Quetta";
-city = "Karachi"; // Error
-```
+// city = "Karachi"; // TypeError: Assignment to constant variable
 
-**Output:**
+console.log(city);
 ```
-TypeError: Assignment to constant variable
+**Output**
+```text
+Quetta
 ```
 
 ## 2. Redeclaration
 
-**Redeclaration** means declaring a variable with the same name again in the same scope.
+**Definition:** Redeclaration means declaring another variable with the same name in the same scope.
 
-### Using var
+### var
 
-You can redeclare a variable declared with `var`.
+A `var` variable can be redeclared in the same scope.
 
-```javascript
+```js
 var color = "Red";
 var color = "Blue";
 
 console.log(color);
 ```
-
-**Output:**
-```
+**Output**
+```text
 Blue
 ```
 
-### Using let
+### let
 
-You cannot redeclare a `let` variable in the same scope.
+A `let` variable cannot be redeclared in the same scope.
 
-```javascript
+```js
 let size = "Small";
-let size = "Large"; // Error
+// let size = "Large"; // SyntaxError: Identifier has already been declared
+
+console.log(size);
+```
+**Output**
+```text
+Small
 ```
 
-**Output:**
-```
-SyntaxError: Identifier 'size' has already been declared
-```
+### const
 
-### Using const
+A `const` variable also cannot be redeclared in the same scope.
 
-You cannot redeclare a `const` variable in the same scope.
-
-```javascript
+```js
 const country = "Pakistan";
-const country = "India"; // Error
+// const country = "India"; // SyntaxError: Identifier has already been declared
+
+console.log(country);
+```
+**Output**
+```text
+Pakistan
 ```
 
-**Output:**
-```
-SyntaxError: Identifier 'country' has already been declared
-```
-
-## 3. Reassignment vs. Redeclaration
+## 3. Reassignment vs redeclaration
 
 | Action | `var` | `let` | `const` |
 |---|---|---|---|
 | Reassignment | Allowed | Allowed | Not allowed |
 | Same-scope redeclaration | Allowed | Not allowed | Not allowed |
 
-## 4. Different Blocks Have Different Scopes
+## 4. Same name in a different block
 
-You can use the same `let` variable name in a separate block because it has a different scope.
+A `let` or `const` variable can use the same name in a separate nested block because that block has its own scope.
 
-```javascript
+```js
 let value = 10;
 
 {
-    let value = 20;
-    console.log(value);
+  let value = 20;
+  console.log(value);
 }
 
 console.log(value);
 ```
-
-**Output:**
-```
+**Output**
+```text
 20
 10
 ```
 
-## 5. Important Rules
+## 5. Important rules
 
 - Reassignment changes the value of an existing variable.
 - Redeclaration creates another declaration with the same name.
 - `var` allows reassignment and same-scope redeclaration.
 - `let` allows reassignment but not same-scope redeclaration.
 - `const` allows neither reassignment nor same-scope redeclaration.
-- A `const` object or array can have its contents changed, but the variable cannot be assigned a completely new object or array.
+- A `const` object's properties or array elements can still be changed; the variable binding itself cannot be reassigned.
