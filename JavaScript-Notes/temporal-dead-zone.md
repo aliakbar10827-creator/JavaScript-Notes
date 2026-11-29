@@ -1,85 +1,70 @@
 # Temporal Dead Zone (TDZ) in JavaScript
 
-**Temporal Dead Zone (TDZ)** is the time between entering a scope and initializing a \`let\` or \`const\` variable.
-
-If you try to use the variable during this time, JavaScript gives a \`ReferenceError\`.
+**Definition:** The Temporal Dead Zone (TDZ) is the time between entering a scope and the point where a `let` or `const` variable is initialized. Accessing that variable during this time causes a `ReferenceError`.
 
 ## 1. TDZ with let
 
-\`\`\`javascript
+```js
 {
-    // console.log(city); // ReferenceError
-    let city = "Quetta";
-    console.log(city);
+  // The variable exists in this scope but is not initialized yet.
+  // console.log(city); // ReferenceError
+  let city = "Quetta";
+  console.log(city);
 }
-\`\`\`
-
-**Output:**
-\`\`\`
+```
+**Output**
+```text
 Quetta
-\`\`\`
+```
 
-If you remove the comment and access \`city\` before initialization:
+If you remove the comment and access `city` before its declaration:
 
-\`\`\`javascript
+```js
 {
-    console.log(city);
-    let city = "Quetta";
+  console.log(city);
+  let city = "Quetta";
 }
-\`\`\`
-
-**Output:**
-\`\`\`
+```
+**Output**
+```text
 ReferenceError: Cannot access 'city' before initialization
-\`\`\`
+```
 
 ## 2. TDZ with const
 
-\`\`\`javascript
+```js
 {
-    // console.log(rate); // ReferenceError
-    const rate = 5;
-    console.log(rate);
+  // console.log(rate); // ReferenceError
+  const rate = 5;
+  console.log(rate);
 }
-\`\`\`
-
-**Output:**
-\`\`\`
+```
+**Output**
+```text
 5
-\`\`\`
+```
 
-Accessing \`rate\` before initialization also causes an error:
-
-\`\`\`javascript
-{
-    console.log(rate);
-    const rate = 5;
-}
-\`\`\`
-
-**Output:**
-\`\`\`
-ReferenceError: Cannot access 'rate' before initialization
-\`\`\`
+Accessing `rate` before initialization also causes a `ReferenceError`.
 
 ## 3. TDZ compared with var
 
-A \`var\` variable is initialized with \`undefined\` before its assignment. \`let\` and \`const\` cannot be accessed before initialization.
+A `var` declaration is hoisted and initialized with `undefined`. A `let` or `const` binding is hoisted too, but cannot be accessed before initialization.
 
-\`\`\`javascript
+```js
 console.log(firstName);
 var firstName = "Ali";
-\`\`\`
-
-**Output:**
-\`\`\`
+```
+**Output**
+```text
 undefined
-\`\`\`
+```
 
 ## 4. Important rules
 
-- TDZ applies to \`let\` and \`const\`.
-- TDZ starts when the scope is entered.
+- TDZ applies to `let` and `const`, not `var`.
+- It begins when the scope is entered.
 - The variable becomes usable after its declaration is initialized.
-- \`var\` does not have this TDZ behavior.
-- Declare and initialize variables before using them.
+- Declaring a variable does not mean it is already safe to access.
+- Good practice: initialize variables before using them.
+
+**Connection:** See [Hoisting](./hoisting.md) to understand why declarations are processed before code execution.
