@@ -31,3 +31,22 @@ console.log(message);
 ```
 
 Template literals are useful for readable strings that include variables or expressions.
+
+## 17.4 Tagged template literals
+
+A tagged template calls a function with the literal text parts and interpolated values as arguments.
+
+```js
+function showParts(strings, name, score) {
+  console.log(strings[0]); // "Student "
+  console.log(name);       // "Ali"
+  console.log(strings[1]); // " scored "
+  console.log(score);      // 90
+}
+
+showParts`Student ${"Ali"} scored ${90}`;
+```
+
+## 17.5 When to use template literals
+
+Use template literals when a string includes variables, expressions, or multiple lines. They often make the result easier to read than joining strings with `+`.
