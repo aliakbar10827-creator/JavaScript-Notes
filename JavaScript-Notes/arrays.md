@@ -45,9 +45,17 @@ arrayName[index];
 ```js
 const fruits = ["Apple", "Mango", "Banana"];
 
-console.log(fruits[0]); // Apple
-console.log(fruits[1]); // Mango
-console.log(fruits.length); // 3
+console.log(fruits[0]);
+console.log(fruits[1]);
+console.log(fruits.length);
+```
+
+**Output:**
+
+```text
+Apple
+Mango
+3
 ```
 
 ## 10.3 Updating elements
@@ -71,7 +79,13 @@ arrayName[index] = newValue;
 const fruits = ["Apple", "Mango"];
 fruits[1] = "Orange";
 
-console.log(fruits); // ["Apple", "Orange"]
+console.log(fruits);
+```
+
+**Output:**
+
+```text
+["Apple", "Orange"]
 ```
 
 ## 10.4 Adding and removing elements
@@ -106,10 +120,18 @@ arrayName.shift();
 ```js
 const items = ["Pen", "Book"];
 
-items.push("Bag");       // add at end
-items.pop();             // remove from end
-items.unshift("Pencil"); // add at start
-items.shift();           // remove from start
+items.push("Bag");
+items.pop();
+items.unshift("Pencil");
+items.shift();
+
+console.log(items);
+```
+
+**Output:**
+
+```text
+["Pen", "Book"]
 ```
 
 ## 10.5 `slice()` vs `splice()`
@@ -117,12 +139,21 @@ items.shift();           // remove from start
 - `slice()` returns a selected portion and does not change the original array.
 - `splice()` can add, remove, or replace elements and changes the original array.
 
+**Example:**
+
 ```js
 const values = [10, 20, 30, 40];
 
-console.log(values.slice(1, 3)); // [20, 30]
-values.splice(1, 1);             // removes 20
-console.log(values);             // [10, 30, 40]
+console.log(values.slice(1, 3));
+values.splice(1, 1);
+console.log(values);
+```
+
+**Output:**
+
+```text
+[20, 30]
+[10, 30, 40]
 ```
 
 ## 10.6 Checking an array
@@ -146,8 +177,8 @@ Array.isArray(value);
 const fruits = ["Apple", "Mango"];
 const name = "Ali";
 
-console.log(Array.isArray(fruits)); // true
-console.log(Array.isArray(name));   // false
+console.log(Array.isArray(fruits));
+console.log(Array.isArray(name));
 ```
 
 **Output:**
@@ -156,10 +187,6 @@ console.log(Array.isArray(name));   // false
 true
 false
 ```
-
-**Explanation of output:**
-- The first `true` appears because `fruits` is an array.
-- The second `false` appears because `name` is a string, not an array.
 
 ## 10.7 Looping through arrays
 
@@ -196,15 +223,11 @@ Sara
 Ahmed
 ```
 
-**Explanation of output:**
-- The loop first prints `Ali`.
-- Then it prints `Sara`.
-- Finally, it prints `Ahmed`.
-- Each name appears on a separate line because `console.log()` prints the value on a new line.
-
 ## 10.8 Useful array methods
 
 `map()` creates a new array by transforming each element. `filter()` keeps elements that pass a test. `find()` returns the first matching element, or `undefined` if none matches.
+
+**Example:**
 
 ```js
 const numbers = [1, 2, 3, 4, 5];
@@ -213,18 +236,37 @@ const doubled = numbers.map(number => number * 2);
 const even = numbers.filter(number => number % 2 === 0);
 const firstBig = numbers.find(number => number > 3);
 
-console.log(doubled);  // [2, 4, 6, 8, 10]
-console.log(even);     // [2, 4]
-console.log(firstBig); // 4
+console.log(doubled);
+console.log(even);
+console.log(firstBig);
+```
+
+**Output:**
+
+```text
+[2, 4, 6, 8, 10]
+[2, 4]
+4
 ```
 
 ## 10.9 Checking array contents
 
+**Definition:** The `includes()` method checks whether an array contains a specific value. The `indexOf()` method returns the index of a value, or `-1` if the value is not found.
+
+**Example:**
+
 ```js
 const fruits = ["Apple", "Mango", "Banana"];
 
-console.log(fruits.includes("Mango")); // true
-console.log(fruits.indexOf("Orange")); // -1
+console.log(fruits.includes("Mango"));
+console.log(fruits.indexOf("Orange"));
+```
+
+**Output:**
+
+```text
+true
+-1
 ```
 
 Methods such as `map()`, `filter()`, and `slice()` return new arrays. Methods such as `push()`, `pop()`, and `splice()` change the original array.
