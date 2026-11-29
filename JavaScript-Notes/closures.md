@@ -1,17 +1,8 @@
-# 19. Closures in JavaScript
+# Closures in JavaScript
 
-**Short definition:** A closure is a function that remembers variables from the function around it, even after that outer function has finished.
+**Definition:** A closure is created when a function remembers and can continue to access variables from the scope in which it was created, even after that outer function has finished.
 
-**Important points:**
-- A closure is made when an inner function uses a variable from an outer function.
-- The inner function can keep using that variable later.
-- Closures help functions remember values and keep some data private.
-
-## 19.1 Basic example
-
-**Short definition:** The inner function remembers the variable `message` from the outer function.
-
-**Example:**
+## 1. Basic closure
 
 ```js
 function outer() {
@@ -24,23 +15,17 @@ function outer() {
   return inner;
 }
 
-const myFunction = outer();
-myFunction();
+const showMessage = outer();
+showMessage();
 ```
-
-**Output:**
-
+**Output**
 ```text
 Hello from outer
 ```
 
-**Explanation:** Even after `outer()` finishes, `myFunction()` can still use the `message` variable.
+**Explanation:** `outer()` returns the inner function. The returned function still remembers the `message` variable.
 
-## 19.2 Closure for a counter
-
-**Short definition:** A counter closure remembers the count each time the function runs.
-
-**Example:**
+## 2. Closure counter
 
 ```js
 function createCounter() {
@@ -58,32 +43,46 @@ console.log(counter());
 console.log(counter());
 console.log(counter());
 ```
-
-**Output:**
-
+**Output**
 ```text
 1
 2
 3
 ```
 
-**Explanation:**
-- First call: `count` becomes 1.
-- Second call: `count` becomes 2.
-- Third call: `count` becomes 3.
-- The function remembers the same `count` variable between calls.
+Each call to `counter()` uses the same remembered `count` variable.
 
-## 19.3 Why closures are useful
+## 3. Separate closures keep separate values
 
-**Short definition:** Closures help a function remember and use values from another function.
+```js
+function createCounter() {
+  let count = 0;
 
-**Common uses:**
-- **Remembering values:** Keeping a counter's value between calls.
-- **Private data:** Keeping a variable from being changed directly outside a function.
-- **Making functions:** Creating new functions that remember different values.
-- **Callbacks:** Keeping needed information for a function that runs later.
+  return function () {
+    count++;
+    return count;
+  };
+}
 
-**Example (making functions):**
+const firstCounter = createCounter();
+const secondCounter = createCounter();
+
+console.log(firstCounter());
+console.log(firstCounter());
+console.log(secondCounter());
+```
+**Output**
+```text
+1
+2
+1
+```
+
+Each call to `createCounter()` creates a new function with its own separate `count`.
+
+## 4. Function factory
+
+A closure can create functions that remember different values.
 
 ```js
 function multiplyBy(number) {
@@ -98,84 +97,18 @@ const triple = multiplyBy(3);
 console.log(double(5));
 console.log(triple(5));
 ```
-
-**Output:**
-
+**Output**
 ```text
 10
 15
 ```
 
-**Explanation:** `double` remembers 2, and `triple` remembers 3.
+## 5. Keeping data private
 
-## 19.4 Important point: Closures remember variables
-
-**Short definition:** A closure remembers access to a variable, not just its value at one moment.
-
-**Example:**
+A closure can let outside code use a value through selected methods without giving direct access to the variable.
 
 ```js
-function outer() {
-  let message = "Hello";
-
-  return function () {
-    console.log(message);
-  };
-}
-
-const showMessage = outer();
-showMessage();
-```
-
-**Output:**
-
-```text
-Hello
-```
-
-**Important rule:** The inner function can still use `message` after the outer function has finished.
-
-## 19.5 Practical use: Remembering values
-
-**Short definition:** Closures can keep a value safe and remember it between function calls.
-
-**Example:**
-
-```js
-function createCounter() {
-  let count = 0;
-
-  return function () {
-    count++;
-    return count;
-  };
-}
-
-const counter = createCounter();
-
-console.log(counter());
-console.log(counter());
-console.log(counter());
-```
-
-**Output:**
-
-```text
-1
-2
-3
-```
-
-Each time you call `createCounter()`, it makes a new counter with its own `count` variable.
-
-## 19.6 Closures and private data
-
-**Short definition:** A closure can keep a variable private so outside code cannot use it directly.
-
-**Example:**
-
-```js
-function createBankAccount() {
+function createAccount() {
   let balance = 0;
 
   return {
@@ -189,25 +122,31 @@ function createBankAccount() {
   };
 }
 
-const account = createBankAccount();
+const account = createAccount();
 
 console.log(account.deposit(100));
 console.log(account.getBalance());
+console.log(account.balance);
 ```
-
-**Output:**
-
+**Output**
 ```text
 100
 100
+undefined
 ```
 
-**Explanation:**
-- `deposit(100)` adds 100 to the balance and returns it.
-- `getBalance()` shows the current balance.
-- Outside code cannot access the `balance` variable directly.
+The `balance` variable is not a public property of `account`. The returned methods can still access it through their closure.
 
-**Important points:**
-- `balance` stays inside the outer function.
-- The returned methods can use and change it.
-- This is one way closures help keep data private.
+## 6. Where closures are useful
+
+- **Counters:** Remember a number between function calls.
+- **Private data:** Control how a value is read or changed.
+- **Function factories:** Create functions that remember different settings.
+- **Callbacks:** Keep access to values needed by code that runs later.
+
+## Important rules
+
+- A closure remembers access to variables, not just a frozen copy of their values.
+- Each function call can create a separate closure with separate variables.
+- Closures are created naturally in JavaScript; you do not need a special keyword.
+- A closure can keep variables in memory while the function can still access them.
