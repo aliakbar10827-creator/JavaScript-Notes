@@ -55,3 +55,25 @@ document.querySelector("ul").addEventListener("click", function (event) {
   }
 });
 ```
+
+## 26.6 Removing an event listener
+
+Keep a reference to the same function to remove a listener later.
+
+```js
+const button = document.querySelector("button");
+
+function handleClick() {
+  console.log("Clicked");
+}
+
+button.addEventListener("click", handleClick);
+button.removeEventListener("click", handleClick);
+```
+
+## 26.7 Event target and current target
+
+- `event.target` is the element where the event originated.
+- `event.currentTarget` is the element whose listener is currently running.
+
+This difference is useful when using event delegation on a parent element.
