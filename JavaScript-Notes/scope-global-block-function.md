@@ -2,11 +2,11 @@
 
 **Definition:** Scope determines where a variable or function can be accessed in a program.
 
-JavaScript commonly uses global scope, function scope, and block scope.
+JavaScript commonly uses global scope, function scope, and block scope. At the top level, declarations are global in classic scripts but module-scoped in ES modules.
 
 ## 1. Global scope
 
-A variable declared outside a function or block is in the surrounding global scope. Its exact availability depends on whether the code runs as a classic script, module, or in another environment.
+In a classic script, a variable declared outside a function or block belongs to the global scope. In an ES module, top-level declarations belong to the module scope instead; they are not global variables.
 
 ```js
 const siteName = "My Website";
@@ -62,7 +62,7 @@ Quetta Pakistan
 
 ## 4. var vs let and const
 
-`var` is function-scoped (or global-scoped when declared outside a function); it is not block-scoped. `let` and `const` are block-scoped.
+`var` is function-scoped and ignores ordinary block boundaries. At the top level, it belongs to the script or module scope. `let` and `const` are block-scoped.
 
 ```js
 if (true) {
@@ -131,9 +131,9 @@ blue large circle
 
 | Declaration | Scope type |
 |---|---|
-| `var` | Function scope, or global scope when declared outside a function |
-| `let` | Block scope |
-| `const` | Block scope |
+| `var` | Function scope; script or module scope when declared at the top level |
+| `let` | Block scope; top-level script or module scope when declared outside a block |
+| `const` | Block scope; top-level script or module scope when declared outside a block |
 
 A function body is also a block. Therefore, a `let` or `const` declared directly inside a function is accessible within that function body, but its scope type is still block scope.
 
