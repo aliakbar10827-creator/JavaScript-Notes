@@ -1,6 +1,6 @@
 # 19. Closures in JavaScript
 
-**Definition:** A closure is created when an inner function remembers and can access variables from its outer function's scope, even after the outer function has finished running.
+**Short definition:** A closure is when an inner function remembers variables from its outer function and can still use them later.
 
 **Important information:**
 - A closure is formed when a function is created inside another function and uses variables from the outer scope.
@@ -202,7 +202,7 @@ console.log(account.getBalance());
 ```
 
 **Explanation of output:**
-- `deposit(100)` adds 100 to the private `balance) and returns the new balance.
+- `deposit(100)` adds 100 to the private `balance` and returns the new balance.
 - `getBalance()` returns the current balance.
 - The `balance` variable cannot be accessed directly from outside the closure.
 
