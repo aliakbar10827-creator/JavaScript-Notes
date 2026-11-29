@@ -1,34 +1,56 @@
 # JavaScript Notes
 
-All notes are kept directly in this one folder. Open the Markdown file for the topic you want to study.
+A beginner-friendly JavaScript study guide with definitions, syntax, examples, outputs, and important rules.
 
-## Files
+## How to study
 
-- [arrays.md](./arrays.md)
-- [closures.md](./closures.md)
-- [conditional-statements.md](./conditional-statements.md)
-- [es-modules.md](./es-modules.md)
-- [events-and-event-listeners.md](./events-and-event-listeners.md)
-- [fetch-api.md](./fetch-api.md)
-- [functions.md](./functions.md)
-- [hoisting.md](./hoisting.md)
-- [loops.md](./loops.md)
-- [operators.md](./operators.md)
-- [primitive-and-reference-types.md](./primitive-and-reference-types.md)
-- [promises.md](./promises.md)
-- [reassignment-and-redeclaration.md](./reassignment-and-redeclaration.md)
-- [scope-global-block-function.md](./scope-global-block-function.md)
-- [spread-and-rest-syntax.md](./spread-and-rest-syntax.md)
-- [template-literals.md](./template-literals.md)
-- [temporal-dead-zone.md](./temporal-dead-zone.md)
-- [this-keyword.md](./this-keyword.md)
-- [type-conversion-and-coercion.md](./type-conversion-and-coercion.md)
-- [var-and-let-in-scope.md](./var-and-let-in-scope.md)
-- [variables-var-let-const.md](./variables-var-let-const.md)
+1. Read the definition and understand what the topic means.
+2. Study the syntax and example.
+3. Predict the output before reading it.
+4. Run the code yourself and change the values.
+5. Practise without copying the example.
 
-## How to use
+> Note: Examples that use the browser (such as DOM, prompts, and events) must run in an HTML page. Other examples can usually run in a browser console or Node.js.
 
-1. Open a topic file.
-2. Read the explanations and examples.
-3. Try the code in your JavaScript environment.
-4. Add new topics as separate `.md` files in this same folder.
+## Core JavaScript topics
+
+### Fundamentals
+- [Variables: var, let, and const](./variables-var-let-const.md)
+- [Reassignment and redeclaration](./reassignment-and-redeclaration.md)
+- [Primitive and reference types](./primitive-and-reference-types.md)
+- [Type conversion and coercion](./type-conversion-and-coercion.md)
+- [Operators](./operators.md)
+- [Conditional statements](./conditional-statements.md)
+- [Loops](./loops.md)
+- [Hoisting](./hoisting.md)
+- [Scope](./scope-global-block-function.md)
+- [Temporal Dead Zone (TDZ)](./temporal-dead-zone.md)
+
+### Working with data
+- [Strings](./strings.md)
+- [Numbers and Math](./numbers-and-math.md)
+- [Arrays](./arrays.md)
+- [Array methods](./array-methods.md)
+- [Objects](./objects.md)
+- [Destructuring](./destructuring.md)
+- [Spread and rest syntax](./spread-and-rest-syntax.md)
+- [Template literals](./template-literals.md)
+
+### Functions and asynchronous JavaScript
+- [Functions](./functions.md)
+- [Closures](./closures.md)
+- [The this keyword](./this-keyword.md)
+- [Promises](./promises.md)
+- [Async and await](./async-await.md)
+- [Error handling](./error-handling.md)
+- [ES modules](./es-modules.md)
+
+### Browser and APIs
+- [DOM basics](./dom-basics.md)
+- [Events and event listeners](./events-and-event-listeners.md)
+- [JSON](./json.md)
+- [Fetch API](./fetch-api.md)
+
+## Important study rule
+
+The output shown in a note is for the exact code in that example. If you change the code, the output may also change. Browser examples may need the matching HTML elements to exist before the JavaScript runs.
