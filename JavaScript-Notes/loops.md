@@ -96,3 +96,24 @@ for (let i = 1; i <= 3; i++) {
 - `for...of` is usually best for iterable values.
 - `for...in` is for object keys.
 - `break` exits; `continue` skips one iteration.
+
+## 11.9 Looping with an index
+
+A traditional `for` loop is useful when you need the index as well as the value.
+
+```js
+const colors = ["Red", "Green", "Blue"];
+
+for (let index = 0; index < colors.length; index++) {
+  console.log(index, colors[index]);
+}
+```
+
+## 11.10 Choosing a loop
+
+- Use `for...of` to read values from arrays, strings, and other iterables.
+- Use `for...in` to enumerate an object's property keys.
+- Use `for` when you need an index or custom update step.
+- Use `while` when the number of repetitions is not known in advance.
+
+Avoid changing the array you are iterating over unless you understand how that affects the loop.
