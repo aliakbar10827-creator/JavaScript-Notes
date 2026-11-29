@@ -86,7 +86,81 @@ console.log(score);
 150
 ```
 
-## 5. Comparison
+## 5. Quotation Marks in JavaScript
+
+**Definition:** Quotation marks are symbols used to create string values in JavaScript. A string is text made up of characters, such as a name, message, or sentence.
+
+JavaScript has three ways to write strings:
+- **Single quotes:** `' '`
+- **Double quotes:** `" "`
+- **Backticks (template literals):** `\` \ \``
+
+**Importance:**
+- They tell JavaScript that a value is text (a string).
+- They let you store names, messages, and sentences in variables.
+- Backticks let you insert variables or expressions directly into a string.
+
+### Example 1: Single quotes
+
+```js
+let name = 'Ali';
+console.log(name);
+```
+**Output**
+```text
+Ali
+```
+
+### Example 2: Double quotes
+
+```js
+let country = "Pakistan";
+console.log(country);
+```
+**Output**
+```text
+Pakistan
+```
+
+### Example 3: Backticks
+
+```js
+let name = "Ali";
+let age = 16;
+
+console.log(`My name is ${name} and I am ${age} years old.`);
+```
+**Output**
+```text
+My name is Ali and I am 16 years old.
+```
+
+### Important differences and rules
+
+- Single quotes and double quotes both create normal strings. You can usually use either one.
+- Backticks create template literals. They support inserting variables with `${}` and writing strings across multiple lines.
+- Use the same type of quote to close the string that you used to open it.
+- If your text contains the quote mark used around the string, use the other quote type or an escape character (a backslash).
+
+```js
+let message = "It's a nice day.";
+let quote = 'He said, "Hello!"';
+let escaped = 'It\\'s JavaScript.';
+
+console.log(message);
+console.log(quote);
+console.log(escaped);
+```
+**Output**
+```text
+It's a nice day.
+He said, "Hello!"
+It's JavaScript.
+```
+
+**Remember:** `"Hello"`, `'Hello'`, and `\`Hello\`` all represent strings, but only backticks support template-literal features such as `${name}`.
+
+## 6. Comparison
 
 | Feature | `var` | `let` | `const` |
 |---|---|---|---|
@@ -97,7 +171,7 @@ console.log(score);
 | Access before initialization | `undefined` after hoisting | TDZ error | TDZ error |
 | Must initialize at declaration | No | No | Yes |
 
-## 6. Variable naming rules
+## 7. Variable naming rules
 
 - Names can contain letters, digits, underscores (`_`), and dollar signs (`$`).
 - Names cannot start with a digit.
@@ -122,7 +196,7 @@ Ali
 500
 ```
 
-## 7. Best practice
+## 8. Best practice
 
 - Prefer `const` when you do not need to reassign the variable.
 - Use `let` when you need to assign a new value later.
