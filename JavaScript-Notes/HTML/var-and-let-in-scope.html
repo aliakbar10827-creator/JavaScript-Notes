@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6. Understanding `var` and `let` in Scope</title><style>body{margin:0;background:#f5f7fb;color:#182230;font:16px/1.7 system-ui}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,38px)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}code{font-family:monospace}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:8px}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>6. Understanding `var` and `let` in Scope</h1>
+<p>The main difference between `var` and `let` is how they behave inside blocks.</p>
+<h2>6.1 `var` ignores block scope</h2>
+<pre><code class="language-js">if (true) {
+  var message = "Hello";
+}
+
+console.log(message); // Hello</code></pre>
+<p>The `var` variable belongs to the surrounding function scope, or global scope if it is not inside a function.</p>
+<h2>6.2 `let` follows block scope</h2>
+<pre><code class="language-js">if (true) {
+  let message = "Hello";
+  console.log(message); // Hello
+}
+
+// console.log(message); // ReferenceError</code></pre>
+<p>The `let` variable is available only inside the block.</p>
+<h2>6.3 Inside a function</h2>
+<pre><code class="language-js">function test() {
+  if (true) {
+    var a = 10;
+    let b = 20;
+  }
+
+  console.log(a); // 10
+  // console.log(b); // ReferenceError
+}
+
+test();</code></pre>
+<p>`var` is function-scoped; `let` is block-scoped.</p>
+<h2>6.4 Loop example</h2>
+<p>`let` creates a separate loop binding for each iteration, which is useful for callbacks.</p>
+<pre><code class="language-js">for (let i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i), 0);
+}
+// Logs 0, 1, 2</code></pre>
+<p>With `var`, there is one function/global-scoped `i`, so callbacks run after the loop and commonly log `3`, `3`, `3`.</p>
+<h2>Rule to remember</h2>
+<p>Use `let` or `const` for predictable block scope. Avoid `var` in new code unless its function-scoped behavior is intentional.</p></article></main></body></html>
