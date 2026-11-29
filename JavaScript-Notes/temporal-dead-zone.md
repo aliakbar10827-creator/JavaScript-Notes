@@ -25,10 +25,7 @@ If you remove the comment and access `city` before its declaration:
   let city = "Quetta";
 }
 ```
-**Output**
-```text
-ReferenceError: Cannot access 'city' before initialization
-```
+**Output:** A `ReferenceError` occurs. The exact error message can differ between JavaScript environments.
 
 ## 2. TDZ with const
 
