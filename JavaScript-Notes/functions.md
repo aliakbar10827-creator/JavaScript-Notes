@@ -1,20 +1,48 @@
 # 12. Functions in JavaScript
 
-A function is a reusable block of code that performs a task. Functions help reduce repetition and organize programs.
+**Short definition:** A function is a block of code that does a task. You can use it again whenever you need it.
+
+**Important information:**
+- Functions help you avoid writing the same code again and again.
+- You can give information to a function using parameters and arguments.
+- A function can send a value back using `return`.
+- A function runs when it is called.
 
 ## 12.1 Function declaration
-Creates a named function with the `function` keyword.
+
+**Definition:** A function declaration creates a function using the `function` keyword and gives it a name.
+
+**Syntax:**
+
+```js
+function functionName() {
+  // code
+}
+
+functionName();
+```
+
+**Example:**
 
 ```js
 function greet() {
   console.log("Hello");
 }
 
-greet(); // Hello
+greet();
+```
+
+**Output:**
+
+```text
+Hello
 ```
 
 ## 12.2 Function expression
-A function expression creates a function and assigns it to a variable.
+
+**Definition:** A function expression creates a function and stores it in a variable.
+
+**Example:**
 
 ```js
 const greet = function () {
@@ -24,40 +52,82 @@ const greet = function () {
 greet();
 ```
 
+**Output:**
+
+```text
+Hello
+```
+
+**Important information:** The function is called using the variable name `greet`.
+
 ## 12.3 Arrow function
-An arrow function uses the `=>` syntax.
+
+**Definition:** An arrow function is a shorter way to write a function. It uses the `=>` symbol.
+
+**Example:**
 
 ```js
 const add = (a, b) => {
   return a + b;
 };
 
-console.log(add(10, 5)); // 15
+console.log(add(10, 5));
 ```
 
-For a single expression, an arrow function can use an implicit return:
+**Output:**
+
+```text
+15
+```
+
+**Short arrow function example:**
 
 ```js
 const double = number => number * 2;
-console.log(double(4)); // 8
+
+console.log(double(4));
 ```
 
-Arrow functions do not have their own `this` or `arguments`.
+**Output:**
+
+```text
+8
+```
+
+**Important information:**
+- If there is only one parameter, you can leave out the parentheses.
+- If the function has one expression, you can write it without curly braces and `return`.
+- Arrow functions do not have their own `this` or `arguments`.
 
 ## 12.4 Parameters and arguments
-- Parameters are names in the function definition.
-- Arguments are values supplied when the function is called.
+
+**Definition:**
+- **Parameters** are the names written in the function definition.
+- **Arguments** are the actual values given when the function is called.
+
+**Example:**
 
 ```js
-function add(a, b) { // a and b are parameters
+function add(a, b) {
   return a + b;
 }
 
-console.log(add(10, 20)); // 10 and 20 are arguments
+console.log(add(10, 20));
 ```
 
+**Output:**
+
+```text
+30
+```
+
+**Explanation:** `a` and `b` are parameters. `10` and `20` are arguments.
+
 ## 12.5 `return`
-Returns a value from a function and ends that function's execution.
+
+**Definition:** `return` sends a value back from a function and stops the function.
+
+**Example:**
 
 ```js
 function multiply(a, b) {
@@ -65,36 +135,86 @@ function multiply(a, b) {
 }
 
 const result = multiply(5, 4);
-console.log(result); // 20
+console.log(result);
 ```
 
-If a function has no explicit return value, it returns `undefined`.
+**Output:**
+
+```text
+20
+```
+
+**Important information:**
+- `return` gives a value back to the code that called the function.
+- `console.log()` displays a value in the console.
+- If a function does not return a value, it returns `undefined`.
+
+**Example:**
+
+```js
+function greet() {
+  console.log("Hello");
+}
+
+console.log(greet());
+```
+
+**Output:**
+
+```text
+Hello
+undefined
+```
 
 ## 12.6 Default parameters
-Provide a default value when an argument is omitted or is `undefined`.
+
+**Definition:** A default parameter gives a value to a parameter when no argument is provided, or when the argument is `undefined`.
+
+**Example:**
 
 ```js
 function greet(name = "Guest") {
   console.log(`Hello ${name}`);
 }
 
-greet();      // Hello Guest
-greet("Ali"); // Hello Ali
+greet();
+greet("Ali");
+```
+
+**Output:**
+
+```text
+Hello Guest
+Hello Ali
 ```
 
 ## 12.7 Rest parameters
-Collect remaining arguments into an array using `...`.
+
+**Definition:** A rest parameter collects extra arguments into one array. It uses three dots (`...`).
+
+**Example:**
 
 ```js
 function addAll(...numbers) {
   return numbers.reduce((total, number) => total + number, 0);
 }
 
-console.log(addAll(10, 20, 30)); // 60
+console.log(addAll(10, 20, 30));
 ```
 
+**Output:**
+
+```text
+60
+```
+
+**Important information:** The rest parameter must be the last parameter in the function.
+
 ## 12.8 Callback functions
-A callback is a function passed to another function to be called by it.
+
+**Definition:** A callback is a function passed to another function so that the other function can run it.
+
+**Example:**
 
 ```js
 function greet(callback) {
@@ -109,8 +229,18 @@ function showWelcome() {
 greet(showWelcome);
 ```
 
+**Output:**
+
+```text
+Hello
+Welcome
+```
+
 ## 12.9 Higher-order functions
-A higher-order function accepts a function as an argument, returns a function, or both.
+
+**Definition:** A higher-order function is a function that takes another function as an argument or returns a function.
+
+**Example:**
 
 ```js
 function calculate(a, b, operation) {
@@ -118,11 +248,21 @@ function calculate(a, b, operation) {
 }
 
 const add = (x, y) => x + y;
-console.log(calculate(10, 5, add)); // 15
+
+console.log(calculate(10, 5, add));
+```
+
+**Output:**
+
+```text
+15
 ```
 
 ## 12.10 IIFE
-An Immediately Invoked Function Expression runs as soon as it is created.
+
+**Definition:** IIFE means Immediately Invoked Function Expression. It is a function that runs as soon as it is created.
+
+**Example:**
 
 ```js
 (function () {
@@ -130,8 +270,17 @@ An Immediately Invoked Function Expression runs as soon as it is created.
 })();
 ```
 
+**Output:**
+
+```text
+I run immediately
+```
+
 ## 12.11 Function scope
-Variables declared inside a function are local to that function.
+
+**Definition:** Function scope means variables created inside a function can only be used inside that function.
+
+**Example:**
 
 ```js
 function test() {
@@ -139,12 +288,22 @@ function test() {
   console.log(name);
 }
 
-test(); // Ali
-// console.log(name); // ReferenceError
+test();
 ```
 
+**Output:**
+
+```text
+Ali
+```
+
+**Important information:** Trying to use `name` outside the function causes a `ReferenceError`, because it is only available inside `test()`.
+
 ## 12.12 Lexical scope
-An inner function can access variables from the scope in which it was defined.
+
+**Definition:** Lexical scope means an inner function can use variables from the function around it.
+
+**Example:**
 
 ```js
 function outer() {
@@ -157,61 +316,28 @@ function outer() {
   inner();
 }
 
-outer(); // Ali
+outer();
+```
+
+**Output:**
+
+```text
+Ali
 ```
 
 ## 12.13 Closures
 
-A closure is formed when a function retains access to variables from its outer lexical scope, even after that outer function has finished. Closures are useful for remembering state and creating private data.
+**Definition:** A closure happens when an inner function remembers and can still use variables from its outer function, even after the outer function has finished.
+
+Closures are useful for remembering values and keeping some data private.
 
 A full explanation and examples are in [Topic 19: Closures in JavaScript](../19-closures/README.md).
 
 ## Important function concepts
-- A declaration and a function expression have different hoisting behavior.
+
+- A function declaration and a function expression are written differently and have different hoisting behavior.
 - `return` sends a value back; `console.log()` only displays a value.
-- A callback is passed to another function.
-- A higher-order function works with functions as values.
-- Closures retain access to their lexical environment; they do not simply take a snapshot of a variable.
+- A callback is a function passed to another function.
+- A higher-order function takes a function as an argument or returns a function.
+- A closure remembers access to variables from its outer scope.
 
-## Function parameters with default values
-
-A default parameter is used when an argument is missing or is `undefined`.
-
-```js
-function greet(name = "Guest") {
-  return `Hello, ${name}!`;
-}
-
-console.log(greet("Ali")); // Hello, Ali!
-console.log(greet());      // Hello, Guest!
-```
-
-## Arrow functions
-
-Arrow functions provide a shorter way to write function expressions. If the body contains one expression, its value is returned automatically.
-
-```js
-const square = number => number * number;
-console.log(square(5)); // 25
-
-const add = (a, b) => {
-  return a + b;
-};
-console.log(add(3, 4)); // 7
-```
-
-Arrow functions do not have their own `this` or `arguments`, so they are not interchangeable with regular functions in every situation.
-
-## Callback functions
-
-A callback is a function passed to another function to be called later.
-
-```js
-function processUser(name, callback) {
-  callback(name);
-}
-
-processUser("Ali", function (userName) {
-  console.log(`Welcome, ${userName}`);
-});
-```
