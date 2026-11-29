@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12. Functions in JavaScript</title><style>:root{color-scheme:light;--ink:#182230;--paper:#f5f7fb;--line:#dce2ea;--blue:#2457c5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:#fff;padding:28px max(22px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,38px)}h1,h2,h3{line-height:1.25}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--line)}p,li{color:#344052}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px;line-height:1.55}pre code{color:inherit;background:none;padding:0}code{background:#edf1f7;padding:2px 6px;border-radius:5px;color:#a12b45;font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:#edf2fa}a{color:var(--blue)}footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:#5b6573;font-size:.9rem}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>12. Functions in JavaScript</h1>
+<p>A function is a reusable block of code that performs a task. Functions help reduce repetition and organize programs.</p>
+<h2>12.1 Function declaration</h2>
+<p>Creates a named function with the <code>function</code> keyword.</p>
+<pre><code class="language-js">function greet() {
+  console.log(&quot;Hello&quot;);
+}
+
+greet(); // Hello</code></pre>
+<h2>12.2 Function expression</h2>
+<p>A function expression creates a function and assigns it to a variable.</p>
+<pre><code class="language-js">const greet = function () {
+  console.log(&quot;Hello&quot;);
+};
+
+greet();</code></pre>
+<h2>12.3 Arrow function</h2>
+<p>An arrow function uses the <code>=&gt;</code> syntax.</p>
+<pre><code class="language-js">const add = (a, b) =&gt; {
+  return a + b;
+};
+
+console.log(add(10, 5)); // 15</code></pre>
+<p>For a single expression, an arrow function can use an implicit return:</p>
+<pre><code class="language-js">const double = number =&gt; number * 2;
+console.log(double(4)); // 8</code></pre>
+<p>Arrow functions do not have their own <code>this</code> or <code>arguments</code>.</p>
+<h2>12.4 Parameters and arguments</h2>
+<ul><li>Parameters are names in the function definition.</li><li>Arguments are values supplied when the function is called.</li></ul>
+<pre><code class="language-js">function add(a, b) { // a and b are parameters
+  return a + b;
+}
+
+console.log(add(10, 20)); // 10 and 20 are arguments</code></pre>
+<h2>12.5 <code>return</code></h2>
+<p>Returns a value from a function and ends that function's execution.</p>
+<pre><code class="language-js">function multiply(a, b) {
+  return a * b;
+}
+
+const result = multiply(5, 4);
+console.log(result); // 20</code></pre>
+<p>If a function has no explicit return value, it returns <code>undefined</code>.</p>
+<h2>12.6 Default parameters</h2>
+<p>Provide a default value when an argument is omitted or is <code>undefined</code>.</p>
+<pre><code class="language-js">function greet(name = &quot;Guest&quot;) {
+  console.log(`Hello ${name}`);
+}
+
+greet();      // Hello Guest
+greet(&quot;Ali&quot;); // Hello Ali</code></pre>
+<h2>12.7 Rest parameters</h2>
+<p>Collect remaining arguments into an array using <code>...</code>.</p>
+<pre><code class="language-js">function addAll(...numbers) {
+  return numbers.reduce((total, number) =&gt; total + number, 0);
+}
+
+console.log(addAll(10, 20, 30)); // 60</code></pre>
+<h2>12.8 Callback functions</h2>
+<p>A callback is a function passed to another function to be called by it.</p>
+<pre><code class="language-js">function greet(callback) {
+  console.log(&quot;Hello&quot;);
+  callback();
+}
+
+function showWelcome() {
+  console.log(&quot;Welcome&quot;);
+}
+
+greet(showWelcome);</code></pre>
+<h2>12.9 Higher-order functions</h2>
+<p>A higher-order function accepts a function as an argument, returns a function, or both.</p>
+<pre><code class="language-js">function calculate(a, b, operation) {
+  return operation(a, b);
+}
+
+const add = (x, y) =&gt; x + y;
+console.log(calculate(10, 5, add)); // 15</code></pre>
+<h2>12.10 IIFE</h2>
+<p>An Immediately Invoked Function Expression runs as soon as it is created.</p>
+<pre><code class="language-js">(function () {
+  console.log(&quot;I run immediately&quot;);
+})();</code></pre>
+<h2>12.11 Function scope</h2>
+<p>Variables declared inside a function are local to that function.</p>
+<pre><code class="language-js">function test() {
+  const name = &quot;Ali&quot;;
+  console.log(name);
+}
+
+test(); // Ali
+// console.log(name); // ReferenceError</code></pre>
+<h2>12.12 Lexical scope</h2>
+<p>An inner function can access variables from the scope in which it was defined.</p>
+<pre><code class="language-js">function outer() {
+  const name = &quot;Ali&quot;;
+
+  function inner() {
+    console.log(name);
+  }
+
+  inner();
+}
+
+outer(); // Ali</code></pre>
+<h2>12.13 Closures</h2>
+<p>A closure is formed when a function retains access to variables from its outer lexical scope, even after that outer function has finished. Closures are useful for remembering state and creating private data.</p>
+<p>A full explanation and examples are in <a href="../19-closures/README.md">Topic 19: Closures in JavaScript</a>.</p>
+<h2>Important function concepts</h2>
+<ul><li>A declaration and a function expression have different hoisting behavior.</li><li><code>return</code> sends a value back; <code>console.log()</code> only displays a value.</li><li>A callback is passed to another function.</li><li>A higher-order function works with functions as values.</li><li>Closures retain access to their lexical environment; they do not simply take a snapshot of a variable.</li></ul></article></main><footer>JavaScript Notes · Study and practice the examples.</footer></body></html>
