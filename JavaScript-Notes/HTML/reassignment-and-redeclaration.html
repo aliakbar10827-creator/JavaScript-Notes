@@ -1,16 +1,4 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3. Reassignment and Redeclaration</title><style>
-:root{color-scheme:light;--ink:#182230;--muted:#5b6573;--paper:#f5f7fb;--card:#fff;--line:#dce2ea;--blue:#2457c5}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#14233b;color:#fff;padding:28px max(22px,calc((100% - 900px)/2))}header a{color:#cfe0ff}
-main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,38px)}
-h1,h2,h3{line-height:1.25}h1{font-size:2rem;margin:0 0 8px}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--line)}p,li{color:#344052}
-pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px;line-height:1.55}pre code{color:inherit;background:none;padding:0}
-code{background:#edf1f7;padding:2px 6px;border-radius:5px;color:#a12b45;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:#edf2fa}
-a{color:var(--blue)}footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:.9rem}
-</style></head>
-<body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to notes repository</a></header><main><article class="content"><h1>3. Reassignment and Redeclaration</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3. Reassignment and Redeclaration</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1d2939;font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}header{background:#14233b;color:#fff;padding:25px max(20px,calc((100% - 940px)/2))}header a{color:#cfe0ff}main{max-width:940px;margin:28px auto;padding:0 20px 50px}.content{background:#fff;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,40px)}h1,h2,h3{line-height:1.25}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid #e1e6ee}p,li{color:#344054}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px;line-height:1.55}pre code{background:none;color:inherit;padding:0}code{background:#edf1f7;padding:2px 5px;border-radius:5px;color:#a12b45;font-family:ui-monospace,Consolas,monospace}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border:1px solid #dce2ea;padding:9px 12px;text-align:left}th{background:#edf2fa}a{color:#2457c5}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="index.html">All topics</a></header><main><article class="content"><h1>3. Reassignment and Redeclaration</h1>
 <p>These terms describe two different operations on variables.</p>
 <h2>3.1 Reassignment</h2>
 <p>Reassignment means giving an already-declared variable a new value.</p>
@@ -30,7 +18,7 @@ let size = &quot;small&quot;;
 // let size = &quot;large&quot;; // SyntaxError in the same scope</code></pre>
 <p><code>const</code> also cannot be redeclared in the same scope.</p>
 <h2>3.3 Comparison</h2>
-<table><tr><th>Action</th><th><code>var</code></th><th><code>let</code></th><th><code>const</code></th></tr><tr><td>Reassignment</td><td>Allowed</td><td>Allowed</td><td>Not allowed</td></tr><tr><td>Same-scope redeclaration</td><td>Allowed</td><td>Not allowed</td><td>Not allowed</td></tr></table>
+<div class='table-wrap'><table><tr><th>Action</th><th><code>var</code></th><th><code>let</code></th><th><code>const</code></th></tr><tr><td>Reassignment</td><td>Allowed</td><td>Allowed</td><td>Not allowed</td></tr><tr><td>Same-scope redeclaration</td><td>Allowed</td><td>Not allowed</td><td>Not allowed</td></tr></table></div>
 <h2>3.4 Different blocks are different scopes</h2>
 <p>A <code>let</code> or <code>const</code> name can be declared again in a separate block.</p>
 <pre><code class="language-js">let value = 10;
@@ -41,4 +29,19 @@ let size = &quot;small&quot;;
 }
 
 console.log(value); // 10</code></pre>
-<p>Remember: reassignment changes a value; redeclaration creates another declaration.</p></article></main><footer>JavaScript Notes · Study and practice the examples.</footer></body></html>
+<p>Remember: reassignment changes a value; redeclaration creates another declaration.</p>
+<h2>More examples</h2>
+<p>Reassignment changes the value stored by an existing variable. It does not create a new variable.</p>
+<pre><code class="language-js">let points = 10;
+points = 25; // reassignment
+
+const player = { name: &quot;Ali&quot; };
+player.name = &quot;Sara&quot;; // allowed: changing an object property
+// player = {}; // not allowed: reassigning a const binding</code></pre>
+<p>Redeclaration means declaring a variable with the same name again in the same scope. <code>let</code> and <code>const</code> do not allow this; <code>var</code> does.</p>
+<pre><code class="language-js">var count = 1;
+var count = 2; // allowed
+
+let total = 1;
+// let total = 2; // SyntaxError in the same scope</code></pre>
+<p>You can declare a <code>let</code> variable again in a different nested block because that is a different scope.</p></article></main></body></html>
