@@ -1,76 +1,140 @@
-# 16. Spread and Rest Syntax
+# Spread and Rest Syntax in JavaScript
 
-Both use `...`, but their purpose depends on where they appear.
+**Definition:** Spread and rest syntax both use three dots (`...`), but their jobs are different.
 
-## 16.1 Spread syntax
+- **Spread** expands values from an array or object.
+- **Rest** collects remaining values into an array or object.
 
-Spread expands an iterable or object into individual elements or properties.
-
-### Arrays
+## 1. Spread with arrays
 
 ```js
 const first = [1, 2];
 const second = [3, 4];
 
 const combined = [...first, ...second];
-console.log(combined); // [1, 2, 3, 4]
+
+console.log(combined);
+```
+**Output**
+```text
+[1, 2, 3, 4]
 ```
 
-### Objects
+## 2. Copying an array
 
 ```js
-const user = { name: "Ali" };
-const updatedUser = { ...user, age: 16 };
+const fruits = ["Apple", "Mango"];
+const copy = [...fruits];
+
+copy.push("Banana");
+
+console.log(fruits);
+console.log(copy);
+```
+**Output**
+```text
+["Apple", "Mango"]
+["Apple", "Mango", "Banana"]
+```
+
+Spread creates a shallow copy. Nested objects inside the array are still shared.
+
+## 3. Spread with objects
+
+```js
+const user = { name: "Ali", age: 16 };
+const updatedUser = { ...user, city: "Quetta" };
 
 console.log(updatedUser);
 ```
-
-Spread makes a shallow copy, not a deep copy.
-
-## 16.2 Rest parameters
-
-Rest collects remaining function arguments into an array.
-
-```js
-function sum(...numbers) {
-  return numbers.reduce((total, number) => total + number, 0);
-}
-
-console.log(sum(1, 2, 3)); // 6
+**Output**
+```text
+{ name: "Ali", age: 16, city: "Quetta" }
 ```
 
-## 16.3 Rest in destructuring
+If the same property is provided more than once, the later value overwrites the earlier one.
 
 ```js
-const [first, ...others] = [10, 20, 30, 40];
+const user = { name: "Ali", age: 16 };
+const updated = { ...user, age: 17 };
 
-console.log(first);  // 10
-console.log(others); // [20, 30, 40]
+console.log(updated.age);
+```
+**Output**
+```text
+17
 ```
 
-## 16.4 Difference
+## 4. Spread in function calls
 
-- Spread expands values.
-- Rest collects remaining values.
-
-## 16.5 Spread with function calls
-
-Spread can pass array elements as separate function arguments.
+Spread expands an array into separate function arguments.
 
 ```js
 const scores = [75, 88, 92];
 
-console.log(Math.max(...scores)); // 92
+console.log(Math.max(...scores));
+```
+**Output**
+```text
+92
 ```
 
-## 16.6 Rest in object destructuring
+## 5. Rest parameters
+
+Rest collects the remaining function arguments into one array.
 
 ```js
-const student = { name: "Ali", age: 16, city: "Quetta" };
-const { name, ...otherDetails } = student;
+function addNumbers(...numbers) {
+  console.log(numbers);
+  return numbers.reduce((total, number) => total + number, 0);
+}
 
-console.log(name); // "Ali"
-console.log(otherDetails); // { age: 16, city: "Quetta" }
+console.log(addNumbers(10, 20, 30));
+```
+**Output**
+```text
+[10, 20, 30]
+60
 ```
 
-A rest parameter in a function must be the last parameter. Spread expands values; rest collects remaining values.
+## 6. Rest with other parameters
+
+```js
+function showNames(firstName, ...otherNames) {
+  console.log(firstName);
+  console.log(otherNames);
+}
+
+showNames("Ali", "Ahmed", "Sara", "Usman");
+```
+**Output**
+```text
+Ali
+["Ahmed", "Sara", "Usman"]
+```
+
+A rest parameter must be the last parameter in a function.
+
+## 7. Rest in destructuring
+
+```js
+const [first, ...others] = [10, 20, 30, 40];
+
+console.log(first);
+console.log(others);
+```
+**Output**
+```text
+10
+[20, 30, 40]
+```
+
+## Difference
+
+| Spread | Rest |
+|---|---|
+| Expands values | Collects remaining values |
+| Used in array/object literals and function calls | Used in function parameters and destructuring |
+| Think: open or unpack | Think: gather or collect |
+
+**Related topic:** [Destructuring](./destructuring.md).
