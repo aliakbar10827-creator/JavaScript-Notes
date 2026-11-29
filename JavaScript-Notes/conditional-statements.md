@@ -1,35 +1,29 @@
-# 10. Conditional Statements
+# Conditional Statements in JavaScript
 
-**Short definition:** Conditional statements help JavaScript make decisions. They run different code depending on whether a condition is true or false.
+**Definition:** Conditional statements allow JavaScript to make decisions. They run different code depending on whether a condition is true or false.
 
-## 10.1 `if`
+## 1. if
 
-**Definition:** The `if` statement runs code only when its condition is true.
-
-**Example:**
+The `if` statement runs its block only when the condition is truthy.
 
 ```js
-let age = 20;
+const age = 20;
 
 if (age >= 18) {
   console.log("You are an adult");
 }
 ```
-
-**Output:**
-
+**Output**
 ```text
 You are an adult
 ```
 
-## 10.2 `if...else`
+## 2. if...else
 
-**Definition:** The `if...else` statement runs one block if the condition is true, and another block if it is false.
-
-**Example:**
+Runs one block if the condition is truthy and another if it is falsy.
 
 ```js
-let age = 15;
+const age = 15;
 
 if (age >= 18) {
   console.log("Adult");
@@ -37,21 +31,17 @@ if (age >= 18) {
   console.log("Minor");
 }
 ```
-
-**Output:**
-
+**Output**
 ```text
 Minor
 ```
 
-## 10.3 `else if`
+## 3. else if
 
-**Definition:** Use `else if` when you want to check more than one condition. JavaScript runs the first block whose condition is true.
-
-**Example:**
+Use `else if` to check several conditions. The first truthy condition's block runs; later conditions are skipped.
 
 ```js
-let marks = 75;
+const marks = 75;
 
 if (marks >= 90) {
   console.log("A Grade");
@@ -61,22 +51,18 @@ if (marks >= 90) {
   console.log("Needs improvement");
 }
 ```
-
-**Output:**
-
+**Output**
 ```text
 B Grade
 ```
 
-## 10.4 Nested `if`
+## 4. Nested if
 
-**Definition:** A nested `if` is an `if` statement placed inside another `if` statement.
-
-**Example:**
+A nested `if` is an `if` statement inside another `if` statement.
 
 ```js
-let age = 20;
-let hasID = true;
+const age = 20;
+const hasID = true;
 
 if (age >= 18) {
   if (hasID) {
@@ -84,21 +70,17 @@ if (age >= 18) {
   }
 }
 ```
-
-**Output:**
-
+**Output**
 ```text
 You can enter
 ```
 
-## 10.5 `switch`
+## 5. switch
 
-**Definition:** A `switch` statement checks one value against different cases and runs the matching case.
-
-**Example:**
+A `switch` statement compares one expression with different `case` values.
 
 ```js
-let day = 2;
+const day = 2;
 
 switch (day) {
   case 1:
@@ -111,52 +93,41 @@ switch (day) {
     console.log("Invalid day");
 }
 ```
-
-**Output:**
-
+**Output**
 ```text
 Tuesday
 ```
 
-**Important points:**
-- `case` gives a value to check.
-- `break` stops the switch after a matching case runs.
+- `case` gives a value to compare.
+- `break` exits the switch.
 - `default` runs when no case matches.
+- Without `break`, execution can continue into the next case (fall-through).
 
-## 10.6 Ternary operator
+## 6. Ternary operator
 
-**Definition:** The ternary operator is a short way to choose between two values using a condition.
+The ternary operator is a short expression for choosing between two values.
 
-**Syntax:**
-
+**Syntax**
 ```js
 condition ? valueIfTrue : valueIfFalse;
 ```
 
-**Example:**
-
 ```js
-let age = 20;
-let result = age >= 18 ? "Adult" : "Minor";
+const age = 20;
+const result = age >= 18 ? "Adult" : "Minor";
 
 console.log(result);
 ```
-
-**Output:**
-
+**Output**
 ```text
 Adult
 ```
 
-## 10.7 Truthy and falsy conditions
+## 7. Truthy and falsy values
 
-**Definition:** JavaScript treats some values as true and some as false when they are used in a condition.
+JavaScript converts a condition to a Boolean when checking it.
 
-**Important points:**
-- Falsy values include `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, and `NaN`.
-- Most other values are truthy, including empty arrays `[]` and empty objects `{}`.
-
-**Example:**
+Falsy values are `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, and `NaN`. All other values are truthy, including `[]` and `{}`.
 
 ```js
 const username = "";
@@ -167,25 +138,16 @@ if (username) {
   console.log("Please enter a username");
 }
 ```
-
-**Output:**
-
+**Output**
 ```text
 Please enter a username
 ```
 
-**Explanation:** An empty string (`""`) is falsy, so the `else` block runs.
+## 8. Combining conditions
 
-## 10.8 Combining conditions
-
-**Definition:** You can use logical operators to check more than one condition at the same time.
-
-**Important points:**
-- `&&` (AND): Both conditions must be true.
-- `||` (OR): At least one condition must be true.
-- `!` (NOT): Changes true to false or false to true.
-
-**Example:**
+- `&&` (AND): both sides must be truthy.
+- `||` (OR): at least one side must be truthy.
+- `!` (NOT): reverses truthiness.
 
 ```js
 const age = 20;
@@ -195,16 +157,15 @@ if (age >= 18 && hasTicket) {
   console.log("Entry allowed");
 }
 ```
-
-**Output:**
-
+**Output**
 ```text
 Entry allowed
 ```
 
 ## Important rules
 
-- JavaScript checks the condition before running its code block.
-- Use `===` to compare values in most cases.
-- In an `if...else if` chain, the first true condition runs.
-- Use curly braces `{}` to group the code inside each block.
+- JavaScript checks the condition before running an `if` block.
+- Use `===` for strict comparisons in most cases.
+- In an `if...else if` chain, only the first truthy branch runs.
+- Use curly braces to group statements clearly.
+- A condition can use any value; JavaScript converts it to a Boolean for the decision.
