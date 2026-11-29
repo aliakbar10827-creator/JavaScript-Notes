@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8. Operators in JavaScript</title><style>:root{color-scheme:light;--ink:#182230;--paper:#f5f7fb;--line:#dce2ea;--blue:#2457c5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:#fff;padding:28px max(22px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,38px)}h1,h2,h3{line-height:1.25}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--line)}p,li{color:#344052}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px;line-height:1.55}pre code{color:inherit;background:none;padding:0}code{background:#edf1f7;padding:2px 6px;border-radius:5px;color:#a12b45;font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:#edf2fa}a{color:var(--blue)}footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:#5b6573;font-size:.9rem}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>8. Operators in JavaScript</h1>
+<p>Operators are symbols used to perform operations on values and variables, such as calculations, comparisons, assignments, and logical decisions.</p>
+<h2>8.1 Arithmetic operators</h2>
+<p>Arithmetic operators perform mathematical calculations.</p>
+<table><tr><th>Operator</th><th>Meaning</th></tr><tr><td><code>+</code></td><td>Addition</td></tr><tr><td><code>-</code></td><td>Subtraction</td></tr><tr><td><code>*</code></td><td>Multiplication</td></tr><tr><td><code>/</code></td><td>Division</td></tr><tr><td><code>%</code></td><td>Remainder (modulus)</td></tr><tr><td><code>**</code></td><td>Exponentiation</td></tr></table>
+<pre><code class="language-js">let a = 10;
+let b = 3;
+
+console.log(a + b); // 13
+console.log(a - b); // 7
+console.log(a * b); // 30
+console.log(a / b); // 3.3333333333333335
+console.log(a % b); // 1
+console.log(2 ** 3); // 8</code></pre>
+<h2>8.2 Assignment operators</h2>
+<p>Assignment operators assign or update values.</p>
+<table><tr><th>Operator</th><th>Example</th><th>Equivalent</th></tr><tr><td><code>=</code></td><td><code>a = 10</code></td><td>Assign 10</td></tr><tr><td><code>+=</code></td><td><code>a += 5</code></td><td><code>a = a + 5</code></td></tr><tr><td><code>-=</code></td><td><code>a -= 5</code></td><td><code>a = a - 5</code></td></tr><tr><td><code>*=</code></td><td><code>a *= 5</code></td><td><code>a = a * 5</code></td></tr><tr><td><code>/=</code></td><td><code>a /= 5</code></td><td><code>a = a / 5</code></td></tr><tr><td><code>%=</code></td><td><code>a %= 5</code></td><td><code>a = a % 5</code></td></tr></table>
+<pre><code class="language-js">let total = 10;
+total += 5;
+console.log(total); // 15
+total -= 3;
+console.log(total); // 12</code></pre>
+<h2>8.3 Comparison operators</h2>
+<p>Comparison operators return a Boolean (<code>true</code> or <code>false</code>).</p>
+<table><tr><th>Operator</th><th>Meaning</th></tr><tr><td><code>==</code></td><td>Equal after type conversion may occur</td></tr><tr><td><code>===</code></td><td>Strict equality (value and type)</td></tr><tr><td><code>!=</code></td><td>Not equal (with coercion)</td></tr><tr><td><code>!==</code></td><td>Strict not equal</td></tr><tr><td><code>&gt;</code></td><td>Greater than</td></tr><tr><td><code>&lt;</code></td><td>Less than</td></tr><tr><td><code>&gt;=</code></td><td>Greater than or equal</td></tr><tr><td><code>&lt;=</code></td><td>Less than or equal</td></tr></table>
+<pre><code class="language-js">console.log(10 == &quot;10&quot;);  // true
+console.log(10 === &quot;10&quot;); // false
+console.log(10 !== &quot;10&quot;); // true
+console.log(5 &lt; 10);      // true</code></pre>
+<p>Prefer <code>===</code> and <code>!==</code> in most code.</p>
+<h2>8.4 Logical operators</h2>
+<p>Logical operators combine or reverse conditions.</p>
+<table><tr><th>Operator</th><th>Meaning</th></tr><tr><td><code>&amp;&amp;</code></td><td>AND: both sides must be truthy</td></tr><tr><td>`</td><td></td><td>`</td><td>OR: returns the first truthy operand</td></tr><tr><td><code>!</code></td><td>NOT: converts to Boolean and reverses it</td></tr></table>
+<pre><code class="language-js">let age = 20;
+console.log(age &gt; 18 &amp;&amp; age &lt; 30); // true
+console.log(age &gt; 25 || age &lt; 30); // true
+console.log(!(age &gt; 18));          // false</code></pre>
+<p>Note: <code>&amp;&amp;</code> and <code>||</code> return operand values, not necessarily <code>true</code> or <code>false</code>.</p>
+<h2>8.5 Increment and decrement</h2>
+<p><code>++</code> increases a numeric variable by 1; <code>--</code> decreases it by 1.</p>
+<ul><li><code>++a</code> (pre-increment): updates first, then returns the new value.</li><li><code>a++</code> (post-increment): returns the old value, then updates.</li><li>The same rule applies to <code>--</code>.</li></ul>
+<pre><code class="language-js">let a = 5;
+
+console.log(++a); // 6
+console.log(a++); // 6
+console.log(--a); // 6
+console.log(a--); // 6
+console.log(a);   // 5</code></pre>
+<h2>8.6 Ternary operator</h2>
+<p>The ternary operator is a short expression for choosing between two values.</p>
+<p>Syntax:</p>
+<pre><code class="language-js">condition ? valueIfTrue : valueIfFalse;</code></pre>
+<pre><code class="language-js">let age = 20;
+let result = age &gt;= 18 ? &quot;Adult&quot; : &quot;Minor&quot;;
+console.log(result); // Adult</code></pre>
+<h2>8.7 Nullish coalescing (<code>??</code>)</h2>
+<p>Returns the right-hand value only when the left-hand value is <code>null</code> or <code>undefined</code>.</p>
+<pre><code class="language-js">let username = null;
+console.log(username ?? &quot;Guest&quot;); // Guest
+
+console.log(0 ?? 10);      // 0
+console.log(false ?? true); // false
+console.log(&quot;&quot; ?? &quot;Hello&quot;); // &quot;&quot;</code></pre>
+<h2>8.8 Optional chaining (<code>?.</code>)</h2>
+<p>Safely accesses a property or method when the value before <code>?.</code> may be <code>null</code> or <code>undefined</code>.</p>
+<pre><code class="language-js">const user = { name: &quot;Ali&quot; };
+
+console.log(user.name);         // Ali
+console.log(user.address?.city); // undefined</code></pre>
+<p>Without optional chaining, trying to access a property of <code>undefined</code> or <code>null</code> throws a <code>TypeError</code>.</p>
+<h2>8.9 Other useful operator groups</h2>
+<ul><li>Bitwise: <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>&gt;&gt;&gt;</code></li><li><code>typeof</code>: checks a value's type.</li><li><code>in</code>: checks whether a property exists in an object.</li><li><code>instanceof</code>: checks whether an object is an instance of a constructor.</li><li>Spread/rest syntax (<code>...</code>): used in arrays, objects, and function parameters (covered in its own topic).</li></ul>
+<pre><code class="language-js">console.log(typeof &quot;hello&quot;); // string
+console.log(&quot;name&quot; in { name: &quot;Ali&quot; }); // true</code></pre></article></main><footer>JavaScript Notes · Study and practice the examples.</footer></body></html>
