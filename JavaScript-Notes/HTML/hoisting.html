@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5. Hoisting in JavaScript</title><style>:root{color-scheme:light;--ink:#182230;--paper:#f5f7fb;--line:#dce2ea;--blue:#2457c5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:#fff;padding:28px max(22px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,38px)}h1,h2,h3{line-height:1.25}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--line)}p,li{color:#344052}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px;line-height:1.55}pre code{color:inherit;background:none;padding:0}code{background:#edf1f7;padding:2px 6px;border-radius:5px;color:#a12b45;font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:#edf2fa}a{color:var(--blue)}footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:#5b6573;font-size:.9rem}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>5. Hoisting in JavaScript</h1>
+<p>Hoisting describes how JavaScript processes declarations before executing code in a scope. It does not mean that source-code lines are physically moved.</p>
+<h2>5.1 <code>var</code> hoisting</h2>
+<p>A <code>var</code> declaration is hoisted and initialized with <code>undefined</code>.</p>
+<pre><code class="language-js">console.log(value); // undefined
+var value = 10;</code></pre>
+<p>Conceptually:</p>
+<pre><code class="language-js">var value;
+console.log(value);
+value = 10;</code></pre>
+<h2>5.2 <code>let</code> and <code>const</code> hoisting</h2>
+<p>Their declarations are also processed before execution, but they remain uninitialized in the Temporal Dead Zone until the declaration is reached.</p>
+<pre><code class="language-js">// console.log(age); // ReferenceError
+let age = 16;</code></pre>
+<h2>5.3 Function declaration hoisting</h2>
+<p>A function declaration can generally be called before its declaration in the same scope.</p>
+<pre><code class="language-js">sayHello(); // Hello
+
+function sayHello() {
+  console.log(&quot;Hello&quot;);
+}</code></pre>
+<h2>5.4 Function expressions</h2>
+<p>A function expression assigned to <code>let</code> or <code>const</code> cannot be called before the variable is initialized.</p>
+<pre><code class="language-js">// greet(); // ReferenceError
+const greet = function () {
+  console.log(&quot;Hi&quot;);
+};
+
+greet(); // Hi</code></pre>
+<h2>5.5 Comparison</h2>
+<table><tr><th>Declaration</th><th>Hoisted?</th><th>Initialized for early use?</th><th>Early access</th></tr><tr><td><code>var</code></td><td>Yes</td><td>Yes, as <code>undefined</code></td><td><code>undefined</code></td></tr><tr><td><code>let</code></td><td>Yes</td><td>No</td><td>ReferenceError</td></tr><tr><td><code>const</code></td><td>Yes</td><td>No</td><td>ReferenceError</td></tr><tr><td>Function declaration</td><td>Yes</td><td>Function is available</td><td>Can be called</td></tr></table>
+<h2>Important</h2>
+<p>Declare variables before using them. Understanding hoisting helps explain JavaScript behavior, but relying on early access makes code harder to read.</p>
+<p>---</p>
+<h2>Additional detailed notes from the earlier hoisting/TDZ file</h2>
+<h1>3. Hoisting and Temporal Dead Zone (TDZ)</h1>
+<h2>3.1 Hoisting</h2>
+<p>Hoisting describes how JavaScript processes declarations before executing code in a scope. It does not mean that JavaScript physically moves source-code lines.</p>
+<h3><code>var</code> hoisting</h3>
+<p>A <code>var</code> declaration is hoisted and initialized with <code>undefined</code>.</p>
+<pre><code class="language-js">console.log(value); // undefined
+var value = 10;</code></pre>
+<p>Conceptually, this behaves like:</p>
+<pre><code class="language-js">var value;
+console.log(value);
+value = 10;</code></pre>
+<h3><code>let</code> and <code>const</code> hoisting</h3>
+<p><code>let</code> and <code>const</code> declarations are also hoisted, but they are not initialized for use until execution reaches their declaration.</p>
+<pre><code class="language-js">// console.log(age); // ReferenceError
+let age = 16;</code></pre>
+<h2>3.2 Temporal Dead Zone (TDZ)</h2>
+<p>The TDZ is the period from entering a scope until a <code>let</code> or <code>const</code> declaration is initialized. Accessing the variable during this period causes a ReferenceError.</p>
+<pre><code class="language-js">{
+  // TDZ for city begins when this block is entered
+  // console.log(city); // ReferenceError
+  let city = &quot;Quetta&quot;;
+  console.log(city); // Quetta
+}</code></pre>
+<h2>3.3 Hoisting comparison</h2>
+<table><tr><th>Declaration</th><th>Hoisted?</th><th>Initialized before declaration runs?</th><th>Early access</th></tr><tr><td><code>var</code></td><td>Yes</td><td>Yes, with <code>undefined</code></td><td>Returns <code>undefined</code></td></tr><tr><td><code>let</code></td><td>Yes</td><td>No</td><td>ReferenceError</td></tr><tr><td><code>const</code></td><td>Yes</td><td>No</td><td>ReferenceError</td></tr><tr><td>Function declaration</td><td>Yes, including function body availability</td><td>Yes</td><td>Can generally be called before its declaration</td></tr></table>
+<h2>3.4 Function declaration vs function expression</h2>
+<pre><code class="language-js">sayHello(); // Works
+
+function sayHello() {
+  console.log(&quot;Hello&quot;);
+}</code></pre>
+<p>A function expression assigned to <code>const</code> cannot be used before the declaration is initialized:</p>
+<pre><code class="language-js">// greet(); // ReferenceError
+const greet = function () {
+  console.log(&quot;Hi&quot;);
+};</code></pre>
+<h2>3.5 Important points</h2>
+<ul><li>Hoisting is about declaration processing, not moving code.</li><li><code>var</code> is initialized to <code>undefined</code>.</li><li><code>let</code> and <code>const</code> are inaccessible during the TDZ.</li><li><code>const</code> must have an initializer.</li><li>Good practice: declare variables before using them.</li></ul></article></main><footer>JavaScript Notes · Study and practice the examples.</footer></body></html>
