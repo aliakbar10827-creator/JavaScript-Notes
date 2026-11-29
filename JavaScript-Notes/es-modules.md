@@ -1,4 +1,4 @@
-# 31. ES Modules
+# ES Modules
 
 **Short definition:** ES Modules let you split JavaScript code into separate files and use code from one file in another.
 
@@ -8,7 +8,7 @@
 - Modules help keep code organized and easier to manage.
 - In a browser, use `<script type="module">` to load a JavaScript module.
 
-## 31.1 Named export
+## Named export
 
 **Definition:** A named export lets you share one or more items by their names.
 
@@ -40,7 +40,7 @@ console.log(pi);
 
 **Important information:** Use curly braces `{}` when importing named exports. The names must match the exported names unless you rename them.
 
-## 31.2 Default export
+## Default export
 
 **Definition:** A default export is the main item a file shares. A file can have only one default export.
 
@@ -68,7 +68,7 @@ Hello Ali
 
 **Important information:** You do not need curly braces when importing a default export. You can choose the name used for the import.
 
-## 31.3 Important points
+## Important points
 
 - **Own scope:** Variables inside a module are not automatically available in other files.
 - **Named exports:** Import them using their names inside curly braces.
@@ -76,7 +76,7 @@ Hello Ali
 - **Browser use:** Add `type="module"` to the script tag.
 - **File paths:** Import paths usually include the file name and extension, such as `"./math.js"`.
 
-## 31.4 Renaming imports
+## Renaming imports
 
 **Definition:** Use `as` to give an imported named item a different name in your file.
 
@@ -96,7 +96,7 @@ console.log(sumNumbers(4, 5));
 
 **Explanation:** The function is named `add` in `math.js`, but we use the name `sumNumbers` in this file.
 
-## 31.5 Importing everything as a namespace
+## Importing everything as a namespace
 
 **Definition:** Use `import * as` to bring all named exports from a file together under one name.
 
@@ -118,7 +118,7 @@ console.log(math.pi);
 
 **Explanation:** The name `math` is used to access the exported items, such as `math.add` and `math.pi`.
 
-## 31.6 Using modules in an HTML page
+## Using modules in an HTML page
 
 **Definition:** Use `type="module"` in the HTML script tag to load a JavaScript file as a module.
 
