@@ -1,59 +1,74 @@
-# 20. The `this` Keyword
+# The this Keyword in JavaScript
 
-The value of `this` depends mainly on how a function is called.
+**`this`** refers to the value connected to the way a function is called. Its value can change depending on the call.
 
-## 20.1 Object method
+## 1. this inside an object method
 
-When a function is called as a method of an object, `this` normally refers to the object before the dot.
+When a method is called through an object, `this` normally refers to that object.
 
-```js
+```javascript
 const user = {
-  name: "Ali",
-  greet() {
-    console.log(this.name);
-  }
+    name: "Ali",
+    greet() {
+        console.log(this.name);
+    }
 };
 
-user.greet(); // Ali
+user.greet();
 ```
 
-## 20.2 Regular function
+**Output:**
+```
+Ali
+```
+
+## 2. this inside a regular function
 
 In strict mode, a regular function called by itself has `this` set to `undefined`.
 
-```js
+```javascript
 "use strict";
 
 function showThis() {
-  console.log(this);
+    console.log(this);
 }
 
-showThis(); // undefined
+showThis();
 ```
 
-## 20.3 Arrow functions
+**Output:**
+```
+undefined
+```
 
-Arrow functions do not create their own `this`. They use `this` from the surrounding lexical scope.
+## 3. this inside an arrow function
 
-```js
+Arrow functions do not create their own `this`. They use `this` from the surrounding scope.
+
+```javascript
 const user = {
-  name: "Ali",
-  greet() {
-    const show = () => console.log(this.name);
-    show();
-  }
+    name: "Ali",
+    greet() {
+        const show = () => console.log(this.name);
+        show();
+    }
 };
 
-user.greet(); // Ali
+user.greet();
 ```
 
-## 20.4 `call()`, `apply()`, and `bind()`
+**Output:**
+```
+Ali
+```
+
+## 4. call(), apply(), and bind()
 
 These methods can set `this` for regular functions.
 
-```js
+```javascript
 function introduce(city) {
-  console.log(`${this.name} from ${city}`);
+    console.log(`${this.name} from ${city}`);
 }
 
 const user = { name: "Ali" };
@@ -65,21 +80,36 @@ const bound = introduce.bind(user);
 bound("Quetta");
 ```
 
-Arrow functions cannot have their `this` changed using these methods.
+**Output:**
+```
+Ali from Quetta
+Ali from Quetta
+Ali from Quetta
+```
 
-## 20.5 Constructor calls
+## 5. this with a constructor
 
-When a regular function is called with `new`, JavaScript creates a new object and sets `this` to that object during the constructor call.
+When a function is called with `new`, `this` refers to the new object being created.
 
-```js
+```javascript
 function Student(name) {
-  this.name = name;
+    this.name = name;
 }
 
 const student = new Student("Ali");
-console.log(student.name); // "Ali"
+console.log(student.name);
 ```
 
-## 20.6 Common reminder
+**Output:**
+```
+Ali
+```
 
-The value of `this` is determined by the call style, not simply by where a regular function is written. Arrow functions inherit `this` from their surrounding lexical scope.
+## 6. Important rules
+
+- In an object method, `this` usually refers to the object before the dot.
+- In a strict-mode regular function called alone, `this` is `undefined`.
+- Arrow functions use `this` from their surrounding scope.
+- `call()`, `apply()`, and `bind()` can set `this` for regular functions.
+- A constructor called with `new` uses `this` for the new object.
+
