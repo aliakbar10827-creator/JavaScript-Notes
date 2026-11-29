@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7. Primitive and Reference Data Types</title><style>body{margin:0;background:#f5f7fb;color:#182230;font:16px/1.7 system-ui}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,38px)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}code{font-family:monospace}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:8px}li,p{color:#344052}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>7. Primitive and Reference Data Types</h1>
+<p>JavaScript values are commonly explained as primitive values and objects (reference values).</p>
+<h2>7.1 Primitive types</h2>
+<p>Primitive values are immutable values. The primitive types are:</p>
+<ul><li>`string`</li><li>`number`</li><li>`bigint`</li><li>`boolean`</li><li>`undefined`</li><li>`symbol`</li><li>`null`</li></ul>
+<pre><code class="language-js">let name = &quot;Ali&quot;;
+let age = 20;
+let isStudent = true;
+let emptyValue = null;
+
+console.log(typeof name);       // string
+console.log(typeof age);        // number
+console.log(typeof isStudent);  // boolean
+console.log(typeof emptyValue); // object (historic JavaScript behavior)</code></pre>
+<p>`typeof null` returning `&quot;object&quot;` is a long-standing language quirk; `null` is a primitive value.</p>
+<h2>7.2 Reference values (objects)</h2>
+<p>Objects are values that can contain properties. Common examples include:</p>
+<ul><li>Objects</li><li>Arrays</li><li>Functions</li><li>Dates</li><li>Maps and Sets</li></ul>
+<pre><code class="language-js">const person = { name: &quot;Ali&quot;, age: 20 };
+const colors = [&quot;red&quot;, &quot;blue&quot;];
+
+console.log(person.name); // Ali
+console.log(colors[0]);   // red</code></pre>
+<h2>7.3 Copying primitive values</h2>
+<p>A primitive value is copied as a value.</p>
+<pre><code class="language-js">let a = 10;
+let b = a;
+
+b = 20;
+
+console.log(a); // 10
+console.log(b); // 20</code></pre>
+<p>Changing `b` does not change `a`.</p>
+<h2>7.4 Copying object references</h2>
+<p>When an object is assigned to another variable, both variables refer to the same object.</p>
+<pre><code class="language-js">const first = { score: 10 };
+const second = first;
+
+second.score = 50;
+
+console.log(first.score); // 50
+console.log(second.score); // 50</code></pre>
+<h2>7.5 Comparing objects</h2>
+<p>Objects are compared by identity, not by checking whether their contents look the same.</p>
+<pre><code class="language-js">console.log({} === {}); // false
+
+const one = { id: 1 };
+const two = one;
+
+console.log(one === two); // true</code></pre>
+<h2>Important</h2>
+<ul><li>Primitive values are immutable.</li><li>Objects can be mutated.</li><li>Assigning an object to another variable copies the reference, not a separate object.</li><li>`const` prevents reassignment of the binding, not mutation of an object.</li></ul></article></main></body></html>
