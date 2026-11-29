@@ -42,3 +42,28 @@ let age = 20;
 - The TDZ starts when the scope is entered, not simply at the line before the declaration.
 - The variable becomes usable after its declaration is evaluated.
 - `var` does not have this TDZ behavior.
+
+## How to avoid TDZ errors
+
+Declare variables near the place where they are first needed, and initialize `let` and `const` variables before reading them.
+
+```js
+// console.log(price); // ReferenceError
+let price = 500;
+
+console.log(price); // 500
+```
+
+The TDZ applies to each block scope. A variable declared in an inner block can shadow an outer variable, and the inner variable's TDZ can affect access inside that block.
+
+```js
+const item = "book";
+
+{
+  // console.log(item); // ReferenceError: inner item is still in its TDZ
+  let item = "pen";
+  console.log(item); // "pen"
+}
+```
+
+The TDZ is a runtime behavior for lexical declarations; it is not the same as a variable being assigned the value `undefined`.
