@@ -4,6 +4,21 @@ An array stores an ordered collection of values. Arrays are objects and use zero
 
 ## 10.1 Creating arrays
 
+**Definition:** An array is a special variable that stores multiple values in a single variable. Arrays are written using square brackets `[]`, and values are separated by commas.
+
+**Syntax:**
+
+```js
+const arrayName = [value1, value2, value3];
+```
+
+**Important information:**
+- Arrays can store multiple values in one variable.
+- Arrays can contain strings, numbers, and other data types.
+- An empty array is written as `[]`.
+
+**Example:**
+
 ```js
 const fruits = ["Apple", "Mango", "Banana"];
 const numbers = [10, 20, 30];
@@ -11,6 +26,21 @@ const empty = [];
 ```
 
 ## 10.2 Accessing elements
+
+**Definition:** Accessing elements means retrieving a particular value from an array using its index number.
+
+**Syntax:**
+
+```js
+arrayName[index];
+```
+
+**Important information:**
+- Array indexes start from `0`, not `1`.
+- The first element has index `0`, and the second element has index `1`.
+- The `length` property tells us how many elements an array contains.
+
+**Example:**
 
 ```js
 const fruits = ["Apple", "Mango", "Banana"];
@@ -22,6 +52,21 @@ console.log(fruits.length); // 3
 
 ## 10.3 Updating elements
 
+**Definition:** Updating elements means changing an existing value in an array by assigning a new value to its index.
+
+**Syntax:**
+
+```js
+arrayName[index] = newValue;
+```
+
+**Important information:**
+- You can change an existing array element by using its index.
+- An array declared with `const` can still have its elements changed.
+- You cannot reassign the entire `const` array to a new array.
+
+**Example:**
+
 ```js
 const fruits = ["Apple", "Mango"];
 fruits[1] = "Orange";
@@ -29,17 +74,42 @@ fruits[1] = "Orange";
 console.log(fruits); // ["Apple", "Orange"]
 ```
 
-The array can be changed even though it is declared with `const`.
-
 ## 10.4 Adding and removing elements
+
+**Definition:** JavaScript provides array methods to add new elements and remove existing elements from an array.
+
+**Important methods:**
+
+| Method | Purpose |
+| --- | --- |
+| `push()` | Adds an element at the end. |
+| `pop()` | Removes the last element. |
+| `unshift()` | Adds an element at the beginning. |
+| `shift()` | Removes the first element. |
+
+**Syntax:**
+
+```js
+arrayName.push(value);
+arrayName.pop();
+arrayName.unshift(value);
+arrayName.shift();
+```
+
+**Important information:**
+- `push()` and `unshift()` add elements.
+- `pop()` and `shift()` remove elements.
+- These methods change the original array.
+
+**Example:**
 
 ```js
 const items = ["Pen", "Book"];
 
-items.push("Bag");    // add at end
-items.pop();          // remove from end
+items.push("Bag");       // add at end
+items.pop();             // remove from end
 items.unshift("Pencil"); // add at start
-items.shift();        // remove from start
+items.shift();           // remove from start
 ```
 
 ## 10.5 `slice()` vs `splice()`
