@@ -154,3 +154,29 @@ Without optional chaining, trying to access a property of `undefined` or `null` 
 console.log(typeof "hello"); // string
 console.log("name" in { name: "Ali" }); // true
 ```
+
+## 8.10 Operator precedence
+
+When an expression contains several operators, precedence determines which operations happen first. Parentheses make the intended order clearer.
+
+```js
+const result1 = 2 + 3 * 4;   // 14
+const result2 = (2 + 3) * 4; // 20
+
+console.log(result1, result2);
+```
+
+## 8.11 Logical assignment operators
+
+Logical assignment operators update a variable only under certain conditions.
+
+```js
+let username = "";
+username ||= "Guest"; // assigns because username is falsy
+
+let settings = null;
+settings ??= {}; // assigns because settings is nullish
+
+console.log(username); // "Guest"
+console.log(settings); // {}
+```
