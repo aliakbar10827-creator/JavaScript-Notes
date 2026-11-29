@@ -1,62 +1,40 @@
-# 30. Fetch API
+# Fetch API in JavaScript
 
-**Short definition:** The Fetch API lets JavaScript send requests to a server and get data back, such as users, posts, or other information.
+**Definition:** The Fetch API lets JavaScript send HTTP requests to a server and read the response. It is commonly used to get or send data to a web API.
 
-**Important information:**
-- `fetch()` is used to send a request to a URL.
-- It returns a Promise, so you can use `await` or `.then()`.
-- Many APIs send data in JSON format.
-- Always check whether the request was successful using `response.ok`.
+## 1. Basic GET request
 
-## 30.1 Basic GET request
-
-**Definition:** A GET request is used to get data from a server.
-
-**Example:**
+A GET request asks a server to return data.
 
 ```js
-async function getUsers() {
-  const response = await fetch("https://jsonplaceholder.typicode.com/users");
+async function getPost() {
+  const response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
 
   if (!response.ok) {
     throw new Error(`HTTP error: ${response.status}`);
   }
 
-  const users = await response.json();
-  console.log(users);
+  const post = await response.json();
+  console.log(post);
 }
 
-getUsers().catch((error) => console.error(error));
+getPost().catch(error => console.error(error.message));
 ```
+**Output:** An object for post 1 is printed. It contains properties such as `userId`, `id`, `title`, and `body`. The values come from the API.
 
-**Output:** An array of user objects is printed in the console. It contains information such as each user's name, email, and address. The exact data comes from the API.
+## 2. Main steps
 
-**Explanation:**
-- `fetch()` sends a request to the API.
-- `await` waits for the response.
-- `response.json()` reads the response body as JavaScript data.
-- `console.log(users)` displays the received users.
+1. Call `fetch(url)` to send the request.
+2. Wait for the response (for example, with `await`).
+3. Check `response.ok` to see whether the HTTP status is successful.
+4. Read the response body using a method such as `response.json()`.
+5. Handle errors using `try...catch` or `.catch()`.
 
-## 30.2 Important steps
+**Important:** `fetch()` usually rejects for network errors, but it does not automatically reject for HTTP errors such as 404 or 500. Check `response.ok`.
 
-**Definition:** These are the main steps for getting data using Fetch.
+## 3. POST request
 
-1. **Send request:** Call `fetch()` with the API URL.
-2. **Wait for response:** Use `await` to wait for the server's reply.
-3. **Check response:** Use `response.ok` to check if the request was successful.
-4. **Read data:** Use `response.json()` to read JSON data.
-5. **Handle errors:** Use `try...catch` or `.catch()` to handle errors.
-
-**Important information:**
-- `fetch()` usually rejects for network problems, such as being offline.
-- It does not automatically reject just because the server returns an HTTP error such as 404.
-- Check `response.ok` to detect an unsuccessful HTTP response.
-
-## 30.3 POST request
-
-**Definition:** A POST request is used to send data to a server, for example, when creating a new post.
-
-**Example:**
+A POST request sends data to a server, often to create a resource.
 
 ```js
 async function createPost() {
@@ -67,7 +45,7 @@ async function createPost() {
     },
     body: JSON.stringify({
       title: "Hello",
-      body: "Learning Fetch",
+      body: "I am learning Fetch",
       userId: 1
     })
   });
@@ -80,24 +58,19 @@ async function createPost() {
   console.log(data);
 }
 
-createPost().catch((error) => console.error(error));
+createPost().catch(error => console.error(error.message));
 ```
+**Output:** JSONPlaceholder returns an object containing the submitted fields and a generated `id`.
 
-**Output:** The API returns a new post object, which is printed in the console. It includes the sent title, body, and userId, and usually an id.
+**Explanation**
+- `method` selects the HTTP method.
+- `headers` describes the request body format.
+- `JSON.stringify()` converts a JavaScript object into JSON text.
+- `response.json()` reads JSON from the response.
 
-**Explanation:**
-- `method: "POST"` tells the server that we are sending data.
-- `headers` tells the server that the data is JSON.
-- `JSON.stringify()` changes the JavaScript object into JSON text.
-- `response.json()` reads the server's reply.
+**Note:** JSONPlaceholder is a testing API. Its POST response is simulated; it does not permanently save a real post.
 
-**Important information:** This example uses JSONPlaceholder, a testing API. It gives a response but does not permanently save a real post.
-
-## 30.4 Handling network errors
-
-**Definition:** Error handling helps you show a message when a request fails or the server returns an unsuccessful response.
-
-**Example:**
+## 4. Handling errors with try...catch
 
 ```js
 async function loadData() {
@@ -109,7 +82,7 @@ async function loadData() {
     }
 
     const post = await response.json();
-    console.log(post);
+    console.log(post.title);
   } catch (error) {
     console.error("Could not load data:", error.message);
   }
@@ -117,30 +90,35 @@ async function loadData() {
 
 loadData();
 ```
+**Output when successful:** The title of post 1 is printed.
 
-**Output (when the request succeeds):** An object containing the post's information is printed in the console.
+**Output if an error occurs:** A message beginning with `Could not load data:` is printed. The exact error depends on the failure.
 
-**Output (if the request fails):**
+## 5. Other response body methods
 
-```text
-Could not load data: [error message]
-```
-
-**Explanation:** The exact error message depends on the problem. The `catch` block handles errors from the request or the error thrown when `response.ok` is false.
-
-## 30.5 Other response formats
-
-**Definition:** The response body can be read in different ways depending on the type of data the server sends.
-
-| Method | Use |
+| Method | Purpose |
 |---|---|
-| `response.json()` | Reads JSON data |
-| `response.text()` | Reads text |
-| `response.blob()` | Reads files such as images |
-| `response.arrayBuffer()` | Reads binary data |
+| `response.json()` | Read JSON and parse it into JavaScript data |
+| `response.text()` | Read text |
+| `response.blob()` | Read binary data as a Blob, often useful for files/images |
+| `response.arrayBuffer()` | Read binary data as an ArrayBuffer |
 
-**Important information:**
-- Choose the method that matches the data you receive.
-- A response body is normally read only once.
-- These methods return Promises, so you can use `await` with them.
-- This section lists methods only, so it does not produce a console output by itself.
+The response body is normally consumed once. Choose the method that matches the response format.
+
+## 6. Common HTTP methods
+
+| Method | Common purpose |
+|---|---|
+| GET | Read data |
+| POST | Create or submit data |
+| PUT | Replace a resource |
+| PATCH | Partially update a resource |
+| DELETE | Delete a resource |
+
+## Important rules
+
+- `fetch()` returns a Promise.
+- `response.json()` also returns a Promise.
+- Check `response.ok`; a 404 response does not automatically enter `catch`.
+- Use `JSON.stringify()` when sending a JavaScript object as a JSON request body.
+- Real APIs may require authentication, permissions, or specific request fields.
