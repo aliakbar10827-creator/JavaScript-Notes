@@ -1,9 +1,12 @@
-# 2. Scope in JavaScript
+# Scope in JavaScript
 
-Scope determines where a variable can be accessed in a program.
+**Definition:** Scope determines where a variable or function can be accessed in a program.
 
-## 2.1 Global scope
-A variable declared outside functions and blocks is generally available throughout its script (subject to module and environment rules).
+JavaScript commonly uses global scope, function scope, and block scope.
+
+## 1. Global scope
+
+A variable declared outside a function or block is in the surrounding global scope. Its exact availability depends on whether the code runs as a classic script, module, or in another environment.
 
 ```js
 const siteName = "My Website";
@@ -12,25 +15,36 @@ function showSite() {
   console.log(siteName);
 }
 
-showSite(); // My Website
-console.log(siteName); // My Website
+showSite();
+console.log(siteName);
+```
+**Output**
+```text
+My Website
+My Website
 ```
 
-## 2.2 Function scope
-Variables declared with `var`, `let`, or `const` inside a function are local to that function and cannot normally be accessed outside it.
+## 2. Function scope
+
+A variable declared inside a function is available inside that function, not outside it.
 
 ```js
 function greet() {
-  let message = "Hello";
+  const message = "Hello";
   console.log(message);
 }
 
-greet(); // Hello
+greet();
 // console.log(message); // ReferenceError
 ```
+**Output**
+```text
+Hello
+```
 
-## 2.3 Block scope
-A block is code inside `{ }`, such as an `if` statement or loop. `let` and `const` are limited to the block in which they are declared.
+## 3. Block scope
+
+A block is code inside curly braces `{}`, such as the body of an `if` statement or loop. Variables declared with `let` and `const` are limited to that block.
 
 ```js
 if (true) {
@@ -41,27 +55,34 @@ if (true) {
 
 // console.log(city); // ReferenceError
 ```
+**Output**
+```text
+Quetta Pakistan
+```
 
-`var` is not block-scoped:
+## 4. var vs let and const
+
+`var` is function-scoped (or global-scoped when declared outside a function); it is not block-scoped. `let` and `const` are block-scoped.
 
 ```js
 if (true) {
   var score = 100;
+  let level = 2;
+  console.log(score, level);
 }
 
-console.log(score); // 100
+console.log(score);
+// console.log(level); // ReferenceError
+```
+**Output**
+```text
+100 2
+100
 ```
 
-## 2.4 Scope comparison
+## 5. Lexical scope
 
-| Declaration | Block-scoped | Function-scoped |
-|---|---:|---:|
-| `var` | No | Yes |
-| `let` | Yes | Yes (also limited by block) |
-| `const` | Yes | Yes (also limited by block) |
-
-## 2.5 Lexical scope
-An inner function can access variables in its outer function because scope is determined by where functions are written.
+Lexical scope means that a function's access to outer variables is determined by where the function is written in the code.
 
 ```js
 function outer() {
@@ -74,31 +95,16 @@ function outer() {
   inner();
 }
 
-outer(); // From outer
+outer();
+```
+**Output**
+```text
+From outer
 ```
 
-## Important
-An inner scope can usually read variables from its outer scope, but an outer scope cannot access variables declared only inside an inner scope.
+## 6. Scope chain
 
-## Lexical scope
-
-JavaScript uses lexical scope: where a function is written in the source code determines which outer variables it can access.
-
-```js
-const school = "Sunbeam";
-
-function showSchool() {
-  console.log(school); // can access the outer variable
-}
-
-showSchool();
-```
-
-A nested function can access variables from its outer function. The outer function cannot access variables declared only inside the nested function.
-
-## Scope chain
-
-When JavaScript looks up a variable, it checks the current scope first, then its outer scope, continuing outward until it finds the name or reaches the global scope.
+When JavaScript looks for a variable, it checks the current scope first, then each outer scope until it finds the variable or reaches the outermost scope.
 
 ```js
 const color = "blue";
@@ -116,5 +122,23 @@ function outer() {
 
 outer();
 ```
+**Output**
+```text
+blue large circle
+```
 
-Keep variables in the smallest scope that needs them. This reduces accidental changes and naming conflicts.
+## Comparison
+
+| Declaration | Block-scoped | Function-scoped |
+|---|---:|---:|
+| `var` | No | Yes |
+| `let` | Yes | Yes, within its block and function |
+| `const` | Yes | Yes, within its block and function |
+
+## Important rules
+
+- Inner scopes can access variables from outer scopes.
+- Outer scopes cannot access variables declared only inside inner scopes.
+- `var` ignores ordinary block boundaries, but not function boundaries.
+- `let` and `const` are block-scoped.
+- Keep variables in the smallest scope that needs them to avoid naming conflicts.
