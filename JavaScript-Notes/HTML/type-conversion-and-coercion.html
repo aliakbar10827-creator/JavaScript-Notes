@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9. Type Conversion and Type Coercion</title><style>body{margin:0;background:#f5f7fb;color:#182230;font:16px/1.7 system-ui}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,38px)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}code{font-family:monospace}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:8px}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>9. Type Conversion and Type Coercion</h1>
+<p>Type conversion and coercion describe how JavaScript changes values from one data type to another.</p>
+<h2>9.1 Explicit type conversion</h2>
+<p>Explicit conversion happens when the programmer deliberately converts a value.</p>
+<pre><code class="language-js">let value = "100";
+let numberValue = Number(value);
+
+console.log(numberValue);        // 100
+console.log(typeof numberValue); // number</code></pre>
+<p>Common conversion functions:</p>
+<h3>`Number()`</h3>
+<p>Converts a value to a number. Invalid numeric text becomes `NaN`.</p>
+<pre><code class="language-js">console.log(Number("50"));   // 50
+console.log(Number("5.5"));  // 5.5
+console.log(Number("Hello")); // NaN
+console.log(Number(""));     // 0</code></pre>
+<h3>`String()`</h3>
+<p>Converts a value to a string.</p>
+<pre><code class="language-js">console.log(String(100));  // "100"
+console.log(String(true)); // "true"</code></pre>
+<h3>`Boolean()`</h3>
+<p>Converts a value to `true` or `false`.</p>
+<pre><code class="language-js">console.log(Boolean(1));       // true
+console.log(Boolean(0));       // false
+console.log(Boolean("Hello")); // true
+console.log(Boolean(""));      // false</code></pre>
+<h2>9.2 Implicit type coercion</h2>
+<p>Coercion happens when JavaScript automatically converts values during an operation.</p>
+<pre><code class="language-js">let value = "10";
+let result = value + 5;
+
+console.log(result);        // "105"
+console.log(typeof result); // string</code></pre>
+<p>The `+` operator concatenates when a string is involved.</p>
+<p>Other arithmetic operators often convert numeric strings to numbers:</p>
+<pre><code class="language-js">console.log("10" - 5); // 5
+console.log("10" * 2); // 20
+console.log("10" / 2); // 5</code></pre>
+<h2>9.3 Truthy and falsy values</h2>
+<p>A value is truthy if it behaves like `true` in a Boolean context, and falsy if it behaves like `false`.</p>
+<p>The falsy values are:</p>
+<ul><li>`false`</li><li>`0` and `-0`</li><li>`0n`</li><li>`""` (empty string)</li><li>`null`</li><li>`undefined`</li><li>`NaN`</li></ul>
+<p>Examples of truthy values include `"0"`, `"false"`, non-empty strings, non-zero numbers, `[]`, and `{}`.</p>
+<pre><code class="language-js">console.log(Boolean(""));      // false
+console.log(Boolean(0));       // false
+console.log(Boolean("Ali"));   // true
+console.log(Boolean([]));      // true
+console.log(Boolean({}));      // true</code></pre>
+<h2>9.4 `==` versus `===`</h2>
+<ul><li>`==` compares after applying type coercion when needed.</li><li>`===` compares without converting the types.</li></ul>
+<pre><code class="language-js">console.log(10 == "10");  // true
+console.log(10 === "10"); // false</code></pre>
+<p>Prefer strict equality (`===`) unless you have a clear reason to use loose equality.</p>
+<h2>Important</h2>
+<ul><li>`Number("hello")` produces `NaN`, not an exception.</li><li>`NaN` is falsy, and `NaN === NaN` is false. Use `Number.isNaN()` to test for it.</li><li>Empty arrays and empty objects are truthy.</li><li>`??` checks only `null` and `undefined`; `||` uses truthiness.</li></ul></article></main></body></html>
