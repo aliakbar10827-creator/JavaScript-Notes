@@ -79,3 +79,42 @@ outer(); // From outer
 
 ## Important
 An inner scope can usually read variables from its outer scope, but an outer scope cannot access variables declared only inside an inner scope.
+
+## Lexical scope
+
+JavaScript uses lexical scope: where a function is written in the source code determines which outer variables it can access.
+
+```js
+const school = "Sunbeam";
+
+function showSchool() {
+  console.log(school); // can access the outer variable
+}
+
+showSchool();
+```
+
+A nested function can access variables from its outer function. The outer function cannot access variables declared only inside the nested function.
+
+## Scope chain
+
+When JavaScript looks up a variable, it checks the current scope first, then its outer scope, continuing outward until it finds the name or reaches the global scope.
+
+```js
+const color = "blue";
+
+function outer() {
+  const size = "large";
+
+  function inner() {
+    const shape = "circle";
+    console.log(color, size, shape);
+  }
+
+  inner();
+}
+
+outer();
+```
+
+Keep variables in the smallest scope that needs them. This reduces accidental changes and naming conflicts.
