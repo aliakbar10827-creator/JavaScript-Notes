@@ -1,145 +1,137 @@
-# 26. Events and Event Listeners
+# Events and Event Listeners in JavaScript
 
-**Short definition:** An event is something that happens on a webpage, such as clicking a button or typing in a box. An event listener waits for that event and runs code when it happens.
+**Definition:** An event is an action or occurrence in a webpage, such as a click, key press, input change, or form submission. An event listener waits for an event and runs a function when it happens.
 
-**Important information:**
-- An event can happen when a user clicks, types, moves the mouse, or submits a form.
-- `addEventListener()` is used to listen for events.
-- The function inside the event listener runs when the event happens.
+> These examples need matching HTML elements in the page.
 
-## 26.1 `addEventListener()`
+## 1. addEventListener()
 
-**Definition:** `addEventListener()` tells JavaScript to run a function when a specific event happens on an element.
+**Definition:** `addEventListener()` attaches a function to an element so the function runs when the chosen event occurs.
 
-**Syntax:**
-
+**Syntax**
 ```js
-element.addEventListener("event", function () {
-  // code to run
-});
+element.addEventListener("eventName", callback);
 ```
 
-**Example:**
+**HTML**
+```html
+<button id="myButton">Click me</button>
+```
 
+**JavaScript**
 ```js
-const button = document.querySelector("button");
+const button = document.querySelector("#myButton");
 
 button.addEventListener("click", function () {
   console.log("Button clicked");
 });
 ```
-
-**Output (when the button is clicked):**
-
+**Output after clicking the button**
 ```text
 Button clicked
 ```
 
-## 26.2 Event object
+## 2. Event object
 
-**Definition:** The event object contains information about the event, such as which element was clicked.
-
-**Example:**
+The browser passes an event object to the listener. It contains information about the event.
 
 ```js
 document.addEventListener("click", function (event) {
+  console.log(event.type);
   console.log(event.target);
 });
 ```
+**Output when a button is clicked:** The console shows `click` and the HTML element that was clicked. The exact element output depends on the page.
 
-**Output (if you click a button):**
+- `event.type` gives the event name.
+- `event.target` is the element where the event started.
+- `event.currentTarget` is the element whose listener is currently running.
 
-```html
-<button>Click me</button>
-```
-
-**Explanation:** `event.target` tells you which element started the event. The exact output depends on which element you click.
-
-## 26.3 Common events
-
-**Definition:** Event names tell JavaScript what kind of action to listen for.
+## 3. Common events
 
 | Event | Meaning |
 |---|---|
-| `click` | When an element is clicked |
-| `input` | When the value of an input changes while typing |
-| `change` | When a value is changed and committed |
-| `submit` | When a form is submitted |
-| `keydown` | When a key is pressed down |
-| `keyup` | When a key is released |
-| `mouseover` | When the mouse moves over an element |
-| `DOMContentLoaded` | When the HTML document has been loaded and parsed |
+| `click` | An element is clicked |
+| `input` | An input's value changes while typing |
+| `change` | A value change is committed |
+| `submit` | A form is submitted |
+| `keydown` | A key is pressed down |
+| `keyup` | A key is released |
+| `mouseover` | Pointer moves over an element |
+| `DOMContentLoaded` | HTML has been parsed |
 
-**Example:**
+**Example: input event**
 
+**HTML**
+```html
+<input id="nameInput" type="text">
+```
+
+**JavaScript**
 ```js
-const input = document.querySelector("input");
+const input = document.querySelector("#nameInput");
 
 input.addEventListener("input", function () {
   console.log(input.value);
 });
 ```
+**Output if you type Ali:** The console shows the current value as it changes, for example `A`, then `Al`, then `Ali`.
 
-**Output (if you type `Ali`):**
+## 4. preventDefault()
 
-```text
-A
-Al
-Ali
+**Definition:** `event.preventDefault()` stops the browser's default action for an event when that action is cancelable.
+
+**HTML**
+```html
+<form id="myForm">
+  <button type="submit">Submit</button>
+</form>
 ```
 
-**Explanation:** The `input` event runs as the value changes while you type.
-
-## 26.4 Preventing default behavior
-
-**Definition:** `event.preventDefault()` stops the browser's normal action for an event.
-
-**Example:**
-
+**JavaScript**
 ```js
-const form = document.querySelector("form");
+const form = document.querySelector("#myForm");
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
   console.log("Form handled with JavaScript");
 });
 ```
-
-**Output (when the form is submitted):**
-
+**Output after submitting**
 ```text
 Form handled with JavaScript
 ```
 
-**Explanation:** The form's normal submission is stopped, so JavaScript can handle it instead.
+## 5. Event bubbling
 
-## 26.5 Event bubbling
+**Definition:** Event bubbling means an event starts at the target element and then travels up through its parent elements.
 
-**Definition:** Event bubbling means an event starts on the element where it happened and then moves up to its parent elements.
+**HTML**
+```html
+<ul id="fruits">
+  <li>Apple</li>
+  <li>Mango</li>
+</ul>
+```
 
-**Example:**
-
+**JavaScript**
 ```js
-document.querySelector("ul").addEventListener("click", function (event) {
+document.querySelector("#fruits").addEventListener("click", function (event) {
   if (event.target.matches("li")) {
     console.log("Clicked:", event.target.textContent);
   }
 });
 ```
-
-**Output (if you click an `li` containing `Apple`):**
-
+**Output if Apple is clicked**
 ```text
 Clicked: Apple
 ```
 
-**Explanation:** The click reaches the `ul` parent, where its event listener checks whether the clicked element is an `li`.
+This technique is called event delegation: one parent listener handles events from matching child elements.
 
-## 26.6 Removing an event listener
+## 6. Removing an event listener
 
-**Definition:** `removeEventListener()` stops a previously added event listener from listening for an event.
-
-**Example:**
+**Definition:** `removeEventListener()` removes a listener that was previously added with the same event type and function reference.
 
 ```js
 const button = document.querySelector("button");
@@ -151,38 +143,28 @@ function handleClick() {
 button.addEventListener("click", handleClick);
 button.removeEventListener("click", handleClick);
 ```
+**Output:** Nothing is printed when the button is clicked after the listener is removed.
 
-**Output:** No output. The listener is removed before the button is clicked, so clicking the button will not print `Clicked`.
+**Important:** Use the same function reference and matching options when removing a listener. Creating a new anonymous function does not refer to the original listener.
 
-**Important information:** Use the same function name when adding and removing an event listener. An anonymous function cannot be removed this way unless you saved a reference to it.
-
-## 26.7 Event target and current target
-
-**Definition:** These properties tell you which element started the event and which element's listener is running.
-
-- `event.target`: The element where the event first happened.
-- `event.currentTarget`: The element that has the event listener currently running.
-
-**Example:**
+## 7. target vs currentTarget
 
 ```js
 document.querySelector("ul").addEventListener("click", function (event) {
-  console.log(event.target);
-  console.log(event.currentTarget);
+  console.log("Target:", event.target.tagName);
+  console.log("Current:", event.currentTarget.tagName);
 });
 ```
-
-**Output (if you click an `li` inside the `ul`):**
-
-```html
-<li>Apple</li>
-<ul>
-  <li>Apple</li>
-</ul>
+**Output if an li inside the ul is clicked**
+```text
+Target: LI
+Current: UL
 ```
 
-**Explanation:**
-- `event.target` is the clicked `li` element.
-- `event.currentTarget` is the `ul` element because its listener is running.
+## Important rules
 
-**Important rule:** The output depends on the HTML elements in your webpage and on which element triggers the event.
+- The listener function runs when the event occurs.
+- Use `addEventListener()` instead of writing event-handler code into HTML.
+- `event.target` and `event.currentTarget` can be different.
+- `preventDefault()` stops a default action; it does not stop event bubbling.
+- `stopPropagation()` stops further propagation, but should be used only when needed.
