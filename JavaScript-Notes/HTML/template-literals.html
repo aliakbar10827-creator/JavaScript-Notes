@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>17. Template Literals</title><style>body{margin:0;background:#f5f7fb;color:#182230;font:16px/1.7 system-ui}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,38px)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}code{font-family:monospace}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:8px}li,p{color:#344052}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>17. Template Literals</h1>
-<p>Template literals use backticks (`` ` ``) and allow interpolation and multi-line strings.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>17. Template Literals</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1d2939;font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 940px)/2))}header a{color:#cfe0ff}main{max-width:940px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,40px)}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid #e1e6ee}p,li{color:#344054}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}pre code{background:none;color:inherit;padding:0}code{background:#edf1f7;padding:2px 5px;border-radius:5px;color:#a12b45;font-family:monospace}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dce2ea;padding:9px 12px;text-align:left}th{background:#edf2fa}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="index.html">All topics</a></header><main><article class="content"><h1>17. Template Literals</h1>
+<p>Template literals use backticks (`<code> </code> ``) and allow interpolation and multi-line strings.</p>
 <h2>17.1 String interpolation</h2>
 <pre><code class="language-js">const name = &quot;Ali&quot;;
 const age = 16;
@@ -16,4 +16,16 @@ Welcome to JavaScript.
 Keep learning!`;
 
 console.log(message);</code></pre>
-<p>Template literals are useful for readable strings that include variables or expressions.</p></article></main></body></html>
+<p>Template literals are useful for readable strings that include variables or expressions.</p>
+<h2>17.4 Tagged template literals</h2>
+<p>A tagged template calls a function with the literal text parts and interpolated values as arguments.</p>
+<pre><code class="language-js">function showParts(strings, name, score) {
+  console.log(strings[0]); // &quot;Student &quot;
+  console.log(name);       // &quot;Ali&quot;
+  console.log(strings[1]); // &quot; scored &quot;
+  console.log(score);      // 90
+}
+
+showParts`Student ${&quot;Ali&quot;} scored ${90}`;</code></pre>
+<h2>17.5 When to use template literals</h2>
+<p>Use template literals when a string includes variables, expressions, or multiple lines. They often make the result easier to read than joining strings with <code>+</code>.</p></article></main></body></html>
