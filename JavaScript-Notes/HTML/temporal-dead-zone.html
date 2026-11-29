@@ -1,16 +1,4 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4. Temporal Dead Zone (TDZ)</title><style>
-:root{color-scheme:light;--ink:#182230;--muted:#5b6573;--paper:#f5f7fb;--card:#fff;--line:#dce2ea;--blue:#2457c5}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#14233b;color:#fff;padding:28px max(22px,calc((100% - 900px)/2))}header a{color:#cfe0ff}
-main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,38px)}
-h1,h2,h3{line-height:1.25}h1{font-size:2rem;margin:0 0 8px}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--line)}p,li{color:#344052}
-pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px;line-height:1.55}pre code{color:inherit;background:none;padding:0}
-code{background:#edf1f7;padding:2px 6px;border-radius:5px;color:#a12b45;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:#edf2fa}
-a{color:var(--blue)}footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:.9rem}
-</style></head>
-<body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to notes repository</a></header><main><article class="content"><h1>4. Temporal Dead Zone (TDZ)</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4. Temporal Dead Zone (TDZ)</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1d2939;font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 940px)/2))}header a{color:#cfe0ff}main{max-width:940px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,40px)}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid #e1e6ee}p,li{color:#344054}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}pre code{background:none;color:inherit;padding:0}code{background:#edf1f7;padding:2px 5px;border-radius:5px;color:#a12b45;font-family:monospace}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dce2ea;padding:9px 12px;text-align:left}th{background:#edf2fa}a{color:#2457c5}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="index.html">All topics</a></header><main><article class="content"><h1>4. Temporal Dead Zone (TDZ)</h1>
 <p>The Temporal Dead Zone is the period between entering a scope and the point where a <code>let</code> or <code>const</code> declaration is initialized.</p>
 <p>Accessing the variable during this period causes a <code>ReferenceError</code>.</p>
 <pre><code class="language-js">{
@@ -32,4 +20,19 @@ var firstName = &quot;Ali&quot;;</code></pre>
 <pre><code class="language-js">// console.log(age); // ReferenceError
 let age = 20;</code></pre>
 <h2>Important points</h2>
-<ul><li>TDZ applies to <code>let</code> and <code>const</code>.</li><li>The TDZ starts when the scope is entered, not simply at the line before the declaration.</li><li>The variable becomes usable after its declaration is evaluated.</li><li><code>var</code> does not have this TDZ behavior.</li></ul></article></main><footer>JavaScript Notes · Study and practice the examples.</footer></body></html>
+<ul><li>TDZ applies to <code>let</code> and <code>const</code>.</li><li>The TDZ starts when the scope is entered, not simply at the line before the declaration.</li><li>The variable becomes usable after its declaration is evaluated.</li><li><code>var</code> does not have this TDZ behavior.</li></ul>
+<h2>How to avoid TDZ errors</h2>
+<p>Declare variables near the place where they are first needed, and initialize <code>let</code> and <code>const</code> variables before reading them.</p>
+<pre><code class="language-js">// console.log(price); // ReferenceError
+let price = 500;
+
+console.log(price); // 500</code></pre>
+<p>The TDZ applies to each block scope. A variable declared in an inner block can shadow an outer variable, and the inner variable's TDZ can affect access inside that block.</p>
+<pre><code class="language-js">const item = &quot;book&quot;;
+
+{
+  // console.log(item); // ReferenceError: inner item is still in its TDZ
+  let item = &quot;pen&quot;;
+  console.log(item); // &quot;pen&quot;
+}</code></pre>
+<p>The TDZ is a runtime behavior for lexical declarations; it is not the same as a variable being assigned the value <code>undefined</code>.</p></article></main></body></html>
