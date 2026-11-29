@@ -48,3 +48,30 @@ greet("Ali");
 - A module can have one default export.
 - In browsers, use `<script type="module">`.
 - Module imports and exports are resolved by the runtime or browser.
+
+## 31.4 Renaming imports
+
+Use `as` to give a named import a different local name.
+
+```js
+import { add as sumNumbers } from "./math.js";
+
+console.log(sumNumbers(4, 5));
+```
+
+## 31.5 Importing everything as a namespace
+
+```js
+import * as math from "./math.js";
+
+console.log(math.add(2, 3));
+console.log(math.pi);
+```
+
+## 31.6 Using modules in an HTML page
+
+```html
+<script type="module" src="./app.js"></script>
+```
+
+For browser projects, open the page through a local development server rather than relying on a direct `file://` URL. Module loading follows browser security rules.
