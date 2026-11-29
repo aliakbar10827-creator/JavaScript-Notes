@@ -70,3 +70,30 @@ for (const name of names) {
   console.log(name);
 }
 ```
+
+## 10.8 Useful array methods
+
+`map()` creates a new array by transforming each element. `filter()` keeps elements that pass a test. `find()` returns the first matching element, or `undefined` if none matches.
+
+```js
+const numbers = [1, 2, 3, 4, 5];
+
+const doubled = numbers.map(number => number * 2);
+const even = numbers.filter(number => number % 2 === 0);
+const firstBig = numbers.find(number => number > 3);
+
+console.log(doubled);  // [2, 4, 6, 8, 10]
+console.log(even);     // [2, 4]
+console.log(firstBig); // 4
+```
+
+## 10.9 Checking array contents
+
+```js
+const fruits = ["Apple", "Mango", "Banana"];
+
+console.log(fruits.includes("Mango")); // true
+console.log(fruits.indexOf("Orange")); // -1
+```
+
+Methods such as `map()`, `filter()`, and `slice()` return new arrays. Methods such as `push()`, `pop()`, and `splice()` change the original array.
