@@ -140,7 +140,9 @@ My name is Ali and I am 16 years old.
 - Single quotes and double quotes both create normal strings. You can usually use either one.
 - Backticks create template literals. They support inserting variables with `${}` and writing strings across multiple lines.
 - Use the same type of quote to close the string that you used to open it.
-- If your text contains the quote mark used around the string, use the other quote type or an escape character (a backslash).
+- If your text contains the quote mark used around the string, use the other quote type or escape it with a backslash (`\\`).
+- To include a backslash itself in a string, escape it with another backslash (`\\\\`).
+- Template literals can contain JavaScript expressions inside `${}`; the expression is evaluated and its result is inserted into the string.
 
 ```js
 let message = "It's a nice day.";
@@ -164,7 +166,7 @@ It's JavaScript.
 
 | Feature | `var` | `let` | `const` |
 |---|---|---|---|
-| Scope | Function/global | Block | Block |
+| Scope | Function or global script | Block | Block |
 | Reassignment | Allowed | Allowed | Not allowed |
 | Same-scope redeclaration | Allowed | Not allowed | Not allowed |
 | Hoisted | Yes | Yes | Yes |
