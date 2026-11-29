@@ -93,7 +93,7 @@ console.log(score);
 JavaScript has three ways to write strings:
 - **Single quotes:** `' '`
 - **Double quotes:** `" "`
-- **Backticks (template literals):** `\` \ \``
+- **Backticks (template literals):** Use the backtick character (\`) at both ends of the string.
 
 **Importance:**
 - They tell JavaScript that a value is text (a string).
@@ -147,7 +147,7 @@ My name is Ali and I am 16 years old.
 ```js
 let message = "It's a nice day.";
 let quote = 'He said, "Hello!"';
-let escaped = 'It\\'s JavaScript.';
+let escaped = 'It\'s JavaScript.';
 
 console.log(message);
 console.log(quote);
