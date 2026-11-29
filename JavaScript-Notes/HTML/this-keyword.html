@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>20. The `this` Keyword</title><style>body{margin:0;background:#f5f7fb;color:#182230;font:16px/1.7 system-ui}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,38px)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}code{font-family:monospace}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:8px}li,p{color:#344052}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>20. The `this` Keyword</h1>
+<p>The value of `this` depends mainly on how a function is called.</p>
+<h2>20.1 Object method</h2>
+<p>When a function is called as a method of an object, `this` normally refers to the object before the dot.</p>
+<pre><code class="language-js">const user = {
+  name: &quot;Ali&quot;,
+  greet() {
+    console.log(this.name);
+  }
+};
+
+user.greet(); // Ali</code></pre>
+<h2>20.2 Regular function</h2>
+<p>In strict mode, a regular function called by itself has `this` set to `undefined`.</p>
+<pre><code class="language-js">&quot;use strict&quot;;
+
+function showThis() {
+  console.log(this);
+}
+
+showThis(); // undefined</code></pre>
+<h2>20.3 Arrow functions</h2>
+<p>Arrow functions do not create their own `this`. They use `this` from the surrounding lexical scope.</p>
+<pre><code class="language-js">const user = {
+  name: &quot;Ali&quot;,
+  greet() {
+    const show = () =&gt; console.log(this.name);
+    show();
+  }
+};
+
+user.greet(); // Ali</code></pre>
+<h2>20.4 `call()`, `apply()`, and `bind()`</h2>
+<p>These methods can set `this` for regular functions.</p>
+<pre><code class="language-js">function introduce(city) {
+  console.log(`${this.name} from ${city}`);
+}
+
+const user = { name: &quot;Ali&quot; };
+
+introduce.call(user, &quot;Quetta&quot;);
+introduce.apply(user, [&quot;Quetta&quot;]);
+
+const bound = introduce.bind(user);
+bound(&quot;Quetta&quot;);</code></pre>
+<p>Arrow functions cannot have their `this` changed using these methods.</p></article></main></body></html>
