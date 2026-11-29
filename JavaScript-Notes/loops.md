@@ -1,29 +1,25 @@
-# 11. Loops in JavaScript
+# Loops in JavaScript
 
-A loop repeats a block of code while a condition is true. Loops help us perform the same task multiple times without writing the same code again and again.
+**Definition:** A loop repeats a block of code while its rules allow it to continue. Loops help perform repeated tasks without writing the same statements many times.
 
-## 11.1 `for` Loop
+## 1. for loop
 
-A `for` loop is used when you know how many times you want to repeat the code.
+Use a `for` loop when you want to control the starting value, condition, and update in one place.
 
-**Syntax:**
-
+**Syntax**
 ```js
 for (initialization; condition; update) {
-    // code to repeat
+  // code to repeat
 }
 ```
-
-**Example:**
 
 ```js
 for (let i = 1; i <= 5; i++) {
-    console.log(i);
+  console.log(i);
 }
 ```
-
-**Output:**
-```
+**Output**
+```text
 1
 2
 3
@@ -31,197 +27,167 @@ for (let i = 1; i <= 5; i++) {
 5
 ```
 
-## 11.2 `while` Loop
+## 2. while loop
 
-A `while` loop repeats the code as long as its condition is true. It checks the condition before running the code.
-
-**Example:**
+A `while` loop checks its condition before each run. It may run zero times if the condition is false at the start.
 
 ```js
 let i = 1;
 
 while (i <= 3) {
-    console.log(i);
-    i++;
+  console.log(i);
+  i++;
 }
 ```
-
-**Output:**
-```
+**Output**
+```text
 1
 2
 3
 ```
 
-## 11.3 `do...while` Loop
+## 3. do...while loop
 
-A `do...while` loop runs the code at least once, then checks the condition.
-
-**Example:**
+A `do...while` loop runs its body first and checks the condition afterward. Therefore, it always runs at least once.
 
 ```js
 let i = 1;
 
 do {
-    console.log(i);
-    i++;
+  console.log(i);
+  i++;
 } while (i <= 3);
 ```
-
-**Output:**
-```
+**Output**
+```text
 1
 2
 3
 ```
 
-## 11.4 `for...of` Loop
+## 4. for...of loop
 
-A `for...of` loop is used to get values from an iterable, such as an array or a string.
-
-**Example:**
+A `for...of` loop reads values from an iterable, such as an array or string.
 
 ```js
-let fruits = ["Apple", "Mango", "Banana"];
+const fruits = ["Apple", "Mango", "Banana"];
 
-for (let fruit of fruits) {
-    console.log(fruit);
+for (const fruit of fruits) {
+  console.log(fruit);
 }
 ```
-
-**Output:**
-```
+**Output**
+```text
 Apple
 Mango
 Banana
 ```
 
-## 11.5 `for...in` Loop
+## 5. for...in loop
 
-A `for...in` loop is used to get the property keys of an object.
-
-**Example:**
+A `for...in` loop iterates over enumerable property keys of an object. For arrays, it gives index keys, not the values.
 
 ```js
-let person = {
-    name: "Ali",
-    age: 16
+const person = {
+  name: "Ali",
+  age: 16
 };
 
-for (let key in person) {
-    console.log(key, person[key]);
+for (const key in person) {
+  console.log(key, person[key]);
 }
 ```
-
-**Output:**
-```
+**Output**
+```text
 name Ali
 age 16
 ```
 
-**Important:** Use `for...of` for array values and `for...in` for object keys.
+**Rule:** Prefer `for...of` for array values and `for...in` for object keys. For arrays, avoid relying on `for...in` when you need values or a guaranteed simple index sequence.
 
-## 11.6 `break` Statement
+## 6. break
 
-The `break` statement immediately stops the loop.
-
-**Example:**
+`break` immediately exits the nearest loop or switch statement.
 
 ```js
 for (let i = 1; i <= 5; i++) {
-    if (i === 3) {
-        break;
-    }
-    console.log(i);
+  if (i === 3) break;
+  console.log(i);
 }
 ```
-
-**Output:**
-```
+**Output**
+```text
 1
 2
 ```
 
-## 11.7 `continue` Statement
+## 7. continue
 
-The `continue` statement skips the current iteration and moves to the next iteration.
-
-**Example:**
+`continue` skips the rest of the current iteration and moves to the next iteration.
 
 ```js
 for (let i = 1; i <= 5; i++) {
-    if (i === 3) {
-        continue;
-    }
-    console.log(i);
+  if (i === 3) continue;
+  console.log(i);
 }
 ```
-
-**Output:**
-```
+**Output**
+```text
 1
 2
 4
 5
 ```
 
-## 11.8 Nested Loops
+## 8. Nested loops
 
-A nested loop is a loop inside another loop. The inner loop runs completely for each iteration of the outer loop.
-
-**Example:**
+A nested loop is a loop inside another loop. The inner loop completes its iterations for each iteration of the outer loop.
 
 ```js
 for (let i = 1; i <= 2; i++) {
-    for (let j = 1; j <= 2; j++) {
-        console.log(i, j);
-    }
+  for (let j = 1; j <= 2; j++) {
+    console.log(i, j);
+  }
 }
 ```
-
-**Output:**
-```
+**Output**
+```text
 1 1
 1 2
 2 1
 2 2
 ```
 
-## 11.9 Looping Through an Array Using an Index
-
-A `for` loop can use an index to access each array element.
-
-**Example:**
+## 9. Loop through an array using an index
 
 ```js
-let colors = ["Red", "Green", "Blue"];
+const colors = ["Red", "Green", "Blue"];
 
 for (let i = 0; i < colors.length; i++) {
-    console.log(i, colors[i]);
+  console.log(i, colors[i]);
 }
 ```
-
-**Output:**
-```
+**Output**
+```text
 0 Red
 1 Green
 2 Blue
 ```
 
-## 11.10 Important Differences
+## Comparison
 
-| Loop | Use |
+| Loop | Common use |
 |---|---|
-| `for` | When you know how many times to repeat |
-| `while` | When you repeat while a condition is true |
-| `do...while` | When the code must run at least once |
-| `for...of` | To get values from arrays and strings |
-| `for...in` | To get keys from objects |
+| `for` | Repeat with a counter |
+| `while` | Repeat while a condition is true |
+| `do...while` | Run at least once, then check |
+| `for...of` | Read iterable values |
+| `for...in` | Read object property keys |
 
-## Important Points
+## Important rules
 
-- A loop repeats code while its condition allows it.
-- Make sure the condition can become false; otherwise, you may create an infinite loop.
-- `break` stops the loop.
+- Update your loop counter when needed; otherwise, an infinite loop may occur.
+- `break` exits the nearest loop.
 - `continue` skips the current iteration.
 - A nested loop is a loop inside another loop.
+- Use `const` in `for...of` when you do not reassign the loop variable.
