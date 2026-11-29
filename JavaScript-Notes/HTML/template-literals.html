@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>17. Template Literals</title><style>body{margin:0;background:#f5f7fb;color:#182230;font:16px/1.7 system-ui}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,38px)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}code{font-family:monospace}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:8px}li,p{color:#344052}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>17. Template Literals</h1>
+<p>Template literals use backticks (`` ` ``) and allow interpolation and multi-line strings.</p>
+<h2>17.1 String interpolation</h2>
+<pre><code class="language-js">const name = &quot;Ali&quot;;
+const age = 16;
+
+console.log(`My name is ${name} and I am ${age}.`);</code></pre>
+<h2>17.2 Expressions</h2>
+<pre><code class="language-js">const a = 10;
+const b = 5;
+
+console.log(`Total: ${a + b}`); // Total: 15</code></pre>
+<h2>17.3 Multi-line strings</h2>
+<pre><code class="language-js">const message = `Hello,
+Welcome to JavaScript.
+Keep learning!`;
+
+console.log(message);</code></pre>
+<p>Template literals are useful for readable strings that include variables or expressions.</p></article></main></body></html>
