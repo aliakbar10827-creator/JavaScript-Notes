@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>16. Spread and Rest Syntax</title><style>body{margin:0;background:#f5f7fb;color:#182230;font:16px/1.7 system-ui}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,38px)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}code{font-family:monospace}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:8px}li,p{color:#344052}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>16. Spread and Rest Syntax</h1>
-<p>Both use `...`, but their purpose depends on where they appear.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>16. Spread and Rest Syntax</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1d2939;font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 940px)/2))}header a{color:#cfe0ff}main{max-width:940px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,40px)}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid #e1e6ee}p,li{color:#344054}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}pre code{background:none;color:inherit;padding:0}code{background:#edf1f7;padding:2px 5px;border-radius:5px;color:#a12b45;font-family:monospace}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dce2ea;padding:9px 12px;text-align:left}th{background:#edf2fa}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="index.html">All topics</a></header><main><article class="content"><h1>16. Spread and Rest Syntax</h1>
+<p>Both use <code>...</code>, but their purpose depends on where they appear.</p>
 <h2>16.1 Spread syntax</h2>
 <p>Spread expands an iterable or object into individual elements or properties.</p>
 <h3>Arrays</h3>
@@ -27,4 +27,16 @@ console.log(sum(1, 2, 3)); // 6</code></pre>
 console.log(first);  // 10
 console.log(others); // [20, 30, 40]</code></pre>
 <h2>16.4 Difference</h2>
-<ul><li>Spread expands values.</li><li>Rest collects remaining values.</li></ul></article></main></body></html>
+<ul><li>Spread expands values.</li><li>Rest collects remaining values.</li></ul>
+<h2>16.5 Spread with function calls</h2>
+<p>Spread can pass array elements as separate function arguments.</p>
+<pre><code class="language-js">const scores = [75, 88, 92];
+
+console.log(Math.max(...scores)); // 92</code></pre>
+<h2>16.6 Rest in object destructuring</h2>
+<pre><code class="language-js">const student = { name: &quot;Ali&quot;, age: 16, city: &quot;Quetta&quot; };
+const { name, ...otherDetails } = student;
+
+console.log(name); // &quot;Ali&quot;
+console.log(otherDetails); // { age: 16, city: &quot;Quetta&quot; }</code></pre>
+<p>A rest parameter in a function must be the last parameter. Spread expands values; rest collects remaining values.</p></article></main></body></html>
