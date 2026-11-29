@@ -172,3 +172,46 @@ A full explanation and examples are in [Topic 19: Closures in JavaScript](../19-
 - A callback is passed to another function.
 - A higher-order function works with functions as values.
 - Closures retain access to their lexical environment; they do not simply take a snapshot of a variable.
+
+## Function parameters with default values
+
+A default parameter is used when an argument is missing or is `undefined`.
+
+```js
+function greet(name = "Guest") {
+  return `Hello, ${name}!`;
+}
+
+console.log(greet("Ali")); // Hello, Ali!
+console.log(greet());      // Hello, Guest!
+```
+
+## Arrow functions
+
+Arrow functions provide a shorter way to write function expressions. If the body contains one expression, its value is returned automatically.
+
+```js
+const square = number => number * number;
+console.log(square(5)); // 25
+
+const add = (a, b) => {
+  return a + b;
+};
+console.log(add(3, 4)); // 7
+```
+
+Arrow functions do not have their own `this` or `arguments`, so they are not interchangeable with regular functions in every situation.
+
+## Callback functions
+
+A callback is a function passed to another function to be called later.
+
+```js
+function processUser(name, callback) {
+  callback(name);
+}
+
+processUser("Ali", function (userName) {
+  console.log(`Welcome, ${userName}`);
+});
+```
