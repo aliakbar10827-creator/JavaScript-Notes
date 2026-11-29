@@ -1,203 +1,170 @@
-# 28. Promises in JavaScript
+# Promises in JavaScript
 
-A Promise is an object that represents the result of an asynchronous task. It may complete successfully or fail later.
+**Definition:** A Promise is an object that represents the eventual success or failure of an asynchronous operation. It lets code handle a result that may become available later.
 
-For example, when JavaScript requests data from a server, a Promise helps handle the result when it arrives.
-
-## 28.1 Promise States
+## 1. Promise states
 
 A Promise has three states:
 
 | State | Meaning |
 |---|---|
-| Pending | The task is still running or waiting. |
-| Fulfilled | The task completed successfully. |
-| Rejected | The task failed. |
+| Pending | The operation has not finished yet |
+| Fulfilled | The operation completed successfully |
+| Rejected | The operation failed |
 
-A Promise starts as pending and later becomes fulfilled or rejected.
+A Promise starts pending and eventually becomes fulfilled or rejected. Once settled, its state does not change.
 
-## 28.2 Creating a Promise
+## 2. Creating a Promise
 
-Use the `new Promise()` constructor to create a Promise. It receives a function with two parameters:
+The `Promise` constructor receives an executor function with two common parameters:
 
-- `resolve()`: marks the Promise as fulfilled.
-- `reject()`: marks the Promise as rejected.
-
-**Example:**
+- `resolve(value)` fulfills the Promise with a value.
+- `reject(reason)` rejects the Promise with a reason.
 
 ```js
-const myPromise = new Promise((resolve, reject) => {
-    let success = true;
+const task = new Promise((resolve, reject) => {
+  const success = true;
 
-    if (success) {
-        resolve("Task completed");
-    } else {
-        reject("Task failed");
-    }
+  if (success) {
+    resolve("Task completed");
+  } else {
+    reject(new Error("Task failed"));
+  }
 });
 ```
+**Output:** No console output yet. This code creates the Promise.
 
-This example only creates the Promise. It does not display an output by itself.
+## 3. then()
 
-## 28.3 `.then()` Method
-
-The `.then()` method runs when a Promise is fulfilled. It receives the fulfilled value.
-
-**Example:**
+`then()` attaches a handler that runs when the Promise is fulfilled. It returns a new Promise, which allows chaining.
 
 ```js
-myPromise.then((result) => {
-    console.log(result);
+task.then(result => {
+  console.log(result);
 });
 ```
-
-**Output:**
-```
+**Output**
+```text
 Task completed
 ```
 
-## 28.4 `.catch()` Method
+## 4. catch()
 
-The `.catch()` method handles a rejected Promise. It receives the rejection reason.
-
-**Example:**
+`catch()` handles a rejection in the Promise chain.
 
 ```js
-const failedPromise = new Promise((resolve, reject) => {
-    reject("Task failed");
+const failedTask = new Promise((resolve, reject) => {
+  reject(new Error("Task failed"));
 });
 
-failedPromise.catch((error) => {
-    console.log(error);
+failedTask.catch(error => {
+  console.log(error.message);
 });
 ```
-
-**Output:**
-```
+**Output**
+```text
 Task failed
 ```
 
-## 28.5 `.finally()` Method
+## 5. finally()
 
-The `.finally()` method runs when a Promise is settled, whether it is fulfilled or rejected. It does not receive the result or rejection reason as an argument.
-
-**Example:**
+`finally()` runs when a Promise settles, whether it fulfills or rejects. It does not receive the fulfillment value or rejection reason as an argument.
 
 ```js
 Promise.resolve("Done")
-    .finally(() => {
-        console.log("Operation finished");
-    });
+  .finally(() => {
+    console.log("Operation finished");
+  });
 ```
-
-**Output:**
-```
+**Output**
+```text
 Operation finished
 ```
 
-## 28.6 Promise Chaining
+## 6. Promise chaining
 
-Promise chaining means using multiple `.then()` methods one after another. The value returned by one `.then()` is passed to the next one.
-
-**Example:**
+The value returned by one `then()` handler becomes the fulfillment value for the next handler. Returning a Promise makes the chain wait for it.
 
 ```js
 Promise.resolve(5)
-    .then((number) => {
-        return number * 2;
-    })
-    .then((result) => {
-        console.log(result);
-    });
+  .then(number => number * 2)
+  .then(result => {
+    console.log(result);
+  });
 ```
-
-**Output:**
-```
+**Output**
+```text
 10
 ```
 
-## 28.7 Useful Promise Methods
+## 7. Useful Promise methods
 
 | Method | Meaning |
 |---|---|
-| `Promise.all()` | Waits for all Promises to fulfill. Rejects if any input Promise rejects. |
-| `Promise.allSettled()` | Waits until all Promises are settled, whether fulfilled or rejected. |
-| `Promise.race()` | Settles with the first input Promise that settles. |
-| `Promise.any()` | Fulfills with the first fulfilled Promise. Rejects if all input Promises reject. |
+| `Promise.all()` | Fulfills when all inputs fulfill; rejects as soon as an input rejects |
+| `Promise.allSettled()` | Waits until every input settles and reports each result |
+| `Promise.race()` | Settles with the first input that settles |
+| `Promise.any()` | Fulfills with the first fulfilled input; rejects if all inputs reject |
 
-**Example using `Promise.all()`:**
-
+**Example: Promise.all()**
 ```js
 Promise.all([
-    Promise.resolve("Apple"),
-    Promise.resolve("Mango")
-]).then((results) => {
-    console.log(results);
+  Promise.resolve("Apple"),
+  Promise.resolve("Mango")
+]).then(results => {
+  console.log(results);
 });
 ```
-
-**Output:**
-```
+**Output**
+```text
 ["Apple", "Mango"]
 ```
 
-## 28.8 `async` and `await`
+## 8. async and await
 
-- `async` makes a function return a Promise.
-- `await` waits for a Promise to settle inside an async function and gives its fulfilled value. If it rejects, `await` throws the rejection reason.
-
-**Example:**
+- An `async` function always returns a Promise.
+- `await` pauses that async function until the Promise settles. If fulfilled, it gives the fulfillment value; if rejected, it throws the rejection reason.
 
 ```js
 async function getMessage() {
-    return "Hello Ali";
+  return "Hello Ali";
 }
 
-getMessage().then((message) => {
-    console.log(message);
-});
+getMessage().then(message => console.log(message));
 ```
-
-**Output:**
-```
+**Output**
+```text
 Hello Ali
 ```
 
-## 28.9 Handling Errors with `try...catch`
+See [Async and Await](./async-await.md) for more examples.
 
-Use `try...catch` with `async` and `await` to handle rejected Promises.
+## 9. Error handling
 
-**Example:**
+Use `catch()` or `try...catch` to handle rejections. A rejected Promise that is not handled can cause an unhandled rejection warning or error.
 
 ```js
 async function runTask() {
-    try {
-        const result = await Promise.reject(
-            new Error("Something went wrong")
-        );
-
-        console.log(result);
-    } catch (error) {
-        console.log(error.message);
-    }
+  try {
+    const result = await Promise.reject(new Error("Something went wrong"));
+    console.log(result);
+  } catch (error) {
+    console.log(error.message);
+  }
 }
 
 runTask();
 ```
-
-**Output:**
-```
+**Output**
+```text
 Something went wrong
 ```
 
-## Important Points
+## Important rules
 
-- A Promise represents the future result of an asynchronous task.
-- The three states are pending, fulfilled, and rejected.
-- `resolve()` fulfills a Promise; `reject()` rejects it.
-- `.then()` handles fulfillment.
-- `.catch()` handles rejection.
-- `.finally()` runs after the Promise settles.
-- `async` functions always return Promises.
-- Use `await` and `try...catch` to write and handle asynchronous code clearly.
-- Always handle rejected Promises to avoid unhandled rejection errors.
+- A Promise represents a future result.
+- The states are pending, fulfilled, and rejected.
+- `resolve()` fulfills; `reject()` rejects.
+- `then()` handles fulfillment, `catch()` handles rejection, and `finally()` runs after settlement.
+- Promise handlers run asynchronously as microtasks.
+- Handle rejections to avoid unhandled Promise errors.
