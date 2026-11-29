@@ -1,55 +1,67 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9. Type Conversion and Type Coercion</title><style>body{margin:0;background:#f5f7fb;color:#182230;font:16px/1.7 system-ui}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,38px)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}code{font-family:monospace}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:8px}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>9. Type Conversion and Type Coercion</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9. Type Conversion and Type Coercion</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1d2939;font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 940px)/2))}header a{color:#cfe0ff}main{max-width:940px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,40px)}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid #e1e6ee}p,li{color:#344054}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}pre code{background:none;color:inherit;padding:0}code{background:#edf1f7;padding:2px 5px;border-radius:5px;color:#a12b45;font-family:monospace}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dce2ea;padding:9px 12px;text-align:left}th{background:#edf2fa}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="index.html">All topics</a></header><main><article class="content"><h1>9. Type Conversion and Type Coercion</h1>
 <p>Type conversion and coercion describe how JavaScript changes values from one data type to another.</p>
 <h2>9.1 Explicit type conversion</h2>
 <p>Explicit conversion happens when the programmer deliberately converts a value.</p>
-<pre><code class="language-js">let value = "100";
+<pre><code class="language-js">let value = &quot;100&quot;;
 let numberValue = Number(value);
 
 console.log(numberValue);        // 100
 console.log(typeof numberValue); // number</code></pre>
 <p>Common conversion functions:</p>
-<h3>`Number()`</h3>
-<p>Converts a value to a number. Invalid numeric text becomes `NaN`.</p>
-<pre><code class="language-js">console.log(Number("50"));   // 50
-console.log(Number("5.5"));  // 5.5
-console.log(Number("Hello")); // NaN
-console.log(Number(""));     // 0</code></pre>
-<h3>`String()`</h3>
+<h3><code>Number()</code></h3>
+<p>Converts a value to a number. Invalid numeric text becomes <code>NaN</code>.</p>
+<pre><code class="language-js">console.log(Number(&quot;50&quot;));   // 50
+console.log(Number(&quot;5.5&quot;));  // 5.5
+console.log(Number(&quot;Hello&quot;)); // NaN
+console.log(Number(&quot;&quot;));     // 0</code></pre>
+<h3><code>String()</code></h3>
 <p>Converts a value to a string.</p>
-<pre><code class="language-js">console.log(String(100));  // "100"
-console.log(String(true)); // "true"</code></pre>
-<h3>`Boolean()`</h3>
-<p>Converts a value to `true` or `false`.</p>
+<pre><code class="language-js">console.log(String(100));  // &quot;100&quot;
+console.log(String(true)); // &quot;true&quot;</code></pre>
+<h3><code>Boolean()</code></h3>
+<p>Converts a value to <code>true</code> or <code>false</code>.</p>
 <pre><code class="language-js">console.log(Boolean(1));       // true
 console.log(Boolean(0));       // false
-console.log(Boolean("Hello")); // true
-console.log(Boolean(""));      // false</code></pre>
+console.log(Boolean(&quot;Hello&quot;)); // true
+console.log(Boolean(&quot;&quot;));      // false</code></pre>
 <h2>9.2 Implicit type coercion</h2>
 <p>Coercion happens when JavaScript automatically converts values during an operation.</p>
-<pre><code class="language-js">let value = "10";
+<pre><code class="language-js">let value = &quot;10&quot;;
 let result = value + 5;
 
-console.log(result);        // "105"
+console.log(result);        // &quot;105&quot;
 console.log(typeof result); // string</code></pre>
-<p>The `+` operator concatenates when a string is involved.</p>
+<p>The <code>+</code> operator concatenates when a string is involved.</p>
 <p>Other arithmetic operators often convert numeric strings to numbers:</p>
-<pre><code class="language-js">console.log("10" - 5); // 5
-console.log("10" * 2); // 20
-console.log("10" / 2); // 5</code></pre>
+<pre><code class="language-js">console.log(&quot;10&quot; - 5); // 5
+console.log(&quot;10&quot; * 2); // 20
+console.log(&quot;10&quot; / 2); // 5</code></pre>
 <h2>9.3 Truthy and falsy values</h2>
-<p>A value is truthy if it behaves like `true` in a Boolean context, and falsy if it behaves like `false`.</p>
+<p>A value is truthy if it behaves like <code>true</code> in a Boolean context, and falsy if it behaves like <code>false</code>.</p>
 <p>The falsy values are:</p>
-<ul><li>`false`</li><li>`0` and `-0`</li><li>`0n`</li><li>`""` (empty string)</li><li>`null`</li><li>`undefined`</li><li>`NaN`</li></ul>
-<p>Examples of truthy values include `"0"`, `"false"`, non-empty strings, non-zero numbers, `[]`, and `{}`.</p>
-<pre><code class="language-js">console.log(Boolean(""));      // false
+<ul><li><code>false</code></li><li><code>0</code> and <code>-0</code></li><li><code>0n</code></li><li><code>&quot;&quot;</code> (empty string)</li><li><code>null</code></li><li><code>undefined</code></li><li><code>NaN</code></li></ul>
+<p>Examples of truthy values include <code>&quot;0&quot;</code>, <code>&quot;false&quot;</code>, non-empty strings, non-zero numbers, <code>[]</code>, and <code>{}</code>.</p>
+<pre><code class="language-js">console.log(Boolean(&quot;&quot;));      // false
 console.log(Boolean(0));       // false
-console.log(Boolean("Ali"));   // true
+console.log(Boolean(&quot;Ali&quot;));   // true
 console.log(Boolean([]));      // true
 console.log(Boolean({}));      // true</code></pre>
-<h2>9.4 `==` versus `===`</h2>
-<ul><li>`==` compares after applying type coercion when needed.</li><li>`===` compares without converting the types.</li></ul>
-<pre><code class="language-js">console.log(10 == "10");  // true
-console.log(10 === "10"); // false</code></pre>
-<p>Prefer strict equality (`===`) unless you have a clear reason to use loose equality.</p>
+<h2>9.4 <code>==</code> versus <code>===</code></h2>
+<ul><li><code>==</code> compares after applying type coercion when needed.</li><li><code>===</code> compares without converting the types.</li></ul>
+<pre><code class="language-js">console.log(10 == &quot;10&quot;);  // true
+console.log(10 === &quot;10&quot;); // false</code></pre>
+<p>Prefer strict equality (<code>===</code>) unless you have a clear reason to use loose equality.</p>
 <h2>Important</h2>
-<ul><li>`Number("hello")` produces `NaN`, not an exception.</li><li>`NaN` is falsy, and `NaN === NaN` is false. Use `Number.isNaN()` to test for it.</li><li>Empty arrays and empty objects are truthy.</li><li>`??` checks only `null` and `undefined`; `||` uses truthiness.</li></ul></article></main></body></html>
+<ul><li><code>Number(&quot;hello&quot;)</code> produces <code>NaN</code>, not an exception.</li><li><code>NaN</code> is falsy, and <code>NaN === NaN</code> is false. Use <code>Number.isNaN()</code> to test for it.</li><li>Empty arrays and empty objects are truthy.</li><li><code>??</code> checks only <code>null</code> and <code>undefined</code>; <code>||</code> uses truthiness.</li></ul>
+<h2>9.5 Converting strings to numbers</h2>
+<p><code>Number()</code> converts the whole value, while <code>parseInt()</code> and <code>parseFloat()</code> parse a number from the beginning of a string.</p>
+<pre><code class="language-js">console.log(Number(&quot;12px&quot;));       // NaN
+console.log(parseInt(&quot;12px&quot;, 10)); // 12
+console.log(parseFloat(&quot;3.5rem&quot;)); // 3.5</code></pre>
+<p>Use <code>Number.isNaN(value)</code> when you need to check whether a result is specifically <code>NaN</code>.</p>
+<h2>9.6 Common conversion surprises</h2>
+<pre><code class="language-js">console.log(Number(null));      // 0
+console.log(Number(undefined)); // NaN
+console.log(Boolean(&quot;0&quot;));      // true
+console.log(Boolean(&quot;false&quot;));  // true</code></pre>
+<p>A non-empty string is truthy even when its text looks like <code>false</code> or <code>0</code>.</p></article></main></body></html>
