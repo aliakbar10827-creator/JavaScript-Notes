@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>26. Events and Event Listeners</title><style>:root{color-scheme:light;--ink:#182230;--paper:#f5f7fb;--line:#dce2ea;--blue:#2457c5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:#fff;padding:28px max(22px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,38px)}h1,h2,h3{line-height:1.25}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--line)}p,li{color:#344052}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px;line-height:1.55}pre code{color:inherit;background:none;padding:0}code{background:#edf1f7;padding:2px 6px;border-radius:5px;color:#a12b45;font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:#edf2fa}a{color:var(--blue)}footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:#5b6573;font-size:.9rem}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>26. Events and Event Listeners</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>26. Events and Event Listeners</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1d2939;font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 940px)/2))}header a{color:#cfe0ff}main{max-width:940px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,40px)}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid #e1e6ee}p,li{color:#344054}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}pre code{background:none;color:inherit;padding:0}code{background:#edf1f7;padding:2px 5px;border-radius:5px;color:#a12b45;font-family:monospace}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dce2ea;padding:9px 12px;text-align:left}th{background:#edf2fa}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="index.html">All topics</a></header><main><article class="content"><h1>26. Events and Event Listeners</h1>
 <p>An event is an action or occurrence detected by the browser, such as a click, key press, or form submission.</p>
 <h2>26.1 <code>addEventListener()</code></h2>
 <pre><code class="language-js">const button = document.querySelector(&quot;button&quot;);
@@ -26,4 +26,17 @@ form.addEventListener(&quot;submit&quot;, function (event) {
   if (event.target.matches(&quot;li&quot;)) {
     console.log(&quot;Clicked:&quot;, event.target.textContent);
   }
-});</code></pre></article></main><footer>JavaScript Notes · Study and practice the examples.</footer></body></html>
+});</code></pre>
+<h2>26.6 Removing an event listener</h2>
+<p>Keep a reference to the same function to remove a listener later.</p>
+<pre><code class="language-js">const button = document.querySelector(&quot;button&quot;);
+
+function handleClick() {
+  console.log(&quot;Clicked&quot;);
+}
+
+button.addEventListener(&quot;click&quot;, handleClick);
+button.removeEventListener(&quot;click&quot;, handleClick);</code></pre>
+<h2>26.7 Event target and current target</h2>
+<ul><li><code>event.target</code> is the element where the event originated.</li><li><code>event.currentTarget</code> is the element whose listener is currently running.</li></ul>
+<p>This difference is useful when using event delegation on a parent element.</p></article></main></body></html>
