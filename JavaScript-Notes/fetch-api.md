@@ -55,3 +55,30 @@ async function createPost() {
 ```
 
 Real APIs may require authentication and may have different permissions or request formats.
+
+## 30.4 Handling network errors
+
+Use `try...catch` for network failures, and check `response.ok` for HTTP error responses.
+
+```js
+async function loadData() {
+  try {
+    const response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+
+    if (!response.ok) {
+      throw new Error(`Request failed: ${response.status}`);
+    }
+
+    const post = await response.json();
+    console.log(post);
+  } catch (error) {
+    console.error("Could not load data:", error.message);
+  }
+}
+
+loadData();
+```
+
+## 30.5 Other response formats
+
+Depending on the server response, you can use `response.text()`, `response.blob()`, or `response.arrayBuffer()`. A response body is generally read once, so choose the method that matches the data you need.
