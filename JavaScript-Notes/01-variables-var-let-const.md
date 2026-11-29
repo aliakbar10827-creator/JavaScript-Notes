@@ -43,11 +43,11 @@ console.log(age);
 const country = "Pakistan";
 console.log(country);
 
-// country = "Canada"; // TypeError: You set country as "Pakistan". After that, you cannot change its value because of const.
-**Output**
-```text
+// country = "Canada"; // TypeError: You set country as "Pakistan". After that, you cannot change its value to "Canada"  because of const.
+
+*** Output ***
 Pakistan
-```
+
 
 A `const` array or object can still have its contents changed. The variable itself cannot be assigned a new array or object.
 
