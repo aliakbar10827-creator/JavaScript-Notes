@@ -1,127 +1,166 @@
-# 9. Type Conversion and Type Coercion
+# Type Conversion and Type Coercion in JavaScript
 
-Type conversion and coercion describe how JavaScript changes values from one data type to another.
+Both terms describe changing a value from one data type to another.
 
-## 9.1 Explicit type conversion
-Explicit conversion happens when the programmer deliberately converts a value.
+## 1. Type Conversion (Explicit)
 
-```js
-let value = "100";
-let numberValue = Number(value);
+**Type conversion** happens when the programmer changes a value's type manually.
 
-console.log(numberValue);        // 100
-console.log(typeof numberValue); // number
+### Number()
+
+Converts a value to a number.
+
+```javascript
+console.log(Number("50"));
+console.log(Number("5.5"));
+console.log(Number("Hello"));
+console.log(Number(""));
 ```
 
-Common conversion functions:
-
-### `Number()`
-Converts a value to a number. Invalid numeric text becomes `NaN`.
-
-```js
-console.log(Number("50"));   // 50
-console.log(Number("5.5"));  // 5.5
-console.log(Number("Hello")); // NaN
-console.log(Number(""));     // 0
+**Output:**
+```
+50
+5.5
+NaN
+0
 ```
 
-### `String()`
+### String()
+
 Converts a value to a string.
 
-```js
-console.log(String(100));  // "100"
-console.log(String(true)); // "true"
+```javascript
+console.log(String(100));
+console.log(String(true));
 ```
 
-### `Boolean()`
+**Output:**
+```
+100
+true
+```
+
+### Boolean()
+
 Converts a value to `true` or `false`.
 
-```js
-console.log(Boolean(1));       // true
-console.log(Boolean(0));       // false
-console.log(Boolean("Hello")); // true
-console.log(Boolean(""));      // false
+```javascript
+console.log(Boolean(1));
+console.log(Boolean(0));
+console.log(Boolean("Hello"));
+console.log(Boolean(""));
 ```
 
-## 9.2 Implicit type coercion
-Coercion happens when JavaScript automatically converts values during an operation.
+**Output:**
+```
+true
+false
+true
+false
+```
 
-```js
+## 2. Type Coercion (Implicit)
+
+**Type coercion** happens when JavaScript automatically changes a value's type during an operation.
+
+```javascript
 let value = "10";
 let result = value + 5;
 
-console.log(result);        // "105"
-console.log(typeof result); // string
+console.log(result);
+console.log(typeof result);
 ```
 
-The `+` operator concatenates when a string is involved.
-
-Other arithmetic operators often convert numeric strings to numbers:
-
-```js
-console.log("10" - 5); // 5
-console.log("10" * 2); // 20
-console.log("10" / 2); // 5
+**Output:**
+```
+105
+string
 ```
 
-## 9.3 Truthy and falsy values
-A value is truthy if it behaves like `true` in a Boolean context, and falsy if it behaves like `false`.
+The `+` operator joins strings when one operand is a string.
 
-The falsy values are:
-- `false`
-- `0` and `-0`
-- `0n`
-- `""` (empty string)
-- `null`
-- `undefined`
-- `NaN`
+Other arithmetic operators usually convert numeric strings to numbers.
 
-Examples of truthy values include `"0"`, `"false"`, non-empty strings, non-zero numbers, `[]`, and `{}`.
-
-```js
-console.log(Boolean(""));      // false
-console.log(Boolean(0));       // false
-console.log(Boolean("Ali"));   // true
-console.log(Boolean([]));      // true
-console.log(Boolean({}));      // true
+```javascript
+console.log("10" - 5);
+console.log("10" * 2);
+console.log("10" / 2);
 ```
 
-## 9.4 `==` versus `===`
-- `==` compares after applying type coercion when needed.
-- `===` compares without converting the types.
-
-```js
-console.log(10 == "10");  // true
-console.log(10 === "10"); // false
+**Output:**
+```
+5
+20
+5
 ```
 
-Prefer strict equality (`===`) unless you have a clear reason to use loose equality.
+## 3. Truthy and Falsy Values
 
-## Important
-- `Number("hello")` produces `NaN`, not an exception.
-- `NaN` is falsy, and `NaN === NaN` is false. Use `Number.isNaN()` to test for it.
+- **Truthy** values behave like `true` in a condition.
+- **Falsy** values behave like `false` in a condition.
+
+Falsy values include `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, and `NaN`.
+
+```javascript
+console.log(Boolean(""));
+console.log(Boolean(0));
+console.log(Boolean("Ali"));
+console.log(Boolean([]));
+console.log(Boolean({}));
+```
+
+**Output:**
+```
+false
+false
+true
+true
+true
+```
+
+## 4. == vs ===
+
+- `==` compares values after possible type conversion.
+- `===` compares value and type without converting them.
+
+```javascript
+console.log(10 == "10");
+console.log(10 === "10");
+```
+
+**Output:**
+```
+true
+false
+```
+
+Prefer `===` in most situations.
+
+## 5. Number(), parseInt(), and parseFloat()
+
+- `Number()` converts the complete value.
+- `parseInt()` reads an integer from the start of a string.
+- `parseFloat()` reads a decimal number from the start of a string.
+
+```javascript
+console.log(Number("12px"));
+console.log(parseInt("12px", 10));
+console.log(parseFloat("3.5rem"));
+```
+
+**Output:**
+```
+NaN
+12
+3.5
+```
+
+## 6. Important rules
+
+- `Number("Hello")` returns `NaN`.
+- Empty strings convert to `0` with `Number()`.
+- Non-empty strings such as `"0"` and `"false"` are truthy.
 - Empty arrays and empty objects are truthy.
-- `??` checks only `null` and `undefined`; `||` uses truthiness.
+- Use `Number.isNaN()` to check whether a value is `NaN`.
+- `??` checks only `null` and `undefined`; `||` checks truthiness.
 
-## 9.5 Converting strings to numbers
-
-`Number()` converts the whole value, while `parseInt()` and `parseFloat()` parse a number from the beginning of a string.
-
-```js
-console.log(Number("12px"));       // NaN
-console.log(parseInt("12px", 10)); // 12
-console.log(parseFloat("3.5rem")); // 3.5
-```
-
-Use `Number.isNaN(value)` when you need to check whether a result is specifically `NaN`.
-
-## 9.6 Common conversion surprises
-
-```js
-console.log(Number(null));      // 0
-console.log(Number(undefined)); // NaN
-console.log(Boolean("0"));      // true
-console.log(Boolean("false"));  // true
-```
-
-A non-empty string is truthy even when its text looks like `false` or `0`.
