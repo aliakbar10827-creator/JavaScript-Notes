@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>19. Closures in JavaScript</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1d2939;font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 940px)/2))}header a{color:#cfe0ff}main{max-width:940px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,40px)}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid #e1e6ee}p,li{color:#344054}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}pre code{background:none;color:inherit;padding:0}code{background:#edf1f7;padding:2px 5px;border-radius:5px;color:#a12b45;font-family:monospace}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dce2ea;padding:9px 12px;text-align:left}th{background:#edf2fa}a{color:#2457c5}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="index.html">All topics</a></header><main><article class="content"><h1>19. Closures in JavaScript</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>19. Closures in JavaScript</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1d2939;font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 940px)/2))}header a{color:#cfe0ff}main{max-width:940px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,40px)}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid #e1e6ee}p,li{color:#344054}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}pre code{background:none;color:inherit;padding:0}code{background:#edf1f7;padding:2px 5px;border-radius:5px;color:#a12b45;font-family:monospace}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="index.html">All topics</a></header><main><article class="content"><h1>19. Closures in JavaScript</h1>
 <p>A closure is created when a function remembers and can access variables from its outer lexical scope, even after the outer function has finished running.</p>
 <h2>19.1 Basic example</h2>
 <pre><code class="language-js">function outer() {
@@ -32,4 +32,40 @@ console.log(counter()); // 3</code></pre>
 <h2>19.3 Why closures are useful</h2>
 <ul><li>Remembering state between function calls.</li><li>Creating private variables.</li><li>Building function factories.</li><li>Handling callbacks and event handlers.</li></ul>
 <h2>19.4 Important point</h2>
-<p>A closure retains access to its lexical environment. It does not simply make a snapshot of the variable's value.</p></article></main></body></html>
+<p>A closure retains access to its lexical environment. It does not simply make a snapshot of the variable's value.</p>
+<h2>Practical uses of closures</h2>
+<p>Closures let a function remember variables from the scope where it was created, even after the outer function has finished.</p>
+<pre><code class="language-js">function createCounter() {
+  let count = 0;
+
+  return function () {
+    count++;
+    return count;
+  };
+}
+
+const counter = createCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2
+console.log(counter()); // 3</code></pre>
+<p>Each call to <code>createCounter()</code> creates a separate closure with its own <code>count</code>.</p>
+<h2>Closures and private data</h2>
+<p>A closure can keep a variable accessible only through functions returned by the outer function.</p>
+<pre><code class="language-js">function createBankAccount() {
+  let balance = 0;
+
+  return {
+    deposit(amount) {
+      balance += amount;
+      return balance;
+    },
+    getBalance() {
+      return balance;
+    }
+  };
+}
+
+const account = createBankAccount();
+account.deposit(100);
+console.log(account.getBalance()); // 100</code></pre>
+<p>The <code>balance</code> variable cannot be accessed directly from outside the closure.</p></article></main></body></html>
