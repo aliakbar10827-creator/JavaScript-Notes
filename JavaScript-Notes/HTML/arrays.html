@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10. Arrays in JavaScript</title><style>:root{color-scheme:light;--ink:#182230;--paper:#f5f7fb;--line:#dce2ea;--blue:#2457c5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:#fff;padding:28px max(22px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,38px)}h1,h2,h3{line-height:1.25}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--line)}p,li{color:#344052}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px;line-height:1.55}pre code{color:inherit;background:none;padding:0}code{background:#edf1f7;padding:2px 6px;border-radius:5px;color:#a12b45;font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:#edf2fa}a{color:var(--blue)}footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:#5b6573;font-size:.9rem}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>10. Arrays in JavaScript</h1>
+<p>An array stores an ordered collection of values. Arrays are objects and use zero-based indexes.</p>
+<h2>10.1 Creating arrays</h2>
+<pre><code class="language-js">const fruits = [&quot;Apple&quot;, &quot;Mango&quot;, &quot;Banana&quot;];
+const numbers = [10, 20, 30];
+const empty = [];</code></pre>
+<h2>10.2 Accessing elements</h2>
+<pre><code class="language-js">const fruits = [&quot;Apple&quot;, &quot;Mango&quot;, &quot;Banana&quot;];
+
+console.log(fruits[0]); // Apple
+console.log(fruits[1]); // Mango
+console.log(fruits.length); // 3</code></pre>
+<h2>10.3 Updating elements</h2>
+<pre><code class="language-js">const fruits = [&quot;Apple&quot;, &quot;Mango&quot;];
+fruits[1] = &quot;Orange&quot;;
+
+console.log(fruits); // [&quot;Apple&quot;, &quot;Orange&quot;]</code></pre>
+<p>The array can be changed even though it is declared with <code>const</code>.</p>
+<h2>10.4 Adding and removing elements</h2>
+<pre><code class="language-js">const items = [&quot;Pen&quot;, &quot;Book&quot;];
+
+items.push(&quot;Bag&quot;);    // add at end
+items.pop();          // remove from end
+items.unshift(&quot;Pencil&quot;); // add at start
+items.shift();        // remove from start</code></pre>
+<h2>10.5 <code>slice()</code> vs <code>splice()</code></h2>
+<ul><li><code>slice()</code> returns a selected portion and does not change the original array.</li><li><code>splice()</code> can add, remove, or replace elements and changes the original array.</li></ul>
+<pre><code class="language-js">const values = [10, 20, 30, 40];
+
+console.log(values.slice(1, 3)); // [20, 30]
+values.splice(1, 1);             // removes 20
+console.log(values);             // [10, 30, 40]</code></pre>
+<h2>10.6 Checking an array</h2>
+<pre><code class="language-js">console.log(Array.isArray([1, 2])); // true</code></pre>
+<h2>10.7 Looping through arrays</h2>
+<pre><code class="language-js">const names = [&quot;Ali&quot;, &quot;Sara&quot;];
+
+for (const name of names) {
+  console.log(name);
+}</code></pre></article></main><footer>JavaScript Notes · Study and practice the examples.</footer></body></html>
