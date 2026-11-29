@@ -59,3 +59,30 @@ With `var`, there is one function/global-scoped `i`, so callbacks run after the 
 
 ## Rule to remember
 Use `let` or `const` for predictable block scope. Avoid `var` in new code unless its function-scoped behavior is intentional.
+
+## More about block scope
+
+A block is commonly the code between a pair of curly braces. Variables declared with `let` and `const` are available only inside the block where they are declared.
+
+```js
+if (true) {
+  let score = 90;
+  const grade = "A";
+  console.log(score, grade);
+}
+
+// console.log(score); // ReferenceError
+// console.log(grade); // ReferenceError
+```
+
+A `var` declaration is not block-scoped. It is scoped to the nearest function, or to the global scope when declared outside a function.
+
+```js
+if (true) {
+  var status = "Ready";
+}
+
+console.log(status); // "Ready"
+```
+
+For predictable modern code, prefer `let` and `const` over `var`.
