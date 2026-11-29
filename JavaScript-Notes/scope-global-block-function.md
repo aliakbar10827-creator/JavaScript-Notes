@@ -129,11 +129,13 @@ blue large circle
 
 ## Comparison
 
-| Declaration | Block-scoped | Function-scoped |
-|---|---:|---:|
-| `var` | No | Yes |
-| `let` | Yes | Yes, within its block and function |
-| `const` | Yes | Yes, within its block and function |
+| Declaration | Scope type |
+|---|---|
+| `var` | Function scope, or global scope when declared outside a function |
+| `let` | Block scope |
+| `const` | Block scope |
+
+A function body is also a block. Therefore, a `let` or `const` declared directly inside a function is accessible within that function body, but its scope type is still block scope.
 
 ## Important rules
 
