@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>28. Promises in JavaScript</title><style>body{margin:0;background:#f5f7fb;color:#182230;font:16px/1.7 system-ui}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,38px)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}code{font-family:monospace}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:8px}li,p{color:#344052}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>28. Promises in JavaScript</h1>
+<p>A Promise represents the eventual success or failure of an asynchronous operation.</p>
+<h2>28.1 Promise states</h2>
+<p>A Promise has three states:</p>
+<ul><li>Pending: still waiting.</li><li>Fulfilled: completed successfully.</li><li>Rejected: completed with an error or reason.</li></ul>
+<h2>28.2 Creating a Promise</h2>
+<pre><code class="language-js">const myPromise = new Promise((resolve, reject) =&gt; {
+  const success = true;
+
+  if (success) {
+    resolve(&quot;Task completed&quot;);
+  } else {
+    reject(new Error(&quot;Task failed&quot;));
+  }
+});</code></pre>
+<h2>28.3 `.then()`</h2>
+<p>Runs when a Promise is fulfilled.</p>
+<pre><code class="language-js">myPromise.then((result) =&gt; {
+  console.log(result);
+});</code></pre>
+<h2>28.4 `.catch()`</h2>
+<p>Handles rejection.</p>
+<pre><code class="language-js">myPromise.catch((error) =&gt; {
+  console.log(error.message);
+});</code></pre>
+<h2>28.5 `.finally()`</h2>
+<p>Runs after the Promise settles, whether fulfilled or rejected.</p>
+<pre><code class="language-js">myPromise.finally(() =&gt; {
+  console.log(&quot;Operation finished&quot;);
+});</code></pre>
+<h2>28.6 Promise chaining</h2>
+<pre><code class="language-js">Promise.resolve(5)
+  .then((number) =&gt; number * 2)
+  .then((result) =&gt; console.log(result)); // 10</code></pre>
+<h2>28.7 Useful Promise methods</h2>
+<ul><li>`Promise.all()`: fulfills when all fulfill; rejects when one rejects.</li><li>`Promise.allSettled()`: waits for all to settle.</li><li>`Promise.race()`: settles with the first settled input.</li><li>`Promise.any()`: fulfills with the first fulfilled input, or rejects if all reject.</li></ul></article></main></body></html>
