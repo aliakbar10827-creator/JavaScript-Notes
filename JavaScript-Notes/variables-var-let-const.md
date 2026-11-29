@@ -160,7 +160,7 @@ He said, "Hello!"
 It's JavaScript.
 ```
 
-**Remember:** `"Hello"`, `'Hello'`, and `\`Hello\`` all represent strings, but only backticks support template-literal features such as `${name}`.
+**Remember:** Double-quoted strings, single-quoted strings, and backtick strings are all strings. Only backtick strings support template-literal features such as `${name}`.
 
 ## 6. Comparison
 
