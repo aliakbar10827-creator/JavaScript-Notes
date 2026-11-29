@@ -43,7 +43,8 @@ console.log(age);
 const country = "Pakistan";
 console.log(country);
 
-// country = "Canada"; // TypeError: You set country as "Pakistan". After that, you cannot change its value to "Canada" because of const.
+// country = "Canada"; // TypeError: You set country as "Pakistan". After that, you cannot change
+its value to "Canada" because of const.
 ```
 
 **Output**
