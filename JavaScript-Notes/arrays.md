@@ -1,46 +1,35 @@
-# 10. Arrays in JavaScript
+# Arrays in JavaScript
 
-An array stores an ordered collection of values. Arrays are objects and use zero-based indexes.
+**Definition:** An array is an ordered collection that stores multiple values in one variable. Arrays use square brackets `[]` and zero-based indexes.
 
-## 10.1 Creating arrays
+## 1. Creating arrays
 
-**Definition:** An array is a special variable that stores multiple values in a single variable. Arrays are written using square brackets `[]`, and values are separated by commas.
-
-**Syntax:**
-
+**Syntax**
 ```js
 const arrayName = [value1, value2, value3];
 ```
-
-**Important information:**
-- Arrays can store multiple values in one variable.
-- Arrays can contain strings, numbers, and other data types.
-- An empty array is written as `[]`.
-
-**Example:**
 
 ```js
 const fruits = ["Apple", "Mango", "Banana"];
 const numbers = [10, 20, 30];
 const empty = [];
+
+console.log(fruits);
+console.log(numbers);
+console.log(empty);
+```
+**Output**
+```text
+["Apple", "Mango", "Banana"]
+[10, 20, 30]
+[]
 ```
 
-## 10.2 Accessing elements
+An array can contain different data types, although arrays of one consistent type are often easier to work with.
 
-**Definition:** Accessing elements means retrieving a particular value from an array using its index number.
+## 2. Accessing elements and length
 
-**Syntax:**
-
-```js
-arrayName[index];
-```
-
-**Important information:**
-- Array indexes start from `0`, not `1`.
-- The first element has index `0`, and the second element has index `1`.
-- The `length` property tells us how many elements an array contains.
-
-**Example:**
+Array indexes start at `0`. The `length` property gives the number of elements.
 
 ```js
 const fruits = ["Apple", "Mango", "Banana"];
@@ -48,32 +37,19 @@ const fruits = ["Apple", "Mango", "Banana"];
 console.log(fruits[0]);
 console.log(fruits[1]);
 console.log(fruits.length);
+console.log(fruits[fruits.length - 1]);
 ```
-
-**Output:**
-
+**Output**
 ```text
 Apple
 Mango
 3
+Banana
 ```
 
-## 10.3 Updating elements
+## 3. Updating elements
 
-**Definition:** Updating elements means changing an existing value in an array by assigning a new value to its index.
-
-**Syntax:**
-
-```js
-arrayName[index] = newValue;
-```
-
-**Important information:**
-- You can change an existing array element by using its index.
-- An array declared with `const` can still have its elements changed.
-- You cannot reassign the entire `const` array to a new array.
-
-**Example:**
+Assign a new value to an existing index to update that element.
 
 ```js
 const fruits = ["Apple", "Mango"];
@@ -81,131 +57,89 @@ fruits[1] = "Orange";
 
 console.log(fruits);
 ```
-
-**Output:**
-
+**Output**
 ```text
 ["Apple", "Orange"]
 ```
 
-## 10.4 Adding and removing elements
+A `const` array can have its elements changed, but the variable cannot be reassigned to a different array.
 
-**Definition:** JavaScript provides array methods to add new elements and remove existing elements from an array.
+## 4. Adding and removing elements
 
-**Important methods:**
-
-| Method | Purpose |
-| --- | --- |
-| `push()` | Adds an element at the end. |
-| `pop()` | Removes the last element. |
-| `unshift()` | Adds an element at the beginning. |
-| `shift()` | Removes the first element. |
-
-**Syntax:**
-
-```js
-arrayName.push(value);
-arrayName.pop();
-arrayName.unshift(value);
-arrayName.shift();
-```
-
-**Important information:**
-- `push()` and `unshift()` add elements.
-- `pop()` and `shift()` remove elements.
-- These methods change the original array.
-
-**Example:**
+| Method | What it does | Return value |
+|---|---|---|
+| `push(value)` | Adds at the end | New length |
+| `pop()` | Removes last element | Removed element |
+| `unshift(value)` | Adds at the beginning | New length |
+| `shift()` | Removes first element | Removed element |
 
 ```js
 const items = ["Pen", "Book"];
 
-items.push("Bag");
-items.pop();
-items.unshift("Pencil");
-items.shift();
-
+console.log(items.push("Bag"));
+console.log(items.pop());
+console.log(items.unshift("Pencil"));
+console.log(items.shift());
 console.log(items);
 ```
-
-**Output:**
-
+**Output**
 ```text
+3
+Bag
+3
+Pencil
 ["Pen", "Book"]
 ```
 
-## 10.5 `slice()` vs `splice()`
+These methods change the original array.
 
-- `slice()` returns a selected portion and does not change the original array.
-- `splice()` can add, remove, or replace elements and changes the original array.
+## 5. slice() vs splice()
 
-**Example:**
+- `slice(start, end)` returns a selected portion. The end index is not included. It does not change the original array.
+- `splice(start, deleteCount, ...items)` can remove, insert, or replace elements. It changes the original array.
 
 ```js
 const values = [10, 20, 30, 40];
 
 console.log(values.slice(1, 3));
-values.splice(1, 1);
+console.log(values);
+
+const removed = values.splice(1, 1, 99);
+console.log(removed);
 console.log(values);
 ```
-
-**Output:**
-
+**Output**
 ```text
 [20, 30]
-[10, 30, 40]
+[10, 20, 30, 40]
+[20]
+[10, 99, 30, 40]
 ```
 
-## 10.6 Checking an array
+## 6. Checking arrays and searching
 
-**Definition:** Checking an array means finding out whether a value is an array or not. JavaScript provides the `Array.isArray()` method for this purpose.
-
-**Syntax:**
-
-```js
-Array.isArray(value);
-```
-
-**Important information:**
-- `Array.isArray()` returns `true` if the value is an array.
-- It returns `false` if the value is not an array.
-- It is useful because JavaScript arrays are also objects.
-
-**Example:**
+- `Array.isArray(value)` checks whether a value is an array.
+- `includes(value)` checks whether an array contains a value.
+- `indexOf(value)` returns the first matching index, or `-1` if it is not found.
+- `find(callback)` returns the first element that passes a test, or `undefined`.
 
 ```js
-const fruits = ["Apple", "Mango"];
-const name = "Ali";
+const fruits = ["Apple", "Mango", "Banana"];
 
 console.log(Array.isArray(fruits));
-console.log(Array.isArray(name));
+console.log(fruits.includes("Mango"));
+console.log(fruits.indexOf("Orange"));
+console.log(fruits.find(fruit => fruit.startsWith("B")));
 ```
-
-**Output:**
-
+**Output**
 ```text
 true
-false
+true
+-1
+Banana
 ```
 
-## 10.7 Looping through arrays
-
-**Definition:** Looping through an array means accessing its elements one by one using a loop. It is useful when you want to display or process every element without writing separate code for each one.
-
-**Syntax (for...of loop):**
-
-```js
-for (const element of arrayName) {
-  // code to run for each element
-}
-```
-
-**Important information:**
-- The `for...of` loop visits each element in an array one by one.
-- The variable stores the current element during each iteration.
-- The loop stops automatically after the last element.
-
-**Example:**
+## 7. Looping through arrays
 
 ```js
 const names = ["Ali", "Sara", "Ahmed"];
@@ -214,59 +148,28 @@ for (const name of names) {
   console.log(name);
 }
 ```
-
-**Output:**
-
+**Output**
 ```text
 Ali
 Sara
 Ahmed
 ```
 
-## 10.8 Useful array methods
+## 8. Useful array methods
 
-`map()` creates a new array by transforming each element. `filter()` keeps elements that pass a test. `find()` returns the first matching element, or `undefined` if none matches.
+- `forEach()` runs a callback for each element. It returns `undefined`.
+- `map()` creates a new array by transforming each element.
+- `filter()` creates a new array with elements that pass a test.
+- `reduce()` combines elements into one result.
+- `some()` checks whether at least one element passes a test.
+- `every()` checks whether all elements pass a test.
 
-**Example:**
+See [Array Methods](./array-methods.md) for definitions, syntax, examples, and outputs.
 
-```js
-const numbers = [1, 2, 3, 4, 5];
+## 9. Important rules
 
-const doubled = numbers.map(number => number * 2);
-const even = numbers.filter(number => number % 2 === 0);
-const firstBig = numbers.find(number => number > 3);
-
-console.log(doubled);
-console.log(even);
-console.log(firstBig);
-```
-
-**Output:**
-
-```text
-[2, 4, 6, 8, 10]
-[2, 4]
-4
-```
-
-## 10.9 Checking array contents
-
-**Definition:** The `includes()` method checks whether an array contains a specific value. The `indexOf()` method returns the index of a value, or `-1` if the value is not found.
-
-**Example:**
-
-```js
-const fruits = ["Apple", "Mango", "Banana"];
-
-console.log(fruits.includes("Mango"));
-console.log(fruits.indexOf("Orange"));
-```
-
-**Output:**
-
-```text
-true
--1
-```
-
-Methods such as `map()`, `filter()`, and `slice()` return new arrays. Methods such as `push()`, `pop()`, and `splice()` change the original array.
+- Arrays are objects and use zero-based indexes.
+- `length` counts elements; the last index is `length - 1`.
+- `push()`, `pop()`, `shift()`, `unshift()`, and `splice()` mutate the original array.
+- `slice()`, `map()`, and `filter()` return new arrays.
+- Use `Array.isArray()` to check for arrays; `typeof []` returns `"object"`.
