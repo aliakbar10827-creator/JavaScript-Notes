@@ -157,6 +157,10 @@ true
 false
 ```
 
+**Explanation of output:**
+- The first `true` appears because `fruits` is an array.
+- The second `false` appears because `name` is a string, not an array.
+
 ## 10.7 Looping through arrays
 
 **Definition:** Looping through an array means accessing its elements one by one using a loop. It is useful when you want to display or process every element without writing separate code for each one.
@@ -191,6 +195,12 @@ Ali
 Sara
 Ahmed
 ```
+
+**Explanation of output:**
+- The loop first prints `Ali`.
+- Then it prints `Sara`.
+- Finally, it prints `Ahmed`.
+- Each name appears on a separate line because `console.log()` prints the value on a new line.
 
 ## 10.8 Useful array methods
 
