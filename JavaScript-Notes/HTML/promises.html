@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>28. Promises in JavaScript</title><style>body{margin:0;background:#f5f7fb;color:#182230;font:16px/1.7 system-ui}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,38px)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}code{font-family:monospace}h2{margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:8px}li,p{color:#344052}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>28. Promises in JavaScript</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>28. Promises in JavaScript</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1d2939;font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:white;padding:25px max(20px,calc((100% - 940px)/2))}header a{color:#cfe0ff}main{max-width:940px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid #dce2ea;border-radius:14px;padding:clamp(20px,4vw,40px)}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid #e1e6ee}p,li{color:#344054}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px}pre code{background:none;color:inherit;padding:0}code{background:#edf1f7;padding:2px 5px;border-radius:5px;color:#a12b45;font-family:monospace}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #dce2ea;padding:9px 12px;text-align:left}th{background:#edf2fa}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="index.html">All topics</a></header><main><article class="content"><h1>28. Promises in JavaScript</h1>
 <p>A Promise represents the eventual success or failure of an asynchronous operation.</p>
 <h2>28.1 Promise states</h2>
 <p>A Promise has three states:</p>
@@ -13,17 +13,17 @@
     reject(new Error(&quot;Task failed&quot;));
   }
 });</code></pre>
-<h2>28.3 `.then()`</h2>
+<h2>28.3 <code>.then()</code></h2>
 <p>Runs when a Promise is fulfilled.</p>
 <pre><code class="language-js">myPromise.then((result) =&gt; {
   console.log(result);
 });</code></pre>
-<h2>28.4 `.catch()`</h2>
+<h2>28.4 <code>.catch()</code></h2>
 <p>Handles rejection.</p>
 <pre><code class="language-js">myPromise.catch((error) =&gt; {
   console.log(error.message);
 });</code></pre>
-<h2>28.5 `.finally()`</h2>
+<h2>28.5 <code>.finally()</code></h2>
 <p>Runs after the Promise settles, whether fulfilled or rejected.</p>
 <pre><code class="language-js">myPromise.finally(() =&gt; {
   console.log(&quot;Operation finished&quot;);
@@ -33,4 +33,24 @@
   .then((number) =&gt; number * 2)
   .then((result) =&gt; console.log(result)); // 10</code></pre>
 <h2>28.7 Useful Promise methods</h2>
-<ul><li>`Promise.all()`: fulfills when all fulfill; rejects when one rejects.</li><li>`Promise.allSettled()`: waits for all to settle.</li><li>`Promise.race()`: settles with the first settled input.</li><li>`Promise.any()`: fulfills with the first fulfilled input, or rejects if all reject.</li></ul></article></main></body></html>
+<ul><li><code>Promise.all()</code>: fulfills when all fulfill; rejects when one rejects.</li><li><code>Promise.allSettled()</code>: waits for all to settle.</li><li><code>Promise.race()</code>: settles with the first settled input.</li><li><code>Promise.any()</code>: fulfills with the first fulfilled input, or rejects if all reject.</li></ul>
+<h2>28.8 Using <code>async</code> and <code>await</code></h2>
+<p>An <code>async</code> function always returns a Promise. <code>await</code> pauses that async function until the Promise settles, then gives the fulfilled value or throws the rejection reason.</p>
+<pre><code class="language-js">async function getMessage() {
+  return &quot;Hello&quot;;
+}
+
+getMessage().then(message =&gt; console.log(message)); // Hello</code></pre>
+<h2>28.9 Handling rejected promises</h2>
+<p>Use <code>try...catch</code> inside an async function to handle a rejected Promise.</p>
+<pre><code class="language-js">async function runTask() {
+  try {
+    const result = await Promise.reject(new Error(&quot;Something went wrong&quot;));
+    console.log(result);
+  } catch (error) {
+    console.log(error.message);
+  }
+}
+
+runTask();</code></pre>
+<p>Remember to handle rejected promises so failures do not become unhandled rejections.</p></article></main></body></html>
