@@ -1,21 +1,19 @@
-# 8. Operators in JavaScript
+# Operators in JavaScript
 
-Operators are symbols used to perform actions on values and variables, such as calculations, comparisons, and assigning values.
+**Definition:** Operators are symbols or keywords that perform operations on values and variables, such as calculations, comparisons, and assignments.
 
-## 8.1 Arithmetic Operators
+## 1. Arithmetic operators
 
-Arithmetic operators are used to perform mathematical calculations.
+Arithmetic operators perform mathematical calculations.
 
-| Operator | Meaning |
-|---|---|
-| `+` | Addition |
-| `-` | Subtraction |
-| `*` | Multiplication |
-| `/` | Division |
-| `%` | Remainder |
-| `**` | Power (exponentiation) |
-
-**Example:**
+| Operator | Meaning | Example |
+|---|---|---|
+| `+` | Addition | `5 + 2` gives `7` |
+| `-` | Subtraction | `5 - 2` gives `3` |
+| `*` | Multiplication | `5 * 2` gives `10` |
+| `/` | Division | `5 / 2` gives `2.5` |
+| `%` | Remainder | `5 % 2` gives `1` |
+| `**` | Exponentiation (power) | `2 ** 3` gives `8` |
 
 ```js
 let a = 10;
@@ -28,9 +26,8 @@ console.log(a / b);
 console.log(a % b);
 console.log(2 ** 3);
 ```
-
-**Output:**
-```
+**Output**
+```text
 13
 7
 30
@@ -39,53 +36,47 @@ console.log(2 ** 3);
 8
 ```
 
-## 8.2 Assignment Operators
+## 2. Assignment operators
 
-Assignment operators are used to assign a value to a variable or update its value.
+Assignment operators give a value to a variable or update its existing value.
 
 | Operator | Example | Same as |
 |---|---|---|
-| `=` | `a = 10` | Assigns 10 to a |
+| `=` | `a = 10` | Assign 10 to a |
 | `+=` | `a += 5` | `a = a + 5` |
 | `-=` | `a -= 5` | `a = a - 5` |
 | `*=` | `a *= 5` | `a = a * 5` |
 | `/=` | `a /= 5` | `a = a / 5` |
 | `%=` | `a %= 5` | `a = a % 5` |
 
-**Example:**
-
 ```js
 let total = 10;
-
 total += 5;
 console.log(total);
 
 total -= 3;
 console.log(total);
 ```
-
-**Output:**
-```
+**Output**
+```text
 15
 12
 ```
 
-## 8.3 Comparison Operators
+## 3. Comparison operators
 
-Comparison operators compare two values and return `true` or `false`.
+Comparison operators compare two values and return a Boolean: `true` or `false`.
 
 | Operator | Meaning |
 |---|---|
-| `==` | Equal (allows type conversion) |
-| `===` | Strictly equal (same value and type) |
-| `!=` | Not equal (allows type conversion) |
+| `==` | Equal after possible type conversion |
+| `===` | Strict equality: same type and value |
+| `!=` | Not equal after possible type conversion |
 | `!==` | Strictly not equal |
 | `>` | Greater than |
 | `<` | Less than |
 | `>=` | Greater than or equal to |
 | `<=` | Less than or equal to |
-
-**Example:**
 
 ```js
 console.log(10 == "10");
@@ -94,9 +85,8 @@ console.log(10 != "5");
 console.log(10 !== "10");
 console.log(5 < 10);
 ```
-
-**Output:**
-```
+**Output**
+```text
 true
 false
 true
@@ -104,52 +94,40 @@ true
 true
 ```
 
-**Important Difference:**
-- `==` compares values after possible type conversion.
-- `===` compares both value and data type.
-- It is usually better to use `===` and `!==`.
+**Important difference:** Prefer `===` and `!==` in most code because they do not perform type conversion.
 
-## 8.4 Logical Operators
+## 4. Logical operators
 
-Logical operators are used to combine or reverse conditions.
+Logical operators combine conditions or reverse a Boolean value.
 
 | Operator | Meaning |
 |---|---|
-| `&&` | AND — both conditions must be true |
-| `||` | OR — at least one condition must be true |
-| `!` | NOT — reverses a Boolean value |
-
-**Example:**
+| `&&` | AND: both sides must be truthy |
+| `||` | OR: at least one side must be truthy |
+| `!` | NOT: converts a truthy value to false, or a falsy value to true |
 
 ```js
-let age = 20;
+const age = 20;
 
 console.log(age > 18 && age < 30);
 console.log(age > 25 || age < 30);
 console.log(!(age > 18));
 ```
-
-**Output:**
-```
+**Output**
+```text
 true
 true
 false
 ```
 
-**Important:** `&&` and `||` can return one of their operand values, not only `true` or `false`.
+**Important:** `&&` and `||` return one of their operand values; they do not always return `true` or `false`.
 
-## 8.5 Increment and Decrement Operators
+## 5. Increment and decrement
 
 - `++` increases a number by 1.
 - `--` decreases a number by 1.
-
-**Pre-increment (`++a`):** Increases the value first, then returns the new value.
-
-**Post-increment (`a++`):** Returns the old value first, then increases it.
-
-The same pre and post rules apply to decrement (`--`).
-
-**Example:**
+- **Prefix** (`++a`, `--a`) changes the value first and then produces the new value.
+- **Postfix** (`a++`, `a--`) produces the old value first and then changes the variable.
 
 ```js
 let a = 5;
@@ -160,9 +138,8 @@ console.log(--a);
 console.log(a--);
 console.log(a);
 ```
-
-**Output:**
-```
+**Output**
+```text
 6
 6
 6
@@ -170,151 +147,120 @@ console.log(a);
 5
 ```
 
-## 8.6 Ternary Operator
+## 6. Ternary operator
 
-The ternary operator is a short way to write a simple `if...else` condition. It chooses one of two values.
+The ternary operator is a short expression for choosing between two values based on a condition.
 
-**Syntax:**
-
+**Syntax**
 ```js
 condition ? valueIfTrue : valueIfFalse;
 ```
 
-**Example:**
-
 ```js
-let age = 20;
-
-let result = age >= 18 ? "Adult" : "Minor";
+const age = 20;
+const result = age >= 18 ? "Adult" : "Minor";
 
 console.log(result);
 ```
-
-**Output:**
-```
+**Output**
+```text
 Adult
 ```
 
-## 8.7 Nullish Coalescing Operator (`??`)
+## 7. Nullish coalescing (??)
 
-The nullish coalescing operator returns the right-hand value only when the left-hand value is `null` or `undefined`.
-
-**Example:**
+Returns the right-hand value only if the left-hand value is `null` or `undefined`.
 
 ```js
-let username = null;
-
-console.log(username ?? "Guest");
+console.log(null ?? "Guest");
 console.log(0 ?? 10);
+console.log("" ?? "Default");
 ```
-
-**Output:**
-```
+**Output**
+```text
 Guest
 0
+
 ```
 
-## 8.8 Optional Chaining Operator (`?.`)
+## 8. Optional chaining (?.)
 
-Optional chaining safely accesses an object property. If the value before `?.` is `null` or `undefined`, it returns `undefined` instead of causing an error.
-
-**Example:**
+Safely reads a property or calls a method. If the value before `?.` is `null` or `undefined`, the expression returns `undefined` instead of throwing a TypeError.
 
 ```js
-let user = {
-    name: "Ali"
-};
+const user = { name: "Ali" };
 
 console.log(user.name);
 console.log(user.address?.city);
 ```
-
-**Output:**
-```
+**Output**
+```text
 Ali
 undefined
 ```
 
-## 8.9 Other Useful Operators
+## 9. Other useful operators
 
-| Operator | Meaning |
+| Operator | Purpose |
 |---|---|
-| `typeof` | Checks the data type of a value |
-| `in` | Checks whether a property exists in an object |
-| `instanceof` | Checks whether an object belongs to a constructor's type |
-| `&`, `|`, `^` | Bitwise operators |
+| `typeof` | Returns a string describing the type |
+| `in` | Checks whether a property exists in an object or its prototype chain |
+| `instanceof` | Checks whether a constructor's prototype appears in an object's prototype chain |
 | `...` | Spread or rest syntax, depending on where it is used |
-
-**Example:**
 
 ```js
 console.log(typeof "Hello");
 console.log("name" in { name: "Ali" });
 ```
-
-**Output:**
-```
+**Output**
+```text
 string
 true
 ```
 
-## 8.10 Operator Precedence
+## 10. Operator precedence
 
-Operator precedence decides which operation is performed first when an expression contains multiple operators. Parentheses can change the order.
-
-**Example:**
+Operator precedence determines which operation is evaluated first. Parentheses can make the intended order clear.
 
 ```js
-let result1 = 2 + 3 * 4;
-let result2 = (2 + 3) * 4;
-
-console.log(result1);
-console.log(result2);
+console.log(2 + 3 * 4);
+console.log((2 + 3) * 4);
 ```
-
-**Output:**
-```
+**Output**
+```text
 14
 20
 ```
 
-## 8.11 Logical Assignment Operators
-
-Logical assignment operators update a variable only when a condition is met.
+## 11. Logical assignment operators
 
 | Operator | Meaning |
 |---|---|
-| `&&=` | Assigns the right value if the left value is truthy |
-| `||=` | Assigns the right value if the left value is falsy |
-| `??=` | Assigns the right value if the left value is `null` or `undefined` |
-
-**Example:**
+| `&&=` | Assigns the right side if the left side is truthy |
+| `||=` | Assigns the right side if the left side is falsy |
+| `??=` | Assigns the right side if the left side is nullish |
 
 ```js
 let username = "";
-
 username ||= "Guest";
 
 let settings = null;
-
 settings ??= {};
 
 console.log(username);
 console.log(settings);
 ```
-
-**Output:**
-```
+**Output**
+```text
 Guest
 {}
 ```
 
-## Important Points
+## Important rules
 
-- Arithmetic operators perform calculations.
-- Assignment operators assign or update values.
-- Comparison operators return `true` or `false`.
-- Logical operators combine or reverse conditions.
-- Pre-increment updates first; post-increment returns the old value first.
-- The ternary operator is a short form of `if...else`.
-- Use parentheses to make operator order clear.
+- Arithmetic operators calculate values.
+- Assignment operators store or update values.
+- Comparison operators return Boolean values.
+- Use strict comparison (`===`, `!==`) in most cases.
+- Prefix increment/decrement changes the value before producing it; postfix produces the old value first.
+- Use parentheses to make complex expressions easier to understand.
