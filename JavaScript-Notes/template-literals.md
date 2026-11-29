@@ -1,28 +1,42 @@
-# 17. Template Literals
+# Template Literals in JavaScript
 
-Template literals use backticks (`` ` ``) and allow interpolation and multi-line strings.
+**Template literals** are strings written with backticks (` `). They let you add variables and expressions inside a string using `${}`.
 
-## 17.1 String interpolation
+## 1. Adding variables
 
-```js
+```javascript
 const name = "Ali";
 const age = 16;
 
-console.log(`My name is ${name} and I am ${age}.`);
+console.log(`My name is ${name} and I am ${age} years old.`);
 ```
 
-## 17.2 Expressions
+**Output:**
+```
+My name is Ali and I am 16 years old.
+```
 
-```js
+## 2. Adding expressions
+
+You can write calculations inside `${}`.
+
+```javascript
 const a = 10;
 const b = 5;
 
-console.log(`Total: ${a + b}`); // Total: 15
+console.log(`Total: ${a + b}`);
 ```
 
-## 17.3 Multi-line strings
+**Output:**
+```
+Total: 15
+```
 
-```js
+## 3. Multi-line strings
+
+Template literals allow strings to continue on multiple lines.
+
+```javascript
 const message = `Hello,
 Welcome to JavaScript.
 Keep learning!`;
@@ -30,23 +44,17 @@ Keep learning!`;
 console.log(message);
 ```
 
-Template literals are useful for readable strings that include variables or expressions.
-
-## 17.4 Tagged template literals
-
-A tagged template calls a function with the literal text parts and interpolated values as arguments.
-
-```js
-function showParts(strings, name, score) {
-  console.log(strings[0]); // "Student "
-  console.log(name);       // "Ali"
-  console.log(strings[1]); // " scored "
-  console.log(score);      // 90
-}
-
-showParts`Student ${"Ali"} scored ${90}`;
+**Output:**
+```
+Hello,
+Welcome to JavaScript.
+Keep learning!
 ```
 
-## 17.5 When to use template literals
+## 4. Important rules
 
-Use template literals when a string includes variables, expressions, or multiple lines. They often make the result easier to read than joining strings with `+`.
+- Use backticks, not single or double quotes.
+- Use `${}` to insert variables or expressions.
+- You can write multi-line strings easily.
+- Normal quotes do not support this interpolation syntax.
+
