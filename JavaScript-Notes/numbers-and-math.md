@@ -101,6 +101,8 @@ console.log(randomInt(10, 20));
 ```
 **Possible output:** Any whole number from `10` to `20`.
 
+**Rule:** This formula assumes `min` and `max` are integers and `min` is not greater than `max`.
+
 ## 7. Other useful Math methods
 
 ```js
@@ -139,5 +141,5 @@ console.log(rounded);
 - `Math.floor()` rounds down; `Math.ceil()` rounds up.
 - `Math.round()` rounds to the nearest integer.
 - `Math.random()` never returns 1.
-- Use `Math.floor(Math.random() * (max - min + 1)) + min` for an inclusive random integer range.
+- Use `Math.floor(Math.random() * (max - min + 1)) + min` for an inclusive random integer range when the bounds are integers and `min <= max`.
 - `Math.random()` is not suitable for security-sensitive random values.
