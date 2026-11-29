@@ -39,11 +39,11 @@ console.log(age);
 
 `const creates a block-scoped variable whose value cannot be changed or reassigned. You must give it a value when declaring it.`
 ```js
+
 const country = "Pakistan";
 console.log(country);
 
-// country = "Canada"; // TypeError: Assignment to constant variable
-```
+// country = "Canada"; // TypeError: You set country as "Pakistan". After that, you cannot change its value because of const.
 **Output**
 ```text
 Pakistan
