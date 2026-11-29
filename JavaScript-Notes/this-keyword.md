@@ -66,3 +66,20 @@ bound("Quetta");
 ```
 
 Arrow functions cannot have their `this` changed using these methods.
+
+## 20.5 Constructor calls
+
+When a regular function is called with `new`, JavaScript creates a new object and sets `this` to that object during the constructor call.
+
+```js
+function Student(name) {
+  this.name = name;
+}
+
+const student = new Student("Ali");
+console.log(student.name); // "Ali"
+```
+
+## 20.6 Common reminder
+
+The value of `this` is determined by the call style, not simply by where a regular function is written. Arrow functions inherit `this` from their surrounding lexical scope.
