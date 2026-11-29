@@ -35,23 +35,26 @@ console.log(age);
 17
 ```
 
-## 3. const
+### 3. const
 
-`const creates a block-scoped variable whose value cannot be changed or reassigned. You must give it a value when declaring it.`
-```js
+`const` creates a block-scoped variable whose value cannot be changed or reassigned. You must give it a value when declaring it.
 
+```javascript
 const country = "Pakistan";
 console.log(country);
 
-// country = "Canada"; // TypeError: You set country as "Pakistan". After that, you cannot change its value to "Canada"  because of const.
+// country = "Canada"; // TypeError: You set country as "Pakistan". After that, you cannot change its value to "Canada" because of const.
+```
 
-*** Output ***
+**Output**
+
+```text
 Pakistan
-
+```
 
 A `const` array or object can still have its contents changed. The variable itself cannot be assigned a new array or object.
 
-```js
+```javascript
 const user = { name: "Ali" };
 user.name = "Ahmed";
 
@@ -61,11 +64,14 @@ numbers.push(3);
 console.log(user.name);
 console.log(numbers);
 ```
+
 **Output**
+
 ```text
 Ahmed
 [1, 2, 3]
 ```
+
 
 ## 4. Declaration, initialization, and reassignment
 
