@@ -86,3 +86,32 @@ console.log(result); // Adult
 - Conditions are evaluated using truthiness.
 - Use `===` for comparisons in most cases.
 - Keep conditions readable; avoid deeply nested branches when simpler logic is possible.
+
+## 10.7 Truthy and falsy conditions
+
+An `if` condition does not need to be exactly `true` or `false`. JavaScript converts its value to a Boolean using truthiness.
+
+Falsy values include `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, and `NaN`. Empty arrays and empty objects are truthy.
+
+```js
+const username = "";
+
+if (username) {
+  console.log("Username entered");
+} else {
+  console.log("Please enter a username");
+}
+```
+
+## 10.8 Combining conditions
+
+Use `&&` when both conditions must be truthy and `||` when at least one condition must be truthy.
+
+```js
+const age = 20;
+const hasTicket = true;
+
+if (age >= 18 && hasTicket) {
+  console.log("Entry allowed");
+}
+```
