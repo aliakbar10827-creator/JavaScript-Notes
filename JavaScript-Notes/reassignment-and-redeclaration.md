@@ -54,3 +54,28 @@ console.log(value); // 10
 ```
 
 Remember: reassignment changes a value; redeclaration creates another declaration.
+
+## More examples
+
+Reassignment changes the value stored by an existing variable. It does not create a new variable.
+
+```js
+let points = 10;
+points = 25; // reassignment
+
+const player = { name: "Ali" };
+player.name = "Sara"; // allowed: changing an object property
+// player = {}; // not allowed: reassigning a const binding
+```
+
+Redeclaration means declaring a variable with the same name again in the same scope. `let` and `const` do not allow this; `var` does.
+
+```js
+var count = 1;
+var count = 2; // allowed
+
+let total = 1;
+// let total = 2; // SyntaxError in the same scope
+```
+
+You can declare a `let` variable again in a different nested block because that is a different scope.
