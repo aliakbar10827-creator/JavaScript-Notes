@@ -1,83 +1,76 @@
-# 7. Primitive and Reference Data Types
+# Primitive and Reference Types in JavaScript
 
-JavaScript values are divided into two main groups: **primitive values** and **reference values (objects)**.
+**Definition:** JavaScript values are commonly grouped into primitive values and objects (reference values). This difference affects copying, comparison, and mutation.
 
-## 7.1 Primitive Data Types
+## 1. Primitive data types
 
-Primitive values are simple values. They are immutable, which means the value itself cannot be changed.
+A primitive is a simple value that is not an object. Primitive values are immutable: the value itself cannot be changed.
 
-JavaScript has 7 primitive data types:
+JavaScript has seven primitive types:
 
 | Type | Example |
 |---|---|
-| `string` | `"Ali"` |
-| `number` | `20` |
-| `bigint` | `123n` |
-| `boolean` | `true` or `false` |
-| `undefined` | `undefined` |
-| `symbol` | `Symbol("id")` |
-| `null` | `null` |
-
-**Example:**
+| String | `"Ali"` |
+| Number | `16`, `3.5` |
+| BigInt | `123n` |
+| Boolean | `true`, `false` |
+| Undefined | `undefined` |
+| Symbol | `Symbol("id")` |
+| Null | `null` |
 
 ```js
-let name = "Ali";
-let age = 16;
-let isStudent = true;
-let emptyValue = null;
+const name = "Ali";
+const age = 16;
+const isStudent = true;
+const emptyValue = null;
 
 console.log(typeof name);
 console.log(typeof age);
 console.log(typeof isStudent);
 console.log(typeof emptyValue);
 ```
-
-**Output:**
-```
+**Output**
+```text
 string
 number
 boolean
 object
 ```
 
-**Important:** `typeof null` returns `"object"` because of an old JavaScript behavior. However, `null` is a primitive data type.
+**Important:** `typeof null` returns `"object"` because of a historical JavaScript behavior. `null` is still a primitive value.
 
-## 7.2 Reference Data Types
+## 2. Reference values (objects)
 
-Reference values are objects. They can store collections of data or more complex information.
-
-Common examples include:
-- Objects
-- Arrays
-- Functions
-- Dates
-- Maps and Sets
-
-**Example:**
+Objects can group properties and values. Arrays, functions, and dates are also objects in JavaScript.
 
 ```js
-let person = {
-    name: "Ali",
-    age: 16
+const person = {
+  name: "Ali",
+  age: 16
 };
 
-let colors = ["Red", "Blue"];
+const colors = ["Red", "Blue"];
 
 console.log(person.name);
 console.log(colors[0]);
+console.log(typeof person);
+console.log(typeof colors);
+console.log(typeof function () {});
 ```
-
-**Output:**
-```
+**Output**
+```text
 Ali
 Red
+object
+object
+function
 ```
 
-## 7.3 Copying Primitive Values
+Functions are callable objects, although `typeof` reports `"function"`.
 
-When you copy a primitive value into another variable, the value is copied separately. Changing one variable does not change the other.
+## 3. Copying primitive values
 
-**Example:**
+When a primitive is assigned to another variable, its value is copied. Reassigning one variable does not change the other.
 
 ```js
 let a = 10;
@@ -88,138 +81,106 @@ b = 20;
 console.log(a);
 console.log(b);
 ```
-
-**Output:**
-```
+**Output**
+```text
 10
 20
 ```
 
-**Explanation:** Changing `b` does not affect `a` because each variable has its own primitive value.
+## 4. Copying an object reference
 
-## 7.4 Copying Reference Values
-
-When you assign an object to another variable, the reference to the same object is copied. Both variables point to the same object.
-
-**Example:**
+When an object is assigned to another variable, the reference is copied. Both variables can access the same object.
 
 ```js
-let first = {
-    score: 10
-};
-
-let second = first;
+const first = { score: 10 };
+const second = first;
 
 second.score = 50;
 
 console.log(first.score);
 console.log(second.score);
 ```
-
-**Output:**
-```
+**Output**
+```text
 50
 50
 ```
 
-**Explanation:** Both variables refer to the same object, so changing the object through one variable is visible through the other.
+## 5. Comparing values
 
-## 7.5 Comparing Primitive and Reference Values
-
-Primitive values are compared by their values. Objects are compared by their identity (whether they are the same object).
-
-**Example:**
+Primitive values are compared by value. Objects are compared by identity: two different objects are not equal, even if their properties look the same.
 
 ```js
 console.log(10 === 10);
 console.log({} === {});
 
-let one = { id: 1 };
-let two = one;
+const one = { id: 1 };
+const two = one;
 
 console.log(one === two);
 ```
-
-**Output:**
-```
+**Output**
+```text
 true
 false
 true
 ```
 
-**Explanation:**
-- Two equal primitive values compare as equal.
-- Two separately created objects are different objects.
-- Two variables referring to the same object compare as equal.
+## 6. Shallow copies
 
-## 7.6 Shallow Copy
-
-A shallow copy creates a new top-level object or array, but nested objects inside it are still shared.
-
-**Example:**
+A shallow copy creates a new outer array or object, but nested objects are still shared.
 
 ```js
-let original = {
-    profile: {
-        city: "Quetta"
-    }
+const original = {
+  profile: { city: "Quetta" }
 };
 
-let copy = { ...original };
-
+const copy = { ...original };
 copy.profile.city = "Lahore";
 
 console.log(original.profile.city);
 console.log(copy.profile.city);
 ```
-
-**Output:**
-```
+**Output**
+```text
 Lahore
 Lahore
 ```
 
-**Explanation:** The outer objects are different, but both contain a reference to the same nested `profile` object.
+The outer objects are different, but their `profile` property refers to the same nested object.
 
-## 7.7 Objects Passed to Functions
+## 7. Objects passed to functions
 
-JavaScript passes arguments by value. When an object is passed to a function, the copied value is a reference to the same object. The function can change the object's properties.
-
-**Example:**
+JavaScript passes all arguments by value. When an object is passed, the copied value is a reference to the same object. A function can mutate that object, but reassigning its local parameter does not replace the caller's variable.
 
 ```js
 function changeName(person) {
-    person.name = "Sara";
+  person.name = "Sara";
 }
 
-let user = {
-    name: "Ali"
-};
-
+const user = { name: "Ali" };
 changeName(user);
 
 console.log(user.name);
 ```
-
-**Output:**
-```
+**Output**
+```text
 Sara
 ```
 
-## Important Differences
+## Comparison
 
-| Primitive Values | Reference Values |
+| Primitive values | Objects |
 |---|---|
-| Store simple values | Objects can store collections of data |
-| Copied as separate values | The reference is copied |
-| Compared by value | Compared by object identity |
-| Primitive values are immutable | Objects can be changed (mutated) |
+| Simple, non-object values | Can contain properties and methods |
+| Immutable values | Can usually be mutated |
+| Copied as values | Reference value is copied |
+| Compared by value | Compared by identity |
 
-## Important Points
+## Important rules
 
-- JavaScript has 7 primitive data types.
-- Arrays and functions are also objects in JavaScript.
-- Primitive values are copied separately.
-- Assigning an object to another variable copies its reference.
-- `const` prevents reassignment of a variable, but it does not make an object's properties unchangeable.
-- A shallow copy does not create independent copies of nested objects.
+- JavaScript has seven primitive types.
+- Arrays and functions are objects; functions are callable.
+- `const` prevents reassignment of a variable binding, not mutation of an object.
+- A shallow copy does not make nested objects independent.
+- Two separately created objects are not strictly equal, even if their contents match.
