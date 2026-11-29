@@ -6,7 +6,7 @@ JavaScript has three main variable declaration keywords: `var`, `let`, and `cons
 
 ## 1. var
 
-`var` is the older way to declare a variable. It can be reassigned and redeclared in the same scope. It is function-scoped, not block-scoped. In "var" we can use multiple Same name in single variable
+`var` is the older way to declare a variable. It can be reassigned and redeclared in the same scope. It is function-scoped, not block-scoped. 
 
 ```js
 var name = "Ali";
