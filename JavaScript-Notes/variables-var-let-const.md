@@ -1,86 +1,132 @@
-# 1. Variables in JavaScript: `var`, `let`, and `const`
+# Variables in JavaScript: var, let, and const
 
-A variable is a named place used to store a value so a program can use it later.
+**Definition:** A variable is a named place in a program that refers to a value. Variables let us store information and use it later.
 
-## 1.1 `var`
-`var` is the older way to declare variables. It is function-scoped (or global-scoped when declared outside a function), can be reassigned, and can be redeclared in the same scope.
+JavaScript has three main variable declaration keywords: `var`, `let`, and `const`.
+
+## 1. var
+
+`var` is the older way to declare a variable. It can be reassigned and redeclared in the same scope. It is function-scoped, not block-scoped.
 
 ```js
 var name = "Ali";
 name = "Ahmed";
 var name = "Sara";
 
-console.log(name); // Sara
+console.log(name);
+```
+**Output**
+```text
+Sara
 ```
 
-## 1.2 `let`
-`let` is block-scoped. It can be reassigned, but it cannot be redeclared in the same scope.
+## 2. let
+
+`let` declares a block-scoped variable. It can be reassigned, but cannot be redeclared in the same scope.
 
 ```js
-let age = 20;
-age = 21;
+let age = 16;
+age = 17;
 
-console.log(age); // 21
+console.log(age);
+```
+**Output**
+```text
+17
 ```
 
-## 1.3 `const`
-`const` is block-scoped and cannot be reassigned or redeclared in the same scope. It must be initialized when declared.
+## 3. const
+
+`const` declares a block-scoped variable that cannot be reassigned. It must receive an initial value when it is declared.
 
 ```js
 const country = "Pakistan";
 console.log(country);
 
-// country = "Canada"; // TypeError
+// country = "Canada"; // TypeError: Assignment to constant variable
+```
+**Output**
+```text
+Pakistan
 ```
 
-A `const` object or array can still have its contents changed; the variable binding itself cannot be reassigned.
+A `const` array or object can still have its contents changed. The variable itself cannot be assigned a new array or object.
 
 ```js
 const user = { name: "Ali" };
-user.name = "Ahmed"; // Allowed
+user.name = "Ahmed";
 
 const numbers = [1, 2];
-numbers.push(3); // Allowed
+numbers.push(3);
+
+console.log(user.name);
+console.log(numbers);
+```
+**Output**
+```text
+Ahmed
+[1, 2, 3]
 ```
 
-## 1.4 Comparison
+## 4. Declaration, initialization, and reassignment
+
+- **Declaration:** Creating a variable name.
+- **Initialization:** Giving the variable its first value.
+- **Reassignment:** Giving an already-declared variable a new value.
+
+```js
+let score;       // declaration
+score = 100;     // initialization
+score = 150;     // reassignment
+
+console.log(score);
+```
+**Output**
+```text
+150
+```
+
+## 5. Comparison
 
 | Feature | `var` | `let` | `const` |
 |---|---|---|---|
 | Scope | Function/global | Block | Block |
-| Reassignment | Yes | Yes | No |
-| Redeclaration in same scope | Yes | No | No |
+| Reassignment | Allowed | Allowed | Not allowed |
+| Same-scope redeclaration | Allowed | Not allowed | Not allowed |
 | Hoisted | Yes | Yes | Yes |
-| Early access | `undefined` after declaration is hoisted | TDZ error | TDZ error |
-| Must initialize immediately | No | No | Yes |
+| Access before initialization | `undefined` after hoisting | TDZ error | TDZ error |
+| Must initialize at declaration | No | No | Yes |
 
-## 1.5 Best practice
-- Prefer `const` when the variable will not be reassigned.
-- Use `let` when reassignment is needed.
-- Avoid `var` in modern JavaScript unless you specifically need its behavior.
+## 6. Variable naming rules
 
-## 1.4 Choosing between `var`, `let`, and `const`
-
-- Use `const` by default when you do not need to assign a new value to the variable.
-- Use `let` when the variable's value needs to change.
-- Avoid `var` in modern JavaScript because its function scope and redeclaration behavior can make code harder to reason about.
+- Names can contain letters, digits, underscores (`_`), and dollar signs (`$`).
+- Names cannot start with a digit.
+- Names cannot contain spaces.
+- Names are case-sensitive: `age` and `Age` are different.
+- Reserved words such as `if` and `for` cannot be used as variable names.
+- Use meaningful names such as `firstName` or `totalPrice`.
 
 ```js
-const country = "Pakistan";
-let score = 0;
+let firstName = "Ali";
+let user_age = 16;
+let $price = 500;
 
-score = score + 10;
-// country = "India"; // TypeError: a const binding cannot be reassigned
+console.log(firstName);
+console.log(user_age);
+console.log($price);
+```
+**Output**
+```text
+Ali
+16
+500
 ```
 
-A `const` variable must be initialized when it is declared. A `let` variable may be declared first and assigned later.
+## 7. Best practice
 
-```js
-let result;
-result = 100;
+- Prefer `const` when you do not need to reassign the variable.
+- Use `let` when you need to assign a new value later.
+- Avoid `var` in modern code unless you specifically need its behavior.
+- Declare variables before using them.
 
-const message = "Welcome";
-// const total; // SyntaxError: const needs an initializer
-```
-
-Remember: `const` prevents reassignment of the variable binding. It does not make an object or array immutable.
+**Related topics:** [Reassignment and Redeclaration](./reassignment-and-redeclaration.md), [Scope](./scope-global-block-function.md), and [Hoisting](./hoisting.md).
