@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3. Reassignment and Redeclaration</title><style>
+:root{color-scheme:light;--ink:#182230;--muted:#5b6573;--paper:#f5f7fb;--card:#fff;--line:#dce2ea;--blue:#2457c5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#14233b;color:#fff;padding:28px max(22px,calc((100% - 900px)/2))}header a{color:#cfe0ff}
+main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,38px)}
+h1,h2,h3{line-height:1.25}h1{font-size:2rem;margin:0 0 8px}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--line)}p,li{color:#344052}
+pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px;line-height:1.55}pre code{color:inherit;background:none;padding:0}
+code{background:#edf1f7;padding:2px 6px;border-radius:5px;color:#a12b45;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:#edf2fa}
+a{color:var(--blue)}footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:.9rem}
+</style></head>
+<body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to notes repository</a></header><main><article class="content"><h1>3. Reassignment and Redeclaration</h1>
+<p>These terms describe two different operations on variables.</p>
+<h2>3.1 Reassignment</h2>
+<p>Reassignment means giving an already-declared variable a new value.</p>
+<pre><code class="language-js">let age = 18;
+age = 19;
+
+console.log(age); // 19</code></pre>
+<p><code>var</code> and <code>let</code> allow reassignment. A <code>const</code> binding does not.</p>
+<pre><code class="language-js">const city = &quot;Quetta&quot;;
+// city = &quot;Karachi&quot;; // TypeError: Assignment to constant variable</code></pre>
+<h2>3.2 Redeclaration</h2>
+<p>Redeclaration means declaring a variable with the same name again in the same scope.</p>
+<pre><code class="language-js">var color = &quot;red&quot;;
+var color = &quot;blue&quot;; // Allowed
+
+let size = &quot;small&quot;;
+// let size = &quot;large&quot;; // SyntaxError in the same scope</code></pre>
+<p><code>const</code> also cannot be redeclared in the same scope.</p>
+<h2>3.3 Comparison</h2>
+<table><tr><th>Action</th><th><code>var</code></th><th><code>let</code></th><th><code>const</code></th></tr><tr><td>Reassignment</td><td>Allowed</td><td>Allowed</td><td>Not allowed</td></tr><tr><td>Same-scope redeclaration</td><td>Allowed</td><td>Not allowed</td><td>Not allowed</td></tr></table>
+<h2>3.4 Different blocks are different scopes</h2>
+<p>A <code>let</code> or <code>const</code> name can be declared again in a separate block.</p>
+<pre><code class="language-js">let value = 10;
+
+{
+  let value = 20;
+  console.log(value); // 20
+}
+
+console.log(value); // 10</code></pre>
+<p>Remember: reassignment changes a value; redeclaration creates another declaration.</p></article></main><footer>JavaScript Notes · Study and practice the examples.</footer></body></html>
