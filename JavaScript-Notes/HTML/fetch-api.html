@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>30. Fetch API</title><style>:root{color-scheme:light;--ink:#182230;--paper:#f5f7fb;--line:#dce2ea;--blue:#2457c5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,sans-serif}header{background:#14233b;color:#fff;padding:28px max(22px,calc((100% - 900px)/2))}header a{color:#cfe0ff}main{max-width:900px;margin:28px auto;padding:0 20px 50px}.content{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,38px)}h1,h2,h3{line-height:1.25}h2{margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--line)}p,li{color:#344052}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:18px;border-radius:10px;line-height:1.55}pre code{color:inherit;background:none;padding:0}code{background:#edf1f7;padding:2px 6px;border-radius:5px;color:#a12b45;font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:#edf2fa}a{color:var(--blue)}footer{max-width:900px;margin:0 auto;padding:0 20px 30px;color:#5b6573;font-size:.9rem}</style></head><body><header><strong>JavaScript Notes</strong><br><a href="../README.md">Back to repository</a></header><main><article class="content"><h1>30. Fetch API</h1>
+<p>The Fetch API makes HTTP requests, commonly to retrieve data from a server. It is available in modern browsers and many modern JavaScript runtimes.</p>
+<h2>30.1 Basic GET request</h2>
+<pre><code class="language-js">async function getUsers() {
+  const response = await fetch(&quot;https://jsonplaceholder.typicode.com/users&quot;);
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
+
+  const users = await response.json();
+  console.log(users);
+}
+
+getUsers().catch((error) =&gt; console.error(error));</code></pre>
+<h2>30.2 Important steps</h2>
+<ol><li>Call <code>fetch()</code> with a URL.</li><li>Await the response.</li><li>Check <code>response.ok</code> or the status code.</li><li>Read the body, for example with <code>response.json()</code>.</li><li>Handle errors.</li></ol>
+<p><code>fetch()</code> generally rejects for network-level failures, not simply because the server returned an HTTP error such as 404. Check <code>response.ok</code>.</p>
+<h2>30.3 POST request</h2>
+<pre><code class="language-js">async function createPost() {
+  const response = await fetch(&quot;https://jsonplaceholder.typicode.com/posts&quot;, {
+    method: &quot;POST&quot;,
+    headers: {
+      &quot;Content-Type&quot;: &quot;application/json&quot;
+    },
+    body: JSON.stringify({
+      title: &quot;Hello&quot;,
+      body: &quot;Learning Fetch&quot;,
+      userId: 1
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
+
+  const data = await response.json();
+  console.log(data);
+}</code></pre>
+<p>Real APIs may require authentication and may have different permissions or request formats.</p></article></main><footer>JavaScript Notes · Study and practice the examples.</footer></body></html>
