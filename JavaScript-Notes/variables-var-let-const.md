@@ -58,3 +58,29 @@ numbers.push(3); // Allowed
 - Prefer `const` when the variable will not be reassigned.
 - Use `let` when reassignment is needed.
 - Avoid `var` in modern JavaScript unless you specifically need its behavior.
+
+## 1.4 Choosing between `var`, `let`, and `const`
+
+- Use `const` by default when you do not need to assign a new value to the variable.
+- Use `let` when the variable's value needs to change.
+- Avoid `var` in modern JavaScript because its function scope and redeclaration behavior can make code harder to reason about.
+
+```js
+const country = "Pakistan";
+let score = 0;
+
+score = score + 10;
+// country = "India"; // TypeError: a const binding cannot be reassigned
+```
+
+A `const` variable must be initialized when it is declared. A `let` variable may be declared first and assigned later.
+
+```js
+let result;
+result = 100;
+
+const message = "Welcome";
+// const total; // SyntaxError: const needs an initializer
+```
+
+Remember: `const` prevents reassignment of the variable binding. It does not make an object or array immutable.
