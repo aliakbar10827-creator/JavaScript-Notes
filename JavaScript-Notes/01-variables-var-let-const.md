@@ -37,8 +37,7 @@ console.log(age);
 
 ## 3. const
 
-`const` declares a block-scoped variable that cannot be reassigned. It must receive an initial value when it is declared.
-
+`const creates a block-scoped variable whose value cannot be changed or reassigned. You must give it a value when declaring it.`
 ```js
 const country = "Pakistan";
 console.log(country);
