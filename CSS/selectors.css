@@ -1,0 +1,31 @@
+/* Element, class, ID, attribute, and grouping selectors */
+p {
+  color: #333;
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid #ddd;
+}
+
+#main-title {
+  font-size: 2rem;
+}
+
+input[type="email"] {
+  border: 1px solid #888;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Arial, sans-serif;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button:focus-visible {
+  outline: 3px solid orange;
+}
