@@ -1,0 +1,21 @@
+/* Colour formats and flexible CSS units */
+:root {
+  font-size: 16px;
+}
+
+.colour-example {
+  color: #222;
+  background-color: rgb(235 240 255);
+  border-color: hsl(220 70% 45%);
+}
+
+.sizing-example {
+  width: 80%;
+  max-width: 60rem;
+  padding: 1rem;
+  margin: 2vh auto;
+}
+
+.responsive-heading {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+}
