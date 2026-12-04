@@ -1,0 +1,27 @@
+/* Display and positioning examples */
+.block-example {
+  display: block;
+}
+
+.inline-example {
+  display: inline;
+}
+
+.badge {
+  display: inline-block;
+}
+
+.card {
+  position: relative;
+}
+
+.card-label {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+}
