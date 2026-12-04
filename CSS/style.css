@@ -1,0 +1,62 @@
+/* Shared styles for the HTML learning examples */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background: #f5f7fb;
+}
+
+.container {
+  width: min(100% - 2rem, 900px);
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.site-header,
+.site-footer {
+  padding: 1.5rem;
+  text-align: center;
+  background: #e8eefc;
+}
+
+a {
+  color: #174ea6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+textarea,
+button {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+  padding: 0.7rem;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  text-align: left;
+}
